@@ -3,18 +3,26 @@
     "player": "You",
     "name": "Aethelgard",
     "class": "Warrior",
-    "spec": "Protection",
+    "spec": { "en": "Protection", "fr": "Protection" },
     "level": 45,
     "role": "Tank",
-    "notes": "Mining / Blacksmithing — down for dungeons"
+    "status": "LFG",
+    "notes": {
+      "en": "Mining / Blacksmithing — down for dungeons",
+      "fr": "Minage / Forge — dispo pour les donjons"
+    }
   },
   {
     "player": "You",
     "name": "Vespera",
     "class": "Mage",
-    "spec": "Frost",
+    "spec": { "en": "Frost", "fr": "Givre" },
     "level": 38,
     "role": "DPS",
-    "notes": "Tailoring / Enchanting — leveling alt"
+    "status": "Leveling",
+    "notes": {
+      "en": "Tailoring / Enchanting — leveling alt",
+      "fr": "Couture / Enchantement — reroll en montée de niveau"
+    }
   }
 ]
