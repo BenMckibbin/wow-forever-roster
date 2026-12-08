@@ -1003,3 +1003,25 @@ input[type="search"] {
   font-family: system-ui, -apple-system, sans-serif;
   padding: 1.5rem 0;
 }
+.brand-link {
+  display: inline-flex;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.brand-link:hover .horde-flag {
+  border-color: var(--gold);
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  border-color: rgba(225, 196, 77, 0.45);
+}
+
+.tab-btn:focus-visible,
+.lang-btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
