@@ -423,6 +423,41 @@
 
         <pre id="eventJsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
       </section>
+      <!-- Inside <main class="container"> -->
+<section id="panelMap" class="tab-panel" role="tabpanel" aria-labelledby="tabMap">
+  <div class="map-board" aria-labelledby="mapBoardTitle">
+    <div class="map-header">
+      <div>
+        <p class="eyebrow" data-i18n="mapEyebrow">Carte d'Azeroth</p>
+        <h2 id="mapBoardTitle" data-i18n="mapTitle">Positions sur la carte</h2>
+      </div>
+      <p id="mapSummary" class="map-summary"></p>
+    </div>
+
+    <div class="map-layout">
+      <div id="worldMapStage" class="world-map-stage">
+        <img
+          id="worldMapImg"
+          src="./assets/azeroth-map.jpg"
+          alt="Carte de WoW"
+          class="world-map-img"
+          data-i18n-alt="mapImgAlt"
+        />
+        <div id="mapPinsLayer" class="map-pins-layer" aria-live="polite"></div>
+      </div>
+
+      <aside id="mapSelectedCard" class="map-inspector">
+        <p class="eyebrow" data-i18n="mapInspectorEyebrow">Repère sélectionné</p>
+        <h3 id="mapSelectedTitle" data-i18n="mapSelectPrompt">Clique sur un repère pour voir les détails.</h3>
+        <p id="mapSelectedMeta" class="meta"></p>
+        <p id="mapSelectedNotes" class="notes"></p>
+        <button type="button" id="mapOpenModalBtn" class="btn-secondary hidden" data-i18n="mapOpenCharBtn">
+          Ouvrir la fiche
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>
     </section>
   </main>
 
