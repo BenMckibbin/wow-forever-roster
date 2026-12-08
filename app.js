@@ -379,7 +379,7 @@ let rosterLoadFailed = false;
 let noticeLoadFailed = false;
 
 function t(key) {
-  return I18N[currentLang][key] ?? I18N.fr[key] ?? I18N.en[key] ?? key;
+  return I18N[currentLang]?.[key] ?? I18N.fr[key] ?? I18N.en[key] ?? key;
 }
 
 function localizedText(value) {
@@ -472,12 +472,12 @@ function translateClass(classValue) {
 
 function classColor(classValue) {
   const entry = findClassEntry(classValue);
-  return entry ? entry.color : "#8c1616";
+  return entry ? entry.color : "#8e1717";
 }
 
 function renderClassIconHtml(classValue) {
   const entry = findClassEntry(classValue);
-  const color = entry ? entry.color : "#e1c44d";
+  const color = entry ? entry.color : "#e6c854";
   const label = translateClass(classValue) || "Class";
   const code = entry ? entry.code : label.slice(0, 2).toUpperCase();
   const iconSrc = entry ? entry.icon : "";
@@ -749,7 +749,10 @@ function applyStaticTranslations() {
   document.title = t("pageTitle");
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
+    const translated = t(el.dataset.i18n);
+    if (translated) {
+      el.textContent = translated;
+    }
   });
 
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
