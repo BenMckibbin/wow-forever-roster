@@ -813,19 +813,23 @@ input {
 .field {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 0.35rem;
-  font-family: system-ui, -apple-system, sans-serif;
-  font-size: 0.84rem;
-  color: var(--muted);
+}
+
+.gen-grid .field input,
+.gen-grid .field select {
+  flex: 0 0 auto;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  max-height: 2.5rem;
+  line-height: 1.25;
+  padding: 0.45rem 0.75rem;
 }
 
 .field-wide {
   grid-column: 1 / -1;
-}
-
-.field input,
-.field select {
-  width: 100%;
 }
 
 .gen-actions {
