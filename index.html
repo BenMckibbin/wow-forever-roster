@@ -195,6 +195,15 @@
         
         <div class="gen-grid">
           <label class="field">
+            <span data-i18n="labelStatus">Status</span>
+            <select id="genStatus">
+              <option value="LFG" data-i18n="statusLfg">Looking for Group</option>
+              <option value="Leveling" data-i18n="statusLeveling" selected>Leveling</option>
+              <option value="Crafting" data-i18n="statusCrafting">Crafting</option>
+              <option value="Offline" data-i18n="statusOffline">Offline</option>
+            </select>
+          </label>
+          <label class="field">
             <span data-i18n="labelAuthor">Author / Character</span>
             <input type="text" id="genNoticeAuthor" required placeholder="e.g. Aethelgard" />
           </label>
