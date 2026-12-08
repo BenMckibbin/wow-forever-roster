@@ -94,6 +94,10 @@ const eventJsonOutput = document.getElementById("eventJsonOutput");
 const copyEventJsonBtn = document.getElementById("copyEventJsonBtn");
 const copyEventStatus = document.getElementById("copyEventStatus");
 
+const wowsimsInput = document.getElementById("wowsimsInput");
+const parseWoWSimsBtn = document.getElementById("parseWoWSimsBtn");
+const wowsimsStatus = document.getElementById("wowsimsStatus");
+
 const I18N = {
   en: {
     pageTitle: "The Horde Hearth — Roster",
@@ -1320,6 +1324,75 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
 }
+
+function guessCanonicalRoleFromClass(className) {
+  const c = canonicalClass(className).toLowerCase();
+  if (c === "warrior" || c === "paladin" || c === "druid") return "Tank";
+  if (c === "priest" || c === "shaman") return "Healer";
+  return "DPS";
+}
+
+function extractWoWSimsCharacter(raw) {
+  const parsed = JSON.parse(raw);
+  // Support either a top-level character object or a wrapper like { character: {...} } or an array
+  const obj = Array.isArray(parsed)
+    ? parsed[0] || {}
+    : parsed.character || parsed.player || parsed;
+
+  const rawClass = obj.class || parsed.class || "Warrior";
+  const matchedClass = canonicalClass(rawClass) || "Warrior";
+  const level = Number(obj.level ?? parsed.level ?? 1) || 1;
+  const name = String(obj.name || parsed.name || "").trim();
+
+  let spec = "";
+  if (typeof obj.spec === "string") {
+    spec = obj.spec;
+  } else if (obj.spec && typeof obj.spec === "object") {
+    spec = obj.spec.name || obj.spec[currentLang] || obj.spec.en || obj.spec.fr || "";
+  } else if (typeof obj.talents === "string") {
+    spec = obj.talents;
+  }
+
+  return {
+    name,
+    class: matchedClass,
+    spec: String(spec).trim(),
+    level,
+    role: guessCanonicalRoleFromClass(matchedClass)
+  };
+}
+
+parseWoWSimsBtn?.addEventListener("click", () => {
+  const text = (wowsimsInput?.value || "").trim();
+  if (!text) {
+    wowsimsStatus.textContent = currentLang === "fr"
+      ? "Colle d'abord un JSON WoWSims."
+      : "Paste a WoWSims JSON snippet first.";
+    return;
+  }
+
+  try {
+    const data = extractWoWSimsCharacter(text);
+    if (data.name) genName.value = data.name;
+    genClass.value = data.class;
+    genSpec.value = data.spec;
+    genLevel.value = data.level;
+    genRole.value = data.role;
+    if (!genPlayer.value.trim()) {
+      genPlayer.value = t("defaultPlayer");
+    }
+
+    generateCharacterSnippet();
+    wowsimsStatus.textContent = currentLang === "fr"
+      ? "Données WoWSims importées dans le générateur."
+      : "WoWSims data loaded into the generator.";
+  } catch (err) {
+    console.error(err);
+    wowsimsStatus.textContent = currentLang === "fr"
+      ? "JSON invalide — vérifie le format collé."
+      : "Invalid JSON — check the pasted text.";
+  }
+});
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
