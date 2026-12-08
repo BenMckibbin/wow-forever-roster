@@ -110,6 +110,26 @@ const modalProgressionText = document.getElementById("modalProgressionText");
 const modalRawBlock = document.getElementById("modalRawBlock");
 const modalRawPre = document.getElementById("modalRawPre");
 
+const mapPinsLayer = document.getElementById("mapPinsLayer");
+const mapSummary = document.getElementById("mapSummary");
+const mapSelectedTitle = document.getElementById("mapSelectedTitle");
+const mapSelectedMeta = document.getElementById("mapSelectedMeta");
+const mapSelectedNotes = document.getElementById("mapSelectedNotes");
+const mapOpenModalBtn = document.getElementById("mapOpenModalBtn");
+
+const ZONE_MAP_PINS = {
+  "orgrimmar": { x: 54, y: 38 },
+  "thunder bluff": { x: 46, y: 50 },
+  "les pitons du tonnerre": { x: 46, y: 50 },
+  "undercity": { x: 61, y: 27 },
+  "fossoyeuse": { x: 61, y: 27 },
+  "the barrens": { x: 52, y: 56 },
+  "les tarides": { x: 52, y: 56 },
+  "durotar": { x: 56, y: 44 },
+  "stonetalon mountains": { x: 45, y: 42 },
+  "les serres-rocheuses": { x: 45, y: 42 }
+};
+
 const I18N = {
   en: {
     pageTitle: "The Horde Hearth — Roster",
@@ -479,6 +499,100 @@ let events = [];
 let rosterLoadFailed = false;
 let noticeLoadFailed = false;
 let eventLoadFailed = false;
+
+let selectedMapChar = null;
+
+function getCharacterMapPosition(char) {
+  const loc = char.location || {};
+  const custom = loc.mapCoords;
+  if (custom && typeof custom.x === "number" && typeof custom.y === "number") {
+    return {
+      x: Math.max(2, Math.min(98, custom.x)),
+      y: Math.max(2, Math.min(98, custom.y))
+    };
+  }
+
+  const zoneRaw = loc.zone;
+  const candidates = [
+    typeof zoneRaw === "string" ? zoneRaw : "",
+    zoneRaw?.en || "",
+    zoneRaw?.fr || ""
+  ]
+    .map((s) => String(s).trim().toLowerCase())
+    .filter(Boolean);
+
+  for (const name of candidates) {
+    if (ZONE_MAP_PINS[name]) return ZONE_MAP_PINS[name];
+  }
+  return null;
+}
+
+function selectMapCharacter(char) {
+  selectedMapChar = char;
+  if (!char) {
+    mapSelectedTitle.textContent = t("mapSelectPrompt");
+    mapSelectedMeta.textContent = "";
+    mapSelectedNotes.textContent = "";
+    mapOpenModalBtn?.classList.add("hidden");
+    return;
+  }
+
+  const loc = char.location || {};
+  const zoneText = localizedText(loc.zone);
+  const subzoneText = localizedText(loc.subzone);
+  const placeLabel = [zoneText, subzoneText, loc.coords].filter(Boolean).join(" · ");
+
+  mapSelectedTitle.textContent = `${char.name} (${t("lvlPrefix")} ${char.level})`;
+  mapSelectedMeta.textContent = [
+    translateClass(char.class),
+    char.player || t("defaultPlayer"),
+    placeLabel
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  mapSelectedNotes.textContent = localizedText(char.notes) || "";
+  mapOpenModalBtn?.classList.remove("hidden");
+  renderMapPins();
+}
+
+function renderMapPins() {
+  if (!mapPinsLayer) return;
+  mapPinsLayer.innerHTML = "";
+
+  const pinned = characters
+    .map((char) => ({ char, pos: getCharacterMapPosition(char) }))
+    .filter((item) => Boolean(item.pos));
+
+  if (mapSummary) {
+    mapSummary.textContent = currentLang === "fr"
+      ? `${pinned.length} personnage(s) placé(s) sur la carte`
+      : `${pinned.length} character(s) pinned on the map`;
+  }
+
+  for (const { char, pos } of pinned) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const isSelected = selectedMapChar && charKey(selectedMapChar) === charKey(char);
+    btn.className = isSelected ? "map-pin active" : "map-pin";
+    btn.style.left = `${pos.x}%`;
+    btn.style.top = `${pos.y}%`;
+
+    const color = classColor(char.class);
+    btn.innerHTML = `
+      <span class="map-pin-dot" style="background:${escapeHtml(color)}"></span>
+      <span>${escapeHtml(char.name)}</span>
+    `;
+
+    btn.addEventListener("click", () => selectMapCharacter(char));
+    mapPinsLayer.appendChild(btn);
+  }
+}
+
+mapOpenModalBtn?.addEventListener("click", () => {
+  if (selectedMapChar) {
+    openCharacterModal(selectedMapChar);
+  }
+});
 
 function t(key) {
   return I18N[currentLang]?.[key] ?? I18N.fr[key] ?? I18N.en[key] ?? key;
