@@ -1,0 +1,32 @@
+[
+  {
+    "id": "evt-1",
+    "date": "2026-12-11",
+    "time": "20:00",
+    "category": "Dungeon",
+    "host": "Aethelgard",
+    "title": {
+      "en": "Friday Night Dungeon Run",
+      "fr": "Sortie donjon du vendredi soir"
+    },
+    "details": {
+      "en": "Looking for Healer and DPS—meet at the taproom or outside the instance.",
+      "fr": "Recherche Soigneur et DPS—rendez-vous à la taverne ou devant l'entrée."
+    }
+  },
+  {
+    "id": "evt-2",
+    "date": "2026-12-13",
+    "time": "16:00",
+    "category": "News",
+    "host": "Vespara",
+    "title": {
+      "en": "Weekend Availability Update",
+      "fr": "Mise à jour des disponibilités du week-end"
+    },
+    "details": {
+      "en": "Away for the weekend—ping me in chat for crafting earlier in the week.",
+      "fr": "Absente pour la fin de semaine—faites signe plus tôt pour les métiers."
+    }
+  }
+]
