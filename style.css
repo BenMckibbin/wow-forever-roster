@@ -36,6 +36,36 @@ body {
   padding-bottom: 0.5rem;
 }
 
+.header-copy {
+  flex: 1;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.35rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+
+.lang-btn {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+}
+
+.lang-btn.active {
+  background: var(--horde-red);
+  color: var(--gold);
+}
+
 .header-inner {
   display: flex;
   align-items: center;
