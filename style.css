@@ -377,3 +377,97 @@ input {
 .field-wide {
   grid-column: 1 / -1;
 }
+
+.view-switch {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.2rem;
+}
+
+.view-btn {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  background: transparent;
+  color: var(--muted);
+}
+
+.view-btn.active {
+  background: var(--horde-red);
+  color: var(--gold);
+}
+
+.card-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.card-badges .badge {
+  margin-bottom: 0;
+}
+
+.status-pill {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.status-lfg {
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #86efac;
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.status-crafting {
+  border-color: rgba(225, 196, 77, 0.5);
+  color: var(--gold);
+  background: rgba(225, 196, 77, 0.14);
+}
+
+.status-leveling {
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.status-offline {
+  border-color: rgba(148, 163, 184, 0.35);
+  color: var(--muted);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.friend-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.friend-group {
+  background: rgba(30, 21, 19, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.friend-group-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.2rem;
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+}
