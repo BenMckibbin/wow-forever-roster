@@ -1,20 +1,15 @@
-[
-  {
-    "author": "Aethelgard",
-    "tag": "Dungeon Run",
-    "message": "Looking for a healer and two DPS for a run later this week. Ping me with who's free.",
-    "posted": "Tonight"
+{
+  "author": "Vespara",
+  "tag": {
+    "en": "Weekend",
+    "fr": "Fin de semaine"
   },
-  {
-    "author": "Vespera",
-    "tag": "Professions",
-    "message": "Can craft bags and disenchant greens—send mats or leave a note on the board.",
-    "posted": "This week"
+  "message": {
+    "en": "Not available this weekend.",
+    "fr": "Pas disponible pour la fin de semaine."
   },
-  {
-    "author": "Vespera",
-    "tag": "Dungeon Run", 
-    "message": "This is a Notice",
-    "posted": "Dec. 7th, 2026"
-   }
-]
+  "posted": {
+    "en": "Dec. 11th, 2026",
+    "fr": "11 decembre 2026"
+  }
+}
