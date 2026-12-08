@@ -1,4 +1,7 @@
 const rosterGrid = document.getElementById("rosterGrid");
+const partyCandidatesGrid = document.getElementById("partyCandidatesGrid");
+const wallOfFameGrid = document.getElementById("wallOfFameGrid");
+
 const searchInput = document.getElementById("searchInput");
 const roleFilter = document.getElementById("roleFilter");
 const classFilter = document.getElementById("classFilter");
@@ -7,6 +10,14 @@ const sortSelect = document.getElementById("sortSelect");
 const viewGridBtn = document.getElementById("viewGridBtn");
 const viewGroupBtn = document.getElementById("viewGroupBtn");
 const emptyState = document.getElementById("emptyState");
+
+const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+const tabPanels = {
+  roster: document.getElementById("panelRoster"),
+  party: document.getElementById("panelParty"),
+  wall: document.getElementById("panelWall"),
+  helpers: document.getElementById("panelHelpers")
+};
 
 const specialTitle = document.getElementById("specialTitle");
 const specialDesc = document.getElementById("specialDesc");
@@ -21,6 +32,22 @@ const noticeEmpty = document.getElementById("noticeEmpty");
 
 const langEnBtn = document.getElementById("langEn");
 const langFrBtn = document.getElementById("langFr");
+
+const charModal = document.getElementById("charModal");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const modalClassIconWrap = document.getElementById("modalClassIconWrap");
+const modalPlayerRole = document.getElementById("modalPlayerRole");
+const modalCharName = document.getElementById("modalCharName");
+const modalClassSpec = document.getElementById("modalClassSpec");
+const modalBadges = document.getElementById("modalBadges");
+const modalProfessions = document.getElementById("modalProfessions");
+const modalType = document.getElementById("modalType");
+const modalServerFaction = document.getElementById("modalServerFaction");
+const modalSchedule = document.getElementById("modalSchedule");
+const modalNotes = document.getElementById("modalNotes");
+const modalBioBlock = document.getElementById("modalBioBlock");
+const modalBio = document.getElementById("modalBio");
+const modalPartyBtn = document.getElementById("modalPartyBtn");
 
 const charGeneratorForm = document.getElementById("charGeneratorForm");
 const genPlayer = document.getElementById("genPlayer");
@@ -56,6 +83,11 @@ const I18N = {
     eyebrow: "WoW Forever · Friends' Taproom",
     title: "The Horde Hearth",
     subtitle: "Pull up a chair, browse the roster, and see who is ready for a run.",
+    tabNavAria: "Tavern sections",
+    tabRoster: "Roster",
+    tabParty: "5-Man Party",
+    tabWall: "Wall of Fame",
+    tabHelpers: "JSON Helpers",
     searchPlaceholder: "Search character, friend, class, spec, profession, or notes...",
     searchAria: "Search characters",
     roleAria: "Filter by role",
@@ -93,6 +125,7 @@ const I18N = {
     partyEyebrow: "Dungeon Table",
     partyTitle: "5-Man Party Builder",
     clearPartyBtn: "Clear Table",
+    partyPickTitle: "Pick Characters for the Group",
     emptySlotLabel: "Open seat",
     removeBtn: "Remove",
     addToParty: "Add to Party",
@@ -100,6 +133,12 @@ const I18N = {
     partyFullMsg: "Party is full (5/5).",
     partyNeed: "Needs",
     partyReady: "Balanced 5-man ready!",
+    wallEyebrow: "Class Emblems",
+    wallTitle: "Wall of Fame",
+    wallHint: "Click a class emblem to filter the roster to that class.",
+    wallCountSuffix: "chars",
+    wallMaxPrefix: "Top",
+    wallNone: "No characters yet",
     noticeEyebrow: "Taproom Bulletin",
     noticeTitle: "Notice Board",
     noticeEmpty: "No notices pinned right now.",
@@ -110,7 +149,16 @@ const I18N = {
     defaultPlayer: "Friend",
     loadRosterError: "Could not load character roster.",
     loadNoticeError: "Could not load notice board.",
-    drawerToggleHint: "Click to expand / collapse",
+    modalCloseAria: "Close character details",
+    detailType: "Character Type",
+    detailServer: "Server / Faction",
+    detailSchedule: "Availability",
+    detailNotes: "Notes",
+    detailBio: "Tavern Bio",
+    typeMain: "Main",
+    typeAlt: "Alt",
+    defaultFaction: "Horde",
+    notSpecified: "Not specified",
     genEyebrow: "Roster Helper",
     genTitle: "Add Character JSON",
     genHint: "Fill out a character and copy the JSON snippet into characters.json on GitHub.",
@@ -147,6 +195,11 @@ const I18N = {
     eyebrow: "WoW Forever · Taverne des amis",
     title: "Le Foyer de la Horde",
     subtitle: "Prends une chaise, consulte l'effectif et vois qui est prêt pour une sortie.",
+    tabNavAria: "Sections de la taverne",
+    tabRoster: "Effectif",
+    tabParty: "Groupe (5)",
+    tabWall: "Mur des classes",
+    tabHelpers: "Outils JSON",
     searchPlaceholder: "Rechercher un perso, un ami, une classe, un métier ou des notes...",
     searchAria: "Rechercher des personnages",
     roleAria: "Filtrer par rôle",
@@ -184,6 +237,7 @@ const I18N = {
     partyEyebrow: "Table de donjon",
     partyTitle: "Composeur de groupe (5 joueurs)",
     clearPartyBtn: "Vider la table",
+    partyPickTitle: "Choisir des personnages pour le groupe",
     emptySlotLabel: "Place libre",
     removeBtn: "Retirer",
     addToParty: "Ajouter au groupe",
@@ -191,6 +245,12 @@ const I18N = {
     partyFullMsg: "Groupe complet (5/5).",
     partyNeed: "Manque",
     partyReady: "Groupe de 5 prêt !",
+    wallEyebrow: "Emblèmes des classes",
+    wallTitle: "Mur des classes",
+    wallHint: "Clique sur l'emblème d'une classe pour filtrer l'effectif.",
+    wallCountSuffix: "persos",
+    wallMaxPrefix: "Max",
+    wallNone: "Aucun perso",
     noticeEyebrow: "Tableau de la taverne",
     noticeTitle: "Tableau d'affichage",
     noticeEmpty: "Aucune annonce épinglée pour le moment.",
@@ -201,7 +261,16 @@ const I18N = {
     defaultPlayer: "Ami",
     loadRosterError: "Impossible de charger l'effectif.",
     loadNoticeError: "Impossible de charger le tableau d'affichage.",
-    drawerToggleHint: "Cliquer pour ouvrir / réduire",
+    modalCloseAria: "Fermer la fiche du personnage",
+    detailType: "Type de perso",
+    detailServer: "Serveur / Faction",
+    detailSchedule: "Disponibilités",
+    detailNotes: "Notes",
+    detailBio: "Histoire de taverne",
+    typeMain: "Principal",
+    typeAlt: "Reroll",
+    defaultFaction: "Horde",
+    notSpecified: "Non précisé",
     genEyebrow: "Outil d'effectif",
     genTitle: "Générer le JSON d'un perso",
     genHint: "Remplis la fiche puis copie le JSON dans characters.json sur GitHub.",
@@ -268,16 +337,16 @@ const PROFESSIONS = [
 ];
 
 const CLASS_DATA = [
-  { canonical: "Warrior", en: "Warrior", fr: "Guerrier", color: "#C69B6D" },
-  { canonical: "Paladin", en: "Paladin", fr: "Paladin", color: "#F48CBA" },
-  { canonical: "Hunter", en: "Hunter", fr: "Chasseur", color: "#AAD372" },
-  { canonical: "Rogue", en: "Rogue", fr: "Voleur", color: "#FFF468" },
-  { canonical: "Priest", en: "Priest", fr: "Prêtre", color: "#F8FAFC" },
-  { canonical: "Warlock", en: "Warlock", fr: "Démoniste", color: "#8788EE" },
-  { canonical: "Mage", en: "Mage", fr: "Mage", color: "#3FC7EB" },
-  { canonical: "Shaman", en: "Shaman", fr: "Chaman", color: "#0070DD" },
-  { canonical: "Druid", en: "Druid", fr: "Druide", color: "#FF7C0A" },
-  { canonical: "Death Knight", en: "Death Knight", fr: "Chevalier de la mort", color: "#C41E3A" }
+  { canonical: "Warrior", en: "Warrior", fr: "Guerrier", color: "#C69B6D", icon: "./assets/class-warrior.png", code: "WA" },
+  { canonical: "Paladin", en: "Paladin", fr: "Paladin", color: "#F48CBA", icon: "./assets/class-paladin.png", code: "PA" },
+  { canonical: "Hunter", en: "Hunter", fr: "Chasseur", color: "#AAD372", icon: "./assets/class-hunter.png", code: "HU" },
+  { canonical: "Rogue", en: "Rogue", fr: "Voleur", color: "#FFF468", icon: "./assets/class-rogue.png", code: "RO" },
+  { canonical: "Priest", en: "Priest", fr: "Prêtre", color: "#F8FAFC", icon: "./assets/class-priest.png", code: "PR" },
+  { canonical: "Shaman", en: "Shaman", fr: "Chaman", color: "#0070DD", icon: "./assets/class-shaman.png", code: "SH" },
+  { canonical: "Mage", en: "Mage", fr: "Mage", color: "#3FC7EB", icon: "./assets/class-mage.png", code: "MA" },
+  { canonical: "Warlock", en: "Warlock", fr: "Démoniste", color: "#8788EE", icon: "./assets/class-warlock.png", code: "WL" },
+  { canonical: "Druid", en: "Druid", fr: "Druide", color: "#FF7C0A", icon: "./assets/class-druid.png", code: "DR" },
+  { canonical: "Death Knight", en: "Death Knight", fr: "Chevalier de la mort", color: "#C41E3A", icon: "./assets/class-deathknight.png", code: "DK" }
 ];
 
 const ROLE_TRANSLATIONS = [
@@ -293,11 +362,16 @@ const STATUS_MAP = {
   Offline: { i18nKey: "statusOffline", cssClass: "status-offline" }
 };
 
+const VALID_TABS = ["roster", "party", "wall", "helpers"];
 const savedLang = localStorage.getItem("hh_lang");
+const savedTab = localStorage.getItem("hh_tab");
+
 let currentLang = savedLang === "en" || savedLang === "fr" ? savedLang : "fr";
+let activeTab = VALID_TABS.includes(savedTab) ? savedTab : "roster";
 let groupByFriend = false;
 let specialIndex = 0;
 let partyMembers = [];
+let activeModalCharKey = null;
 
 let characters = [];
 let notices = [];
@@ -319,6 +393,21 @@ function localizedText(value) {
 
 function charKey(char) {
   return `${char.name || ""}::${char.player || ""}`;
+}
+
+function setActiveTab(tabName) {
+  activeTab = VALID_TABS.includes(tabName) ? tabName : "roster";
+  localStorage.setItem("hh_tab", activeTab);
+
+  tabButtons.forEach((btn) => {
+    const isSelected = btn.dataset.tab === activeTab;
+    btn.classList.toggle("active", isSelected);
+    btn.setAttribute("aria-selected", String(isSelected));
+  });
+
+  Object.entries(tabPanels).forEach(([key, panel]) => {
+    if (panel) panel.classList.toggle("active", key === activeTab);
+  });
 }
 
 function findProfessionEntry(profValue) {
@@ -386,6 +475,26 @@ function classColor(classValue) {
   return entry ? entry.color : "#8c1616";
 }
 
+function renderClassIconHtml(classValue) {
+  const entry = findClassEntry(classValue);
+  const color = entry ? entry.color : "#e1c44d";
+  const label = translateClass(classValue) || "Class";
+  const code = entry ? entry.code : label.slice(0, 2).toUpperCase();
+  const iconSrc = entry ? entry.icon : "";
+
+  const fallbackHtml = `<span class="class-monogram" style="color: ${escapeHtml(color)}">${escapeHtml(code)}</span>`;
+  if (!iconSrc) return fallbackHtml;
+
+  return `
+    <img
+      src="${escapeHtml(iconSrc)}"
+      alt="${escapeHtml(label)}"
+      class="class-icon-img"
+      onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'class-monogram', style: 'color:${escapeHtml(color)}', textContent: '${escapeHtml(code)}' }))"
+    />
+  `;
+}
+
 function canonicalRole(roleValue) {
   if (!roleValue) return "";
   const normalized = String(roleValue).trim().toLowerCase();
@@ -433,6 +542,74 @@ function translateStatus(statusValue) {
   }
   const key = canonicalStatus(statusValue);
   return t(STATUS_MAP[key].i18nKey);
+}
+
+function openCharacterModal(char) {
+  if (!charModal || typeof charModal.showModal !== "function") return;
+  activeModalCharKey = charKey(char);
+
+  const color = classColor(char.class);
+  const cardEl = charModal.querySelector(".modal-card");
+  if (cardEl) cardEl.style.borderTopColor = color;
+
+  modalClassIconWrap.style.borderColor = color;
+  modalClassIconWrap.innerHTML = renderClassIconHtml(char.class);
+
+  const playerLabel = char.player || t("defaultPlayer");
+  const roleLabel = translateRole(char.role);
+  modalPlayerRole.textContent = `${playerLabel} · ${roleLabel}`;
+
+  modalCharName.textContent = `${char.name} (${t("lvlPrefix")} ${char.level})`;
+  modalCharName.style.color = color;
+
+  const classLabel = translateClass(char.class);
+  const specLabel = localizedText(char.spec);
+  modalClassSpec.textContent = specLabel ? `${classLabel} — ${specLabel}` : classLabel;
+
+  const statusKey = canonicalStatus(char.status);
+  const statusLabel = translateStatus(char.status);
+  const statusCss = STATUS_MAP[statusKey]?.cssClass || "status-leveling";
+  modalBadges.innerHTML = `
+    <span class="badge">${escapeHtml(roleLabel)}</span>
+    <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
+  `;
+
+  const profs = getCharacterProfessions(char);
+  modalProfessions.innerHTML =
+    profs.length > 0
+      ? profs.map((p) => `<span class="prof-chip">${escapeHtml(p.label)}</span>`).join("")
+      : "";
+
+  const isMain = String(char.mainOrAlt || "").toLowerCase() === "main";
+  modalType.textContent = isMain ? t("typeMain") : t("typeAlt");
+
+  const serverText = localizedText(char.server) || "WoW Forever";
+  const factionText = localizedText(char.faction) || t("defaultFaction");
+  modalServerFaction.textContent = `${serverText} · ${factionText}`;
+
+  const scheduleText = localizedText(char.playSchedule);
+  modalSchedule.textContent = scheduleText || t("notSpecified");
+
+  modalNotes.textContent = localizedText(char.notes) || "—";
+
+  const bioText = localizedText(char.bio);
+  if (bioText) {
+    modalBio.textContent = bioText;
+    modalBioBlock.classList.remove("hidden");
+  } else {
+    modalBio.textContent = "";
+    modalBioBlock.classList.add("hidden");
+  }
+
+  syncModalPartyButton();
+  charModal.showModal();
+}
+
+function syncModalPartyButton() {
+  if (!activeModalCharKey) return;
+  const isInParty = partyMembers.includes(activeModalCharKey);
+  modalPartyBtn.textContent = isInParty ? t("inParty") : t("addToParty");
+  modalPartyBtn.classList.toggle("active", isInParty);
 }
 
 function renderSpecial() {
@@ -505,6 +682,50 @@ function renderPartyBuilder() {
       togglePartyMember(btn.dataset.removeKey);
     });
   });
+
+  partyCandidatesGrid.innerHTML = "";
+  const sortedByLvl = sortCharacters(characters, "levelDesc");
+  for (const char of sortedByLvl) {
+    partyCandidatesGrid.appendChild(buildCharacterCard(char));
+  }
+}
+
+function renderWallOfFame() {
+  wallOfFameGrid.innerHTML = "";
+
+  for (const cls of CLASS_DATA) {
+    const matching = characters.filter((c) => canonicalClass(c.class) === cls.canonical);
+    const highestLvl = matching.reduce(
+      (max, c) => Math.max(max, Number(c.level) || 0),
+      0
+    );
+
+    const card = document.createElement("article");
+    card.className = "wall-card";
+    card.style.borderTopColor = cls.color;
+
+    const label = cls[currentLang] || cls.canonical;
+    const statLine =
+      matching.length > 0
+        ? `${matching.length} ${t("wallCountSuffix")} · ${t("wallMaxPrefix")} ${t("lvlPrefix")} ${highestLvl}`
+        : t("wallNone");
+
+    card.innerHTML = `
+      <div class="wall-emblem-box" style="border-color: ${escapeHtml(cls.color)}">
+        ${renderClassIconHtml(cls.canonical)}
+      </div>
+      <h3 class="wall-class-name" style="color: ${escapeHtml(cls.color)}">${escapeHtml(label)}</h3>
+      <p class="wall-stats">${escapeHtml(statLine)}</p>
+    `;
+
+    card.addEventListener("click", () => {
+      classFilter.value = cls.canonical;
+      renderRoster();
+      setActiveTab("roster");
+    });
+
+    wallOfFameGrid.appendChild(card);
+  }
 }
 
 function togglePartyMember(key) {
@@ -518,6 +739,7 @@ function togglePartyMember(key) {
     }
     partyMembers.push(key);
   }
+  syncModalPartyButton();
   renderPartyBuilder();
   renderRoster();
 }
@@ -547,6 +769,7 @@ function applyStaticTranslations() {
 
   renderSpecial();
   renderPartyBuilder();
+  renderWallOfFame();
 }
 
 function setLanguage(lang) {
@@ -575,6 +798,7 @@ async function loadCharacters() {
     console.error(err);
   }
   renderPartyBuilder();
+  renderWallOfFame();
   renderRoster();
 }
 
@@ -675,7 +899,10 @@ function buildCharacterCard(char) {
 
   card.innerHTML = `
     <div class="card-top">
-      <h2 class="char-name" style="color: ${escapeHtml(color)}">${escapeHtml(char.name)}</h2>
+      <div class="card-title-group">
+        <span class="class-icon-wrap" style="border-color: ${escapeHtml(color)}">${renderClassIconHtml(char.class)}</span>
+        <h2 class="char-name" style="color: ${escapeHtml(color)}">${escapeHtml(char.name)}</h2>
+      </div>
       <span class="level">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(char.level))}</span>
     </div>
     <p class="meta">${escapeHtml(classLabel)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <strong>${escapeHtml(playerLabel)}</strong></p>
@@ -693,7 +920,12 @@ function buildCharacterCard(char) {
   `;
 
   const btn = card.querySelector("[data-party-key]");
-  btn.addEventListener("click", () => togglePartyMember(key));
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    togglePartyMember(key);
+  });
+
+  card.addEventListener("click", () => openCharacterModal(char));
 
   return card;
 }
@@ -857,6 +1089,10 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+});
+
 langEnBtn.addEventListener("click", () => setLanguage("en"));
 langFrBtn.addEventListener("click", () => setLanguage("fr"));
 searchInput.addEventListener("input", renderRoster);
@@ -866,6 +1102,22 @@ professionFilter.addEventListener("change", renderRoster);
 sortSelect.addEventListener("change", renderRoster);
 viewGridBtn.addEventListener("click", () => setViewMode(false));
 viewGroupBtn.addEventListener("click", () => setViewMode(true));
+
+closeModalBtn.addEventListener("click", () => {
+  if (charModal && charModal.open) charModal.close();
+});
+
+charModal.addEventListener("click", (event) => {
+  if (event.target === charModal) {
+    charModal.close();
+  }
+});
+
+modalPartyBtn.addEventListener("click", () => {
+  if (activeModalCharKey) {
+    togglePartyMember(activeModalCharKey);
+  }
+});
 
 nextSpecialBtn.addEventListener("click", () => {
   specialIndex += 1;
@@ -916,6 +1168,7 @@ copyNoticeJsonBtn.addEventListener("click", async () => {
   }
 });
 
+setActiveTab(activeTab);
 applyStaticTranslations();
 loadNotices();
 loadCharacters();
