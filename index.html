@@ -270,6 +270,21 @@
             </label>
           </div>
 
+<div class="field field-wide">
+  <span data-i18n="labelWoWSimsPaste">Coller l'export JSON WoWSims</span>
+  <textarea
+    id="wowsimsInput"
+    rows="6"
+    placeholder='{"name":"Thrallmar","class":"Warrior","level":60,"spec":"Protection"}'
+  ></textarea>
+  <div class="gen-actions">
+    <button type="button" id="parseWoWSimsBtn" class="btn-secondary" data-i18n="btnParseWoWSims">
+      Importer le JSON WoWSims
+    </button>
+    <span id="wowsimsStatus" class="copy-status" role="status" aria-live="polite"></span>
+  </div>
+</div>
+          
           <div class="gen-actions">
             <button type="submit" class="btn-primary" data-i18n="btnGenerate">Générer le JSON</button>
             <button type="button" id="copyJsonBtn" class="btn-secondary" data-i18n="btnCopy">Copier le JSON</button>
