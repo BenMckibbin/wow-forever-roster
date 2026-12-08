@@ -137,6 +137,65 @@
 
       <pre id="jsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
     </section>
+
+    <section class="json-generator notice-generator" aria-labelledby="noticeGeneratorTitle">
+      <div class="generator-header">
+        <div>
+          <p class="eyebrow" data-i18n="noticeGenEyebrow">Bulletin Helper</p>
+          <h2 id="noticeGeneratorTitle" data-i18n="noticeGenTitle">Add Notice JSON</h2>
+        </div>
+        <p class="generator-hint" data-i18n="noticeGenHint">
+          Fill out a notice and copy the JSON snippet into notices.json on GitHub.
+        </p>
+      </div>
+
+      <form id="noticeGeneratorForm" class="gen-form">
+        <div class="gen-grid">
+          <label class="field">
+            <span data-i18n="labelAuthor">Author / Character</span>
+            <input type="text" id="genNoticeAuthor" required placeholder="e.g. Aethelgard" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelTagEn">Tag (English)</span>
+            <input type="text" id="genNoticeTagEn" placeholder="e.g. Dungeon Run" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelTagFr">Tag (French)</span>
+            <input type="text" id="genNoticeTagFr" placeholder="e.g. Donjon" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelPostedEn">When / Posted (English)</span>
+            <input type="text" id="genNoticePostedEn" placeholder="e.g. Tonight" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelPostedFr">When / Posted (French)</span>
+            <input type="text" id="genNoticePostedFr" placeholder="e.g. Ce soir" />
+          </label>
+
+          <label class="field field-wide">
+            <span data-i18n="labelMessageEn">Message (English)</span>
+            <input type="text" id="genNoticeMessageEn" placeholder="Looking for a healer and DPS for a run..." />
+          </label>
+
+          <label class="field field-wide">
+            <span data-i18n="labelMessageFr">Message (French)</span>
+            <input type="text" id="genNoticeMessageFr" placeholder="Cherche un soigneur et des DPS pour une sortie..." />
+          </label>
+        </div>
+
+        <div class="gen-actions">
+          <button type="submit" class="btn-primary" data-i18n="btnGenerateNotice">Generate Notice JSON</button>
+          <button type="button" id="copyNoticeJsonBtn" class="btn-secondary" data-i18n="btnCopyNotice">Copy Notice JSON</button>
+          <span id="copyNoticeStatus" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <pre id="noticeJsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
+    </section>
     
   </main>
 
