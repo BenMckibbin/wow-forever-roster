@@ -32,17 +32,22 @@ body {
 }
 
 .tavern-header {
-  background: linear-gradient(180deg, rgba(140, 22, 22, 0.35), rgba(20, 13, 12, 0.92));
-  border-bottom: 1px solid var(--border);
-  padding: 1.5rem 0 0;
+  border-bottom: 2px solid var(--border);
+  background: linear-gradient(180deg, rgba(89, 0, 0, 0.35), rgba(18, 13, 12, 0.92));
   margin-bottom: 1.5rem;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.header-controls {
+  padding-top: 0;
+  padding-bottom: 1.15rem;
 }
 
 .horde-flag {
