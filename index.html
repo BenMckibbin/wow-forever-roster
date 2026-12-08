@@ -37,7 +37,18 @@
     </div>
   </header>
 
-  <main class="container">
+<main class="container">
+    <section class="notice-board" aria-labelledby="noticeBoardTitle">
+      <div class="notice-header">
+        <div>
+          <p class="eyebrow">Taproom Bulletin</p>
+          <h2 id="noticeBoardTitle">Notice Board</h2>
+        </div>
+      </div>
+      <div id="noticeList" class="notice-list"></div>
+      <p id="noticeEmpty" class="empty hidden">No notices pinned right now.</p>
+    </section>
+
     <div id="rosterGrid" class="grid"></div>
     <p id="emptyState" class="empty hidden">No characters pinned to the board match that filter.</p>
   </main>
