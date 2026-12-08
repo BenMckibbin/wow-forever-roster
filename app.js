@@ -18,6 +18,50 @@ async function loadCharacters() {
   }
 }
 
+const noticeList = document.getElementById("noticeList");
+const noticeEmpty = document.getElementById("noticeEmpty");
+
+let notices = [];
+
+async function loadNotices() {
+  try {
+    const response = await fetch("./notices.json");
+    if (!response.ok) throw new Error("Failed to load notices.json");
+    notices = await response.json();
+    renderNotices();
+  } catch (err) {
+    noticeEmpty.textContent = "Could not load notice board.";
+    noticeEmpty.classList.remove("hidden");
+    console.error(err);
+  }
+}
+
+function renderNotices() {
+  noticeList.innerHTML = "";
+
+  if (!Array.isArray(notices) || notices.length === 0) {
+    noticeEmpty.classList.remove("hidden");
+    return;
+  }
+
+  noticeEmpty.classList.add("hidden");
+
+  for (const notice of notices) {
+    const item = document.createElement("article");
+    item.className = "notice-card";
+    item.innerHTML = `
+      <div class="notice-top">
+        <span class="notice-tag">${escapeHtml(notice.tag || "Notice")}</span>
+        <span class="notice-meta">${escapeHtml(notice.author || "Anonymous")} · ${escapeHtml(notice.posted || "")}</span>
+      </div>
+      <p class="notice-text">${escapeHtml(notice.message || "")}</p>
+    `;
+    noticeList.appendChild(item);
+  }
+}
+
+loadNotices();
+
 function render() {
   const query = searchInput.value.trim().toLowerCase();
   const selectedRole = roleFilter.value;
