@@ -13,17 +13,9 @@
   },
   {
     "author": "Vespera",
-    "tag": {
-      "en": "Dungeon Run",
-      "fr": "Donjon"
-    },  
-    "message": {
-      "en": "This is a Notice",
-      "fr": "Ceci est une Notice"
-    },
-      "posted": {
-      "en": "Dec. 7th, 2026",
-      "fr": "7 Decembre 2026"
+    "tag": "Dungeon Run", 
+    "message": "This is a Notice",
+    "posted": "Dec. 7th, 2026"
     }
   }
 ]
