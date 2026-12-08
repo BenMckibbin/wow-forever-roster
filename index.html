@@ -7,34 +7,36 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="tavern-header">
-    <div class="container header-inner">
+<header class="tavern-header" role="banner">
+  <div class="container header-inner">
+    <a href="#top" class="brand-link">
       <img
         src="./assets/horde-banner.png"
         alt="Drapeau de la Horde"
         class="horde-flag"
         data-i18n-alt="flagAlt"
       />
-      <div class="header-copy">
-        <p class="eyebrow" data-i18n="eyebrow">WoW Forever · Taverne des amis</p>
-        <h1 data-i18n="title">Le Foyer de la Horde</h1>
-        <p class="subtitle" data-i18n="subtitle">Prends une chaise, consulte l'effectif et vois qui est prêt pour une sortie.</p>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="langSwitchAria">
-        <button type="button" id="langEn" class="lang-btn">EN</button>
-        <button type="button" id="langFr" class="lang-btn active">FR</button>
-      </div>
+    </a>
+    <div class="header-copy">
+      <p class="eyebrow" data-i18n="eyebrow">WoW Forever · Taverne des amis</p>
+      <h1 data-i18n="title">Le Foyer de la Horde</h1>
+      <p class="subtitle" data-i18n="subtitle">Prends une chaise, consulte l'effectif et vois qui est prêt pour une sortie.</p>
     </div>
+    <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="langSwitchAria">
+      <button type="button" id="langEn" class="lang-btn">EN</button>
+      <button type="button" id="langFr" class="lang-btn active">FR</button>
+    </div>
+  </div>
 
-    <nav class="container tab-bar" role="tablist" aria-label="Tavern sections" data-i18n-aria="tabNavAria">
-      <button type="button" id="tabRoster" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRoster" data-tab="roster" data-i18n="tabRoster">Effectif</button>
-      <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">Groupe (5)</button>
-      <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">Mur des classes</button>
-      <button type="button" id="tabCalendar" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelCalendar" data-tab="calendar" data-i18n="tabCalendar">Calendrier</button>
-      <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">Outils JSON</button>
-      <button type="button" id="tabMap" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMap" data-tab="map" data-i18n="tabMap">Carte</button>
-    </nav>
-  </header>
+  <nav class="container tab-bar" role="tablist" aria-label="Sections de la taverne" data-i18n-aria="tabNavAria">
+    <button type="button" id="tabRoster" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRoster" data-tab="roster" data-i18n="tabRoster">Effectif</button>
+    <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">Groupe (5)</button>
+    <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">Mur des classes</button>
+    <button type="button" id="tabCalendar" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelCalendar" data-tab="calendar" data-i18n="tabCalendar">Calendrier</button>
+    <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">Outils JSON</button>
+    <button type="button" id="tabMap" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMap" data-tab="map" data-i18n="tabMap">Carte</button>
+  </nav>
+</header>
 
   <main class="container">
     <!-- ROSTER TAB -->
