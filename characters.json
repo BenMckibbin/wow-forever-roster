@@ -1,0 +1,20 @@
+[
+  {
+    "player": "You",
+    "name": "Aethelgard",
+    "class": "Warrior",
+    "spec": "Protection",
+    "level": 45,
+    "role": "Tank",
+    "notes": "Mining / Blacksmithing — down for dungeons"
+  },
+  {
+    "player": "You",
+    "name": "Vespera",
+    "class": "Mage",
+    "spec": "Frost",
+    "level": 38,
+    "role": "DPS",
+    "notes": "Tailoring / Enchanting — leveling alt"
+  }
+]
