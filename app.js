@@ -6,6 +6,18 @@ const noticeList = document.getElementById("noticeList");
 const noticeEmpty = document.getElementById("noticeEmpty");
 const langEnBtn = document.getElementById("langEn");
 const langFrBtn = document.getElementById("langFr");
+const charGeneratorForm = document.getElementById("charGeneratorForm");
+const genPlayer = document.getElementById("genPlayer");
+const genName = document.getElementById("genName");
+const genClass = document.getElementById("genClass");
+const genSpec = document.getElementById("genSpec");
+const genLevel = document.getElementById("genLevel");
+const genRole = document.getElementById("genRole");
+const genNotesEn = document.getElementById("genNotesEn");
+const genNotesFr = document.getElementById("genNotesFr");
+const jsonOutput = document.getElementById("jsonOutput");
+const copyJsonBtn = document.getElementById("copyJsonBtn");
+const copyStatus = document.getElementById("copyStatus");
 
 const I18N = {
   en: {
@@ -29,7 +41,22 @@ const I18N = {
     defaultTag: "Notice",
     defaultAuthor: "Anonymous",
     loadRosterError: "Could not load character roster.",
-    loadNoticeError: "Could not load notice board."
+    loadNoticeError: "Could not load notice board.",
+    genEyebrow: "Roster Helper",
+    genTitle: "Add Character JSON",
+    genHint: "Fill out a character and copy the JSON snippet into characters.json on GitHub.",
+    labelPlayer: "Friend / Player",
+    labelName: "Character Name",
+    labelClass: "Class",
+    labelSpec: "Spec",
+    labelLevel: "Level",
+    labelRole: "Role",
+    labelNotesEn: "Notes (English)",
+    labelNotesFr: "Notes (French)",
+    btnGenerate: "Generate JSON",
+    btnCopy: "Copy JSON",
+    copiedMsg: "Copied to clipboard!",
+    copyFailMsg: "Could not copy automatically—select and copy manually."
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -52,7 +79,22 @@ const I18N = {
     defaultTag: "Annonce",
     defaultAuthor: "Anonyme",
     loadRosterError: "Impossible de charger l'effectif.",
-    loadNoticeError: "Impossible de charger le tableau d'affichage."
+    loadNoticeError: "Impossible de charger le tableau d'affichage.",
+    enEyebrow: "Outil d'effectif",
+    genTitle: "Générer le JSON d'un perso",
+    genHint: "Remplis la fiche puis copie le JSON dans characters.json sur GitHub.",
+    labelPlayer: "Ami / Joueur",
+    labelName: "Nom du personnage",
+    labelClass: "Classe",
+    labelSpec: "Spécialisation",
+    labelLevel: "Niveau",
+    labelRole: "Rôle",
+    labelNotesEn: "Notes (Anglais)",
+    labelNotesFr: "Notes (Français)",
+    btnGenerate: "Générer le JSON",
+    btnCopy: "Copier le JSON",
+    copiedMsg: "Copié dans le presse-papiers !",
+    copyFailMsg: "Copie auto impossible—sélectionne et copie manuellement."
   }
 };
 
