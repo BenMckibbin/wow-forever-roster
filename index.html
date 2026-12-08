@@ -27,18 +27,10 @@
     </div>
 
     <nav class="container tab-bar" role="tablist" aria-label="Sections de la taverne" data-i18n-aria="tabNavAria">
-      <button type="button" id="tabRoster" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRoster" data-tab="roster" data-i18n="tabRoster">
-        Effectif
-      </button>
-      <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">
-        Groupe (5)
-      </button>
-      <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">
-        Mur des classes
-      </button>
-      <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">
-        Outils JSON
-      </button>
+      <button type="button" id="tabRoster" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRoster" data-tab="roster" data-i18n="tabRoster">Effectif</button>
+      <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">Groupe (5)</button>
+      <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">Mur des classes</button>
+      <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">Outils JSON</button>
     </nav>
   </header>
 
@@ -51,9 +43,7 @@
           <strong id="specialTitle"></strong>
           <span id="specialDesc" class="specials-desc"></span>
         </div>
-        <button type="button" id="nextSpecialBtn" class="btn-secondary btn-small" data-i18n="nextSpecialBtn">
-          Tournée suivante
-        </button>
+        <button type="button" id="nextSpecialBtn" class="btn-secondary btn-small" data-i18n="nextSpecialBtn">Tournée suivante</button>
       </div>
 
       <section class="notice-board" aria-labelledby="noticeBoardTitle">
@@ -137,16 +127,14 @@
           </div>
           <div class="party-actions">
             <span id="partyStatus" class="party-status"></span>
-            <button type="button" id="clearPartyBtn" class="btn-secondary btn-small" data-i18n="clearPartyBtn">
-              Vider la table
-            </button>
+            <button type="button" id="clearPartyBtn" class="btn-secondary btn-small" data-i18n="clearPartyBtn">Vider la table</button>
           </div>
         </div>
         <div id="partySlots" class="party-slots"></div>
       </section>
 
       <div class="party-picker-section">
-        <h3 class="section-subtitle" data-i18n="partyPickTitle">Ajouter des personnages à la table</h3>
+        <h3 class="section-subtitle" data-i18n="partyPickTitle">Choisir des personnages pour le groupe</h3>
         <div id="partyCandidatesGrid" class="grid"></div>
       </div>
     </section>
@@ -160,7 +148,7 @@
             <h2 id="wallTitle" data-i18n="wallTitle">Mur des classes</h2>
           </div>
           <p class="generator-hint" data-i18n="wallHint">
-            Clique sur une classe pour filtrer l'effectif correspondant.
+            Clique sur l'emblème d'une classe pour filtrer l'effectif.
           </p>
         </div>
         <div id="wallOfFameGrid" class="wall-grid"></div>
