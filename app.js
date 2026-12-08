@@ -16,12 +16,11 @@ const viewGroupBtn = document.getElementById("viewGroupBtn");
 const emptyState = document.getElementById("emptyState");
 
 const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
-const VALID_TABS = ["roster", "calendar", "party", "wall", "helpers", "map"];
 const tabPanels = {
   roster: document.getElementById("panelRoster"),
-  calendar: document.getElementById("panelCalendar"),
   party: document.getElementById("panelParty"),
   wall: document.getElementById("panelWall"),
+  calendar: document.getElementById("panelCalendar"),
   helpers: document.getElementById("panelHelpers"),
   map: document.getElementById("panelMap")
 };
@@ -50,11 +49,26 @@ const modalBadges = document.getElementById("modalBadges");
 const modalProfessions = document.getElementById("modalProfessions");
 const modalType = document.getElementById("modalType");
 const modalServerFaction = document.getElementById("modalServerFaction");
+const modalIdentityMeta = document.getElementById("modalIdentityMeta");
 const modalSchedule = document.getElementById("modalSchedule");
+const modalReadiness = document.getElementById("modalReadiness");
+const modalLocation = document.getElementById("modalLocation");
 const modalNotes = document.getElementById("modalNotes");
 const modalBioBlock = document.getElementById("modalBioBlock");
 const modalBio = document.getElementById("modalBio");
+const modalSkillsBlock = document.getElementById("modalSkillsBlock");
+const modalSkillsText = document.getElementById("modalSkillsText");
+const modalGearBlock = document.getElementById("modalGearBlock");
+const modalGearText = document.getElementById("modalGearText");
+const modalProgressionBlock = document.getElementById("modalProgressionBlock");
+const modalProgressionText = document.getElementById("modalProgressionText");
+const modalRawBlock = document.getElementById("modalRawBlock");
+const modalRawPre = document.getElementById("modalRawPre");
 const modalPartyBtn = document.getElementById("modalPartyBtn");
+
+const wowsimsInput = document.getElementById("wowsimsInput");
+const parseWoWSimsBtn = document.getElementById("parseWoWSimsBtn");
+const wowsimsStatus = document.getElementById("wowsimsStatus");
 
 const charGeneratorForm = document.getElementById("charGeneratorForm");
 const genPlayer = document.getElementById("genPlayer");
@@ -96,41 +110,12 @@ const eventJsonOutput = document.getElementById("eventJsonOutput");
 const copyEventJsonBtn = document.getElementById("copyEventJsonBtn");
 const copyEventStatus = document.getElementById("copyEventStatus");
 
-const wowsimsInput = document.getElementById("wowsimsInput");
-const parseWoWSimsBtn = document.getElementById("parseWoWSimsBtn");
-const wowsimsStatus = document.getElementById("wowsimsStatus");
-
-const modalIdentityMeta = document.getElementById("modalIdentityMeta");
-const modalReadiness = document.getElementById("modalReadiness");
-const modalLocation = document.getElementById("modalLocation");
-const modalSkillsBlock = document.getElementById("modalSkillsBlock");
-const modalSkillsText = document.getElementById("modalSkillsText");
-const modalGearBlock = document.getElementById("modalGearBlock");
-const modalGearText = document.getElementById("modalGearText");
-const modalProgressionBlock = document.getElementById("modalProgressionBlock");
-const modalProgressionText = document.getElementById("modalProgressionText");
-const modalRawBlock = document.getElementById("modalRawBlock");
-const modalRawPre = document.getElementById("modalRawPre");
-
 const mapPinsLayer = document.getElementById("mapPinsLayer");
 const mapSummary = document.getElementById("mapSummary");
 const mapSelectedTitle = document.getElementById("mapSelectedTitle");
 const mapSelectedMeta = document.getElementById("mapSelectedMeta");
 const mapSelectedNotes = document.getElementById("mapSelectedNotes");
 const mapOpenModalBtn = document.getElementById("mapOpenModalBtn");
-
-const ZONE_MAP_PINS = {
-  "orgrimmar": { x: 54, y: 38 },
-  "thunder bluff": { x: 46, y: 50 },
-  "les pitons du tonnerre": { x: 46, y: 50 },
-  "undercity": { x: 61, y: 27 },
-  "fossoyeuse": { x: 61, y: 27 },
-  "the barrens": { x: 52, y: 56 },
-  "les tarides": { x: 52, y: 56 },
-  "durotar": { x: 56, y: 44 },
-  "stonetalon mountains": { x: 45, y: 42 },
-  "les serres-rocheuses": { x: 45, y: 42 }
-};
 
 const I18N = {
   en: {
@@ -139,12 +124,14 @@ const I18N = {
     eyebrow: "WoW Forever · Friends' Taproom",
     title: "The Horde Hearth",
     subtitle: "Pull up a chair, browse the roster, and see who is ready for a run.",
+    langSwitchAria: "Language switcher",
     tabNavAria: "Tavern sections",
     tabRoster: "Roster",
     tabParty: "5-Man Party",
     tabWall: "Wall of Fame",
     tabCalendar: "Calendar",
     tabHelpers: "JSON Helpers",
+    tabMap: "Map",
     searchPlaceholder: "Search character, friend, class, spec, profession, or notes...",
     searchAria: "Search characters",
     roleAria: "Filter by role",
@@ -221,9 +208,16 @@ const I18N = {
     modalCloseAria: "Close character details",
     detailType: "Character Type",
     detailServer: "Server / Faction",
+    detailIdentityMeta: "Identity & XP",
     detailSchedule: "Availability",
+    detailReadiness: "Hearth / Gold / Bags",
+    detailLocation: "Location & Group",
     detailNotes: "Notes",
     detailBio: "Tavern Bio",
+    detailSkills: "Professions, Skills & Recipes",
+    detailGear: "Gear, Enchants & Stats",
+    detailProgression: "Attunements & Reputations",
+    detailRawExport: "Raw Addon / WoWSims Snapshot",
     typeMain: "Main",
     typeAlt: "Alt",
     defaultFaction: "Horde",
@@ -231,6 +225,8 @@ const I18N = {
     genEyebrow: "Roster Helper",
     genTitle: "Add Character JSON",
     genHint: "Fill out a character and copy the JSON snippet into characters.json on GitHub.",
+    labelWoWSimsPaste: "Paste WoWSims JSON Export",
+    btnParseWoWSims: "Parse WoWSims JSON",
     labelPlayer: "Friend / Player",
     labelName: "Character Name",
     labelClass: "Class",
@@ -269,14 +265,13 @@ const I18N = {
     labelDetailsEn: "Details (English)",
     labelDetailsFr: "Details (French)",
     btnGenerateEvent: "Generate Event JSON",
-    btnCopyEvent: "Copy Event JSON", 
-    detailIdentityMeta: "Identity & XP",
-    detailReadiness: "Hearth / Gold / Bags",
-    detailLocation: "Location & Group",
-    detailSkills: "Professions, Skills & Recipes",
-    detailGear: "Gear, Enchants & Stats",
-    detailProgression: "Attunements & Reputations",
-    detailRawExport: "Raw Addon / WoWSims Snapshot"
+    btnCopyEvent: "Copy Event JSON",
+    mapEyebrow: "Azeroth Map",
+    mapTitle: "Positions on the Map",
+    mapImgAlt: "World map of Azeroth",
+    mapInspectorEyebrow: "Selected Pin",
+    mapSelectPrompt: "Click a pin to view character details.",
+    mapOpenCharBtn: "Open Character Sheet"
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -284,12 +279,14 @@ const I18N = {
     eyebrow: "WoW Forever · Taverne des amis",
     title: "Le Foyer de la Horde",
     subtitle: "Prends une chaise, consulte l'effectif et vois qui est prêt pour une sortie.",
+    langSwitchAria: "Sélecteur de langue",
     tabNavAria: "Sections de la taverne",
     tabRoster: "Effectif",
     tabParty: "Groupe (5)",
     tabWall: "Mur des classes",
     tabCalendar: "Calendrier",
     tabHelpers: "Outils JSON",
+    tabMap: "Carte",
     searchPlaceholder: "Rechercher un perso, un ami, une classe, un métier ou des notes...",
     searchAria: "Rechercher des personnages",
     roleAria: "Filtrer par rôle",
@@ -366,9 +363,16 @@ const I18N = {
     modalCloseAria: "Fermer la fiche du personnage",
     detailType: "Type de perso",
     detailServer: "Serveur / Faction",
+    detailIdentityMeta: "Identité & XP",
     detailSchedule: "Disponibilités",
+    detailReadiness: "Pierre / Or / Sacs",
+    detailLocation: "Position & Groupe",
     detailNotes: "Notes",
     detailBio: "Histoire de taverne",
+    detailSkills: "Métiers, Compétences & Recettes",
+    detailGear: "Équipement, Enchantements & Stats",
+    detailProgression: "Accès & Réputations",
+    detailRawExport: "Export brut (Addon / WoWSims)",
     typeMain: "Principal",
     typeAlt: "Reroll",
     defaultFaction: "Horde",
@@ -376,6 +380,8 @@ const I18N = {
     genEyebrow: "Outil d'effectif",
     genTitle: "Générer le JSON d'un perso",
     genHint: "Remplis la fiche puis copie le JSON dans characters.json sur GitHub.",
+    labelWoWSimsPaste: "Coller l'export JSON WoWSims",
+    btnParseWoWSims: "Importer le JSON WoWSims",
     labelPlayer: "Ami / Joueur",
     labelName: "Nom du personnage",
     labelClass: "Classe",
@@ -415,13 +421,12 @@ const I18N = {
     labelDetailsFr: "Détails (Français)",
     btnGenerateEvent: "Générer le JSON d'événement",
     btnCopyEvent: "Copier le JSON d'événement",
-    detailIdentityMeta: "Identité & XP",
-    detailReadiness: "Pierre / Or / Sacs",
-    detailLocation: "Position & Groupe",
-    detailSkills: "Métiers, Compétences & Recettes",
-    detailGear: "Équipement, Enchantements & Stats",
-    detailProgression: "Accès & Réputations",
-    detailRawExport: "Export brut (Addon / WoWSims)"
+    mapEyebrow: "Carte d'Azeroth",
+    mapTitle: "Positions sur la carte",
+    mapImgAlt: "Carte du monde d'Azeroth",
+    mapInspectorEyebrow: "Repère sélectionné",
+    mapSelectPrompt: "Clique sur un repère pour voir les détails.",
+    mapOpenCharBtn: "Ouvrir la fiche"
   }
 };
 
@@ -484,7 +489,20 @@ const STATUS_MAP = {
   Offline: { i18nKey: "statusOffline", cssClass: "status-offline" }
 };
 
-const VALID_TABS = ["roster", "party", "wall", "calendar", "helpers"];
+const ZONE_MAP_PINS = {
+  "orgrimmar": { x: 25, y: 42 },
+  "thunder bluff": { x: 22, y: 55 },
+  "les pitons du tonnerre": { x: 22, y: 55 },
+  "undercity": { x: 75, y: 27 },
+  "fossoyeuse": { x: 75, y: 27 },
+  "the barrens": { x: 25, y: 54 },
+  "les tarides": { x: 25, y: 54 },
+  "durotar": { x: 28, y: 46 },
+  "stonetalon mountains": { x: 21, y: 46 },
+  "les serres-rocheuses": { x: 21, y: 46 }
+};
+
+const VALID_TABS = ["roster", "party", "wall", "calendar", "helpers", "map"];
 const savedLang = localStorage.getItem("hh_lang");
 const savedTab = localStorage.getItem("hh_tab");
 
@@ -494,6 +512,7 @@ let groupByFriend = false;
 let specialIndex = 0;
 let partyMembers = [];
 let activeModalCharKey = null;
+let selectedMapChar = null;
 
 let characters = [];
 let notices = [];
@@ -501,100 +520,6 @@ let events = [];
 let rosterLoadFailed = false;
 let noticeLoadFailed = false;
 let eventLoadFailed = false;
-
-let selectedMapChar = null;
-
-function getCharacterMapPosition(char) {
-  const loc = char.location || {};
-  const custom = loc.mapCoords;
-  if (custom && typeof custom.x === "number" && typeof custom.y === "number") {
-    return {
-      x: Math.max(2, Math.min(98, custom.x)),
-      y: Math.max(2, Math.min(98, custom.y))
-    };
-  }
-
-  const zoneRaw = loc.zone;
-  const candidates = [
-    typeof zoneRaw === "string" ? zoneRaw : "",
-    zoneRaw?.en || "",
-    zoneRaw?.fr || ""
-  ]
-    .map((s) => String(s).trim().toLowerCase())
-    .filter(Boolean);
-
-  for (const name of candidates) {
-    if (ZONE_MAP_PINS[name]) return ZONE_MAP_PINS[name];
-  }
-  return null;
-}
-
-function selectMapCharacter(char) {
-  selectedMapChar = char;
-  if (!char) {
-    mapSelectedTitle.textContent = t("mapSelectPrompt");
-    mapSelectedMeta.textContent = "";
-    mapSelectedNotes.textContent = "";
-    mapOpenModalBtn?.classList.add("hidden");
-    return;
-  }
-
-  const loc = char.location || {};
-  const zoneText = localizedText(loc.zone);
-  const subzoneText = localizedText(loc.subzone);
-  const placeLabel = [zoneText, subzoneText, loc.coords].filter(Boolean).join(" · ");
-
-  mapSelectedTitle.textContent = `${char.name} (${t("lvlPrefix")} ${char.level})`;
-  mapSelectedMeta.textContent = [
-    translateClass(char.class),
-    char.player || t("defaultPlayer"),
-    placeLabel
-  ]
-    .filter(Boolean)
-    .join(" · ");
-  mapSelectedNotes.textContent = localizedText(char.notes) || "";
-  mapOpenModalBtn?.classList.remove("hidden");
-  renderMapPins();
-}
-
-function renderMapPins() {
-  if (!mapPinsLayer) return;
-  mapPinsLayer.innerHTML = "";
-
-  const pinned = characters
-    .map((char) => ({ char, pos: getCharacterMapPosition(char) }))
-    .filter((item) => Boolean(item.pos));
-
-  if (mapSummary) {
-    mapSummary.textContent = currentLang === "fr"
-      ? `${pinned.length} personnage(s) placé(s) sur la carte`
-      : `${pinned.length} character(s) pinned on the map`;
-  }
-
-  for (const { char, pos } of pinned) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    const isSelected = selectedMapChar && charKey(selectedMapChar) === charKey(char);
-    btn.className = isSelected ? "map-pin active" : "map-pin";
-    btn.style.left = `${pos.x}%`;
-    btn.style.top = `${pos.y}%`;
-
-    const color = classColor(char.class);
-    btn.innerHTML = `
-      <span class="map-pin-dot" style="background:${escapeHtml(color)}"></span>
-      <span>${escapeHtml(char.name)}</span>
-    `;
-
-    btn.addEventListener("click", () => selectMapCharacter(char));
-    mapPinsLayer.appendChild(btn);
-  }
-}
-
-mapOpenModalBtn?.addEventListener("click", () => {
-  if (selectedMapChar) {
-    openCharacterModal(selectedMapChar);
-  }
-});
 
 function t(key) {
   return I18N[currentLang]?.[key] ?? I18N.fr[key] ?? I18N.en[key] ?? key;
@@ -690,12 +615,12 @@ function translateClass(classValue) {
 
 function classColor(classValue) {
   const entry = findClassEntry(classValue);
-  return entry ? entry.color : "#8e1717";
+  return entry ? entry.color : "#8c1616";
 }
 
 function renderClassIconHtml(classValue) {
   const entry = findClassEntry(classValue);
-  const color = entry ? entry.color : "#e6c854";
+  const color = entry ? entry.color : "#e1c44d";
   const label = translateClass(classValue) || "Class";
   const code = entry ? entry.code : label.slice(0, 2).toUpperCase();
   const iconSrc = entry ? entry.icon : "";
@@ -760,748 +685,6 @@ function translateStatus(statusValue) {
   }
   const key = canonicalStatus(statusValue);
   return t(STATUS_MAP[key].i18nKey);
-}
-
-function openCharacterModal(char) {
-  if (!charModal || typeof charModal.showModal !== "function") return;
-  activeModalCharKey = charKey(char);
-
-  const color = classColor(char.class);
-  const cardEl = charModal.querySelector(".modal-card");
-  if (cardEl) cardEl.style.borderTopColor = color;
-
-  modalClassIconWrap.style.borderColor = color;
-  modalClassIconWrap.innerHTML = renderClassIconHtml(char.class);
-
-  const playerLabel = char.player || t("defaultPlayer");
-  const roleLabel = translateRole(char.role);
-  modalPlayerRole.textContent = `${playerLabel} · ${roleLabel}`;
-
-  modalCharName.textContent = `${char.name} (${t("lvlPrefix")} ${char.level})`;
-  modalCharName.style.color = color;
-
-  const classLabel = translateClass(char.class);
-  const specLabel = localizedText(char.spec);
-  modalClassSpec.textContent = specLabel ? `${classLabel} — ${specLabel}` : classLabel;
-
-  const statusKey = canonicalStatus(char.status);
-  const statusLabel = translateStatus(char.status);
-  const statusCss = STATUS_MAP[statusKey]?.cssClass || "status-leveling";
-  modalBadges.innerHTML = `
-    <span class="badge">${escapeHtml(roleLabel)}</span>
-    <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
-  `;
-
-  const profs = getCharacterProfessions(char);
-  modalProfessions.innerHTML =
-    profs.length > 0
-      ? profs.map((p) => `<span class="prof-chip">${escapeHtml(p.label)}</span>`).join("")
-      : "";
-
-  const isMain = String(char.mainOrAlt || "").toLowerCase() === "main";
-  modalType.textContent = isMain ? t("typeMain") : t("typeAlt");
-
-  const serverText = localizedText(char.server) || "WoW Forever";
-  const factionText = localizedText(char.faction) || t("defaultFaction");
-  modalServerFaction.textContent = `${serverText} · ${factionText}`;
-
-  const scheduleText = localizedText(char.playSchedule);
-  modalSchedule.textContent = scheduleText || t("notSpecified");
-
-  modalNotes.textContent = localizedText(char.notes) || "—";
-
-  const bioText = localizedText(char.bio);
-  if (bioText) {
-    modalBio.textContent = bioText;
-    modalBioBlock.classList.remove("hidden");
-  } else {
-    modalBio.textContent = "";
-    modalBioBlock.classList.add("hidden");
-  }
-
-  syncModalPartyButton();
-  charModal.showModal();
-}
-
-function generateEventSnippet() {
-  const slugBase = (genEventTitleEn.value || genEventTitleFr.value || "event")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")
-    .slice(0, 24);
-  const datePart = (genEventDate.value || "date").trim();
-  const entry = {
-    id: `${datePart}-${slugBase || "event"}`,
-    date: datePart,
-    time: (genEventTime?.value || "").trim(),
-    category: genEventCategory?.value || "Dungeon",
-    host: (genEventHost?.value || "").trim() || t("defaultAuthor"),
-    title: buildNotesField(genEventTitleEn?.value || "", genEventTitleFr?.value || ""),
-    details: buildNotesField(genEventDetailsEn?.value || "", genEventDetailsFr?.value || "")
-  };
-
-  const formatted = JSON.stringify(entry, null, 2);
-  if (eventJsonOutput) {
-    eventJsonOutput.innerHTML = `<code>${escapeHtml(formatted)}</code>`;
-  }
-  if (copyEventStatus) {
-    copyEventStatus.textContent = "";
-  }
-}
-
-if (eventGeneratorForm) {
-  eventGeneratorForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    generateEventSnippet();
-  });
-}
-
-if (copyEventJsonBtn) {
-  copyEventJsonBtn.addEventListener("click", async () => {
-    const text = eventJsonOutput?.textContent?.trim() || "";
-    if (!text || text === "[]") {
-      generateEventSnippet();
-    }
-    try {
-      await navigator.clipboard.writeText(eventJsonOutput?.textContent?.trim() || "");
-      if (copyEventStatus) copyEventStatus.textContent = t("copiedMsg");
-    } catch (err) {
-      console.error(err);
-      if (copyEventStatus) copyEventStatus.textContent = t("copyFailMsg");
-    }
-  });
-}
-
-function syncModalPartyButton() {
-  if (!activeModalCharKey) return;
-  const isInParty = partyMembers.includes(activeModalCharKey);
-  modalPartyBtn.textContent = isInParty ? t("inParty") : t("addToParty");
-  modalPartyBtn.classList.toggle("active", isInParty);
-}
-
-function renderSpecial() {
-  const item = TAPROOM_SPECIALS[specialIndex % TAPROOM_SPECIALS.length];
-  specialTitle.textContent = currentLang === "fr" ? item.frTitle : item.enTitle;
-  specialDesc.textContent = currentLang === "fr" ? item.frDesc : item.enDesc;
-}
-
-function renderPartyBuilder() {
-  const selectedChars = partyMembers
-    .map((key) => characters.find((c) => charKey(c) === key))
-    .filter(Boolean);
-
-  let tanks = 0;
-  let healers = 0;
-  let dps = 0;
-  for (const c of selectedChars) {
-    const r = canonicalRole(c.role);
-    if (r === "Tank") tanks += 1;
-    else if (r === "Healer") healers += 1;
-    else dps += 1;
-  }
-
-  const missing = [];
-  if (tanks < 1) missing.push(`${1 - tanks} ${t("roleTank")}`);
-  if (healers < 1) missing.push(`${1 - healers} ${t("roleHealer")}`);
-  if (dps < 3) missing.push(`${3 - dps} ${t("roleDps")}`);
-
-  if (missing.length === 0 && selectedChars.length === 5) {
-    partyStatusEl.textContent = t("partyReady");
-  } else if (missing.length > 0) {
-    partyStatusEl.textContent = `${t("partyNeed")}: ${missing.join(", ")} (${selectedChars.length}/5)`;
-  } else {
-    partyStatusEl.textContent = `${selectedChars.length}/5`;
-  }
-
-  const slotTemplates = [
-    { roleLabel: t("roleTank") },
-    { roleLabel: t("roleHealer") },
-    { roleLabel: `${t("roleDps")} 1` },
-    { roleLabel: `${t("roleDps")} 2` },
-    { roleLabel: `${t("roleDps")} 3` }
-  ];
-
-  partySlotsEl.innerHTML = "";
-  for (let i = 0; i < 5; i++) {
-    const member = selectedChars[i] || null;
-    const slot = document.createElement("div");
-    slot.className = member ? "party-slot filled" : "party-slot";
-
-    if (member) {
-      slot.innerHTML = `
-        <span class="party-slot-role">${escapeHtml(slotTemplates[i].roleLabel)}</span>
-        <span class="party-slot-name">${escapeHtml(member.name)}</span>
-        <span class="party-slot-sub">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(member.level))} · ${escapeHtml(member.player || t("defaultPlayer"))}</span>
-        <button type="button" class="party-slot-remove" data-remove-key="${escapeHtml(charKey(member))}">${escapeHtml(t("removeBtn"))}</button>
-      `;
-    } else {
-      slot.innerHTML = `
-        <span class="party-slot-role">${escapeHtml(slotTemplates[i].roleLabel)}</span>
-        <span class="party-slot-name">${escapeHtml(t("emptySlotLabel"))}</span>
-        <span class="party-slot-sub">—</span>
-      `;
-    }
-    partySlotsEl.appendChild(slot);
-  }
-
-  partySlotsEl.querySelectorAll("[data-remove-key]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      togglePartyMember(btn.dataset.removeKey);
-    });
-  });
-
-  partyCandidatesGrid.innerHTML = "";
-  const sortedByLvl = sortCharacters(characters, "levelDesc");
-  for (const char of sortedByLvl) {
-    partyCandidatesGrid.appendChild(buildCharacterCard(char));
-  }
-}
-
-function renderWallOfFame() {
-  wallOfFameGrid.innerHTML = "";
-
-  for (const cls of CLASS_DATA) {
-    const matching = characters.filter((c) => canonicalClass(c.class) === cls.canonical);
-    const highestLvl = matching.reduce(
-      (max, c) => Math.max(max, Number(c.level) || 0),
-      0
-    );
-
-    const card = document.createElement("article");
-    card.className = "wall-card";
-    card.style.borderTopColor = cls.color;
-
-    const label = cls[currentLang] || cls.canonical;
-    const statLine =
-      matching.length > 0
-        ? `${matching.length} ${t("wallCountSuffix")} · ${t("wallMaxPrefix")} ${t("lvlPrefix")} ${highestLvl}`
-        : t("wallNone");
-
-    card.innerHTML = `
-      <div class="wall-emblem-box" style="border-color: ${escapeHtml(cls.color)}">
-        ${renderClassIconHtml(cls.canonical)}
-      </div>
-      <h3 class="wall-class-name" style="color: ${escapeHtml(cls.color)}">${escapeHtml(label)}</h3>
-      <p class="wall-stats">${escapeHtml(statLine)}</p>
-    `;
-
-    card.addEventListener("click", () => {
-      classFilter.value = cls.canonical;
-      renderRoster();
-      setActiveTab("roster");
-    });
-
-    wallOfFameGrid.appendChild(card);
-  }
-}
-
-function formatEventDate(dateStr) {
-  if (!dateStr) return "";
-  const parts = String(dateStr).split("-");
-  if (parts.length === 3) {
-    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    if (!Number.isNaN(dt.getTime())) {
-      return dt.toLocaleDateString(currentLang === "fr" ? "fr-CA" : "en-US", {
-        month: "short",
-        day: "numeric"
-      });
-    }
-  }
-  return String(dateStr);
-}
-
-function isPastEvent(dateStr) {
-  if (!dateStr) return false;
-  const today = new Date();
-  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  return String(dateStr) < todayIso;
-}
-
-function translateEventCategory(cat) {
-  const keyMap = {
-    Dungeon: "calCatDungeon",
-    Crafting: "calCatCrafting",
-    Leveling: "calCatLeveling",
-    News: "calCatNews"
-  };
-  return keyMap[cat] ? t(keyMap[cat]) : String(cat || "");
-}
-
-async function loadEvents() {
-  try {
-    const response = await fetch("./events.json");
-    if (!response.ok) throw new Error("Failed to load events.json");
-    const data = await response.json();
-    events = Array.isArray(data) ? data : [];
-    eventLoadFailed = false;
-  } catch (err) {
-    eventLoadFailed = true;
-    console.error(err);
-  }
-  renderCalendar();
-}
-
-function renderCalendar() {
-  if (!calendarList || !calendarEmpty) return;
-  calendarList.innerHTML = "";
-
-  if (eventLoadFailed) {
-    calendarEmpty.textContent = t("calLoadError");
-    calendarEmpty.classList.remove("hidden");
-    return;
-  }
-
-  const selectedCategory = calCategoryFilter ? calCategoryFilter.value : "ALL";
-  const includePast = calShowPast ? calShowPast.checked : false;
-
-  const filtered = events
-    .filter((ev) => {
-      const catMatches = selectedCategory === "ALL" || ev.category === selectedCategory;
-      const dateMatches = includePast || !isPastEvent(ev.date);
-      return catMatches && dateMatches;
-    })
-    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
-
-  if (filtered.length === 0) {
-    calendarEmpty.textContent = t("calEmpty");
-    calendarEmpty.classList.remove("hidden");
-    return;
-  }
-
-  calendarEmpty.classList.add("hidden");
-
-  for (const ev of filtered) {
-    const entry = document.createElement("article");
-    entry.className = "scroll-entry";
-
-    const dateText = formatEventDate(ev.date);
-    const timeText = ev.time ? String(ev.time) : "";
-    const catText = translateEventCategory(ev.category);
-    const titleText = localizedText(ev.title);
-    const detailsText = localizedText(ev.details);
-    const hostText = ev.host ? `${t("calHostedBy")} ${ev.host}` : "";
-
-    entry.innerHTML = `
-      <div class="scroll-date-box">
-        <span class="scroll-date-main">${escapeHtml(dateText)}</span>
-        ${timeText ? `<span class="scroll-date-time">${escapeHtml(timeText)}</span>` : ""}
-      </div>
-      <div>
-        <div class="scroll-entry-top">
-          <h3 class="scroll-entry-title">${escapeHtml(titleText)}</h3>
-          <div class="card-badges">
-            ${catText ? `<span class="badge">${escapeHtml(catText)}</span>` : ""}
-            ${hostText ? `<span class="scroll-entry-host">${escapeHtml(hostText)}</span>` : ""}
-          </div>
-        </div>
-        ${detailsText ? `<p class="scroll-entry-desc">${escapeHtml(detailsText)}</p>` : ""}
-      </div>
-    `;
-    calendarList.appendChild(entry);
-  }
-}
-
-function togglePartyMember(key) {
-  const exists = partyMembers.includes(key);
-  if (exists) {
-    partyMembers = partyMembers.filter((k) => k !== key);
-  } else {
-    if (partyMembers.length >= 5) {
-      partyStatusEl.textContent = t("partyFullMsg");
-      return;
-    }
-    partyMembers.push(key);
-  }
-  syncModalPartyButton();
-  renderPartyBuilder();
-  renderRoster();
-}
-
-function applyStaticTranslations() {
-  document.documentElement.lang = currentLang;
-  document.title = t("pageTitle");
-
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const translated = t(el.dataset.i18n);
-    if (translated) {
-      el.textContent = translated;
-    }
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-
-  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
-    el.setAttribute("aria-label", t(el.dataset.i18nAria));
-  });
-
-  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
-    el.alt = t(el.dataset.i18nAlt);
-  });
-
-  langEnBtn.classList.toggle("active", currentLang === "en");
-  langFrBtn.classList.toggle("active", currentLang === "fr");
-
-  renderSpecial();
-  renderPartyBuilder();
-  renderWallOfFame();
-  renderCalendar();
-}
-
-function setLanguage(lang) {
-  currentLang = lang === "en" ? "en" : "fr";
-  localStorage.setItem("hh_lang", currentLang);
-  applyStaticTranslations();
-  renderNotices();
-  renderRoster();
-}
-
-function setViewMode(byFriend) {
-  groupByFriend = Boolean(byFriend);
-  viewGridBtn.classList.toggle("active", !groupByFriend);
-  viewGroupBtn.classList.toggle("active", groupByFriend);
-  renderRoster();
-}
-
-async function loadCharacters() {
-  try {
-    const response = await fetch("./characters.json");
-    if (!response.ok) throw new Error("Failed to load characters.json");
-    characters = await response.json();
-    rosterLoadFailed = false;
-  } catch (err) {
-    rosterLoadFailed = true;
-    console.error(err);
-  }
-  renderPartyBuilder();
-  renderWallOfFame();
-  renderRoster();
-}
-
-async function loadNotices() {
-  try {
-    const response = await fetch("./notices.json");
-    if (!response.ok) throw new Error("Failed to load notices.json");
-    notices = await response.json();
-    noticeLoadFailed = false;
-  } catch (err) {
-    noticeLoadFailed = true;
-    console.error(err);
-  }
-  renderNotices();
-}
-
-function renderNotices() {
-  noticeList.innerHTML = "";
-
-  if (noticeLoadFailed) {
-    noticeEmpty.textContent = t("loadNoticeError");
-    noticeEmpty.classList.remove("hidden");
-    return;
-  }
-
-  if (!Array.isArray(notices) || notices.length === 0) {
-    noticeEmpty.textContent = t("noticeEmpty");
-    noticeEmpty.classList.remove("hidden");
-    return;
-  }
-
-  noticeEmpty.classList.add("hidden");
-
-  for (const notice of notices) {
-    const item = document.createElement("article");
-    item.className = "notice-card";
-    const tag = localizedText(notice.tag) || t("defaultTag");
-    const author = notice.author || t("defaultAuthor");
-    const posted = localizedText(notice.posted);
-    const message = localizedText(notice.message);
-
-    item.innerHTML = `
-      <div class="notice-top">
-        <span class="notice-tag">${escapeHtml(tag)}</span>
-        <span class="notice-meta">${escapeHtml(author)}${posted ? ` · ${escapeHtml(posted)}` : ""}</span>
-      </div>
-      <p class="notice-text">${escapeHtml(message)}</p>
-    `;
-    noticeList.appendChild(item);
-  }
-}
-
-function sortCharacters(list, mode) {
-  const copy = [...list];
-  if (mode === "nameAsc") {
-    copy.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), currentLang));
-  } else if (mode === "playerAsc") {
-    copy.sort((a, b) => {
-      const byPlayer = String(a.player || "").localeCompare(String(b.player || ""), currentLang);
-      if (byPlayer !== 0) return byPlayer;
-      return (Number(b.level) || 0) - (Number(a.level) || 0);
-    });
-  } else {
-    copy.sort((a, b) => {
-      const byLevel = (Number(b.level) || 0) - (Number(a.level) || 0);
-      if (byLevel !== 0) return byLevel;
-      return String(a.name || "").localeCompare(String(b.name || ""), currentLang);
-    });
-  }
-  return copy;
-}
-
-function buildCharacterCard(char) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const color = classColor(char.class);
-  card.style.borderTopColor = color;
-
-  const classLabel = translateClass(char.class);
-  const specLabel = localizedText(char.spec);
-  const roleLabel = translateRole(char.role);
-  const notesLabel = localizedText(char.notes);
-  const playerLabel = char.player || t("defaultPlayer");
-
-  const statusKey = canonicalStatus(char.status);
-  const statusLabel = translateStatus(char.status);
-  const statusCss = STATUS_MAP[statusKey]?.cssClass || "status-leveling";
-
-  const profs = getCharacterProfessions(char);
-  const profHtml =
-    profs.length > 0
-      ? `<div class="prof-list">${profs.map((p) => `<span class="prof-chip">${escapeHtml(p.label)}</span>`).join("")}</div>`
-      : "";
-
-  const key = charKey(char);
-  const isInParty = partyMembers.includes(key);
-
-  card.innerHTML = `
-    <div class="card-top">
-      <div class="card-title-group">
-        <span class="class-icon-wrap" style="border-color: ${escapeHtml(color)}">${renderClassIconHtml(char.class)}</span>
-        <h2 class="char-name" style="color: ${escapeHtml(color)}">${escapeHtml(char.name)}</h2>
-      </div>
-      <span class="level">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(char.level))}</span>
-    </div>
-    <p class="meta">${escapeHtml(classLabel)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <strong>${escapeHtml(playerLabel)}</strong></p>
-    <div class="card-badges">
-      <span class="badge">${escapeHtml(roleLabel)}</span>
-      <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
-    </div>
-    ${profHtml}
-    <p class="notes">${escapeHtml(notesLabel)}</p>
-    <div class="card-footer-actions">
-      <button type="button" class="party-toggle-btn ${isInParty ? "active" : ""}" data-party-key="${escapeHtml(key)}">
-        ${escapeHtml(isInParty ? t("inParty") : t("addToParty"))}
-      </button>
-    </div>
-  `;
-
-  const btn = card.querySelector("[data-party-key]");
-  btn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    togglePartyMember(key);
-  });
-
-  card.addEventListener("click", () => openCharacterModal(char));
-
-  return card;
-}
-
-function renderRoster() {
-  if (rosterLoadFailed) {
-    rosterGrid.className = "grid";
-    rosterGrid.innerHTML = "";
-    emptyState.textContent = t("loadRosterError");
-    emptyState.classList.remove("hidden");
-    return;
-  }
-
-  const query = searchInput.value.trim().toLowerCase();
-  const selectedRole = roleFilter.value;
-  const selectedClass = classFilter.value;
-  const selectedProf = professionFilter.value;
-
-  const filtered = characters.filter((char) => {
-    const charRoleCanonical = canonicalRole(char.role);
-    const charClassCanonical = canonicalClass(char.class);
-    const charProfs = getCharacterProfessions(char);
-
-    const matchesRole = selectedRole === "ALL" || charRoleCanonical === selectedRole;
-    const matchesClass = selectedClass === "ALL" || charClassCanonical === selectedClass;
-    const matchesProf =
-      selectedProf === "ALL" ||
-      charProfs.some((p) => p.canonical.toLowerCase() === selectedProf.toLowerCase());
-
-    const classDisplay = translateClass(char.class);
-    const roleDisplay = translateRole(char.role);
-    const statusDisplay = translateStatus(char.status);
-    const specText = localizedText(char.spec);
-    const notesText = localizedText(char.notes);
-    const profText = charProfs.map((p) => `${p.canonical} ${p.label}`).join(" ");
-
-    const haystack = [
-      char.player,
-      char.name,
-      typeof char.class === "string" ? char.class : "",
-      classDisplay,
-      specText,
-      typeof char.role === "string" ? char.role : "",
-      roleDisplay,
-      statusDisplay,
-      profText,
-      notesText
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    const matchesQuery = !query || haystack.includes(query);
-    return matchesRole && matchesClass && matchesProf && matchesQuery;
-  });
-
-  const sorted = sortCharacters(filtered, sortSelect.value);
-
-  rosterGrid.innerHTML = "";
-
-  if (sorted.length === 0) {
-    rosterGrid.className = "grid";
-    emptyState.textContent = t("rosterEmpty");
-    emptyState.classList.remove("hidden");
-    return;
-  }
-
-  emptyState.classList.add("hidden");
-
-  if (!groupByFriend) {
-    rosterGrid.className = "grid";
-    for (const char of sorted) {
-      rosterGrid.appendChild(buildCharacterCard(char));
-    }
-    return;
-  }
-
-  rosterGrid.className = "friend-groups";
-  const groupsMap = new Map();
-  for (const char of sorted) {
-    const owner = char.player || t("defaultPlayer");
-    if (!groupsMap.has(owner)) {
-      groupsMap.set(owner, []);
-    }
-    groupsMap.get(owner).push(char);
-  }
-
-  for (const [owner, chars] of groupsMap.entries()) {
-    const section = document.createElement("section");
-    section.className = "friend-group";
-
-    const heading = document.createElement("h3");
-    heading.className = "friend-group-title";
-    heading.textContent = `${owner} (${chars.length})`;
-
-    const subGrid = document.createElement("div");
-    subGrid.className = "grid";
-    for (const char of chars) {
-      subGrid.appendChild(buildCharacterCard(char));
-    }
-
-    section.appendChild(heading);
-    section.appendChild(subGrid);
-    rosterGrid.appendChild(section);
-  }
-}
-
-function buildNotesField(enText, frText) {
-  const en = enText.trim();
-  const fr = frText.trim();
-  if (en && fr && en !== fr) {
-    return { en, fr };
-  }
-  return fr || en || "";
-}
-
-function parseProfessionsInput(raw) {
-  return String(raw || "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
-
-function generateCharacterSnippet() {
-  const profList = parseProfessionsInput(genProfessions.value);
-  const entry = {
-    player: genPlayer.value.trim(),
-    name: genName.value.trim(),
-    class: genClass.value,
-    spec: genSpec.value.trim(),
-    level: Number(genLevel.value) || 1,
-    role: genRole.value,
-    status: genStatus.value,
-    professions: profList,
-    notes: buildNotesField(genNotesEn.value, genNotesFr.value)
-  };
-
-  const formatted = JSON.stringify(entry, null, 2);
-  jsonOutput.innerHTML = `<code>${escapeHtml(formatted)}</code>`;
-  copyStatus.textContent = "";
-}
-
-function generateNoticeSnippet() {
-  const entry = {
-    author: genNoticeAuthor.value.trim() || t("defaultAuthor"),
-    tag: buildNotesField(genNoticeTagEn.value, genNoticeTagFr.value) || t("defaultTag"),
-    message: buildNotesField(genNoticeMessageEn.value, genNoticeMessageFr.value),
-    posted: buildNotesField(genNoticePostedEn.value, genNoticePostedFr.value)
-  };
-
-  const formatted = JSON.stringify(entry, null, 2);
-  noticeJsonOutput.innerHTML = `<code>${escapeHtml(formatted)}</code>`;
-  copyNoticeStatus.textContent = "";
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
-function guessCanonicalRoleFromClass(className) {
-  const c = canonicalClass(className).toLowerCase();
-  if (c === "warrior" || c === "paladin" || c === "druid") return "Tank";
-  if (c === "priest" || c === "shaman") return "Healer";
-  return "DPS";
-}
-
-function extractWoWSimsCharacter(raw) {
-  const parsed = JSON.parse(raw);
-  // Support either a top-level character object or a wrapper like { character: {...} } or an array
-  const obj = Array.isArray(parsed)
-    ? parsed[0] || {}
-    : parsed.character || parsed.player || parsed;
-
-  const rawClass = obj.class || parsed.class || "Warrior";
-  const matchedClass = canonicalClass(rawClass) || "Warrior";
-  const level = Number(obj.level ?? parsed.level ?? 1) || 1;
-  const name = String(obj.name || parsed.name || "").trim();
-
-  let spec = "";
-  if (typeof obj.spec === "string") {
-    spec = obj.spec;
-  } else if (obj.spec && typeof obj.spec === "object") {
-    spec = obj.spec.name || obj.spec[currentLang] || obj.spec.en || obj.spec.fr || "";
-  } else if (typeof obj.talents === "string") {
-    spec = obj.talents;
-  }
-
-  return {
-    name,
-    class: matchedClass,
-    spec: String(spec).trim(),
-    level,
-    role: guessCanonicalRoleFromClass(matchedClass)
-  };
 }
 
 function formatCopperToGold(copper) {
@@ -1595,13 +778,9 @@ function openCharacterModal(char) {
   const goldText = formatCopperToGold(readiness.moneyCopper);
   const bagText =
     readiness.bags && typeof readiness.bags.free === "number" && typeof readiness.bags.total === "number"
-      ? `Bags ${readiness.bags.free}/${readiness.bags.total} free`
+      ? `Bags ${readiness.bags.free}/${readiness.bags.total}`
       : "";
-  const readyParts = [
-    hearthText ? `Hearth: ${hearthText}` : "",
-    goldText,
-    bagText
-  ].filter(Boolean);
+  const readyParts = [hearthText ? `Hearth: ${hearthText}` : "", goldText, bagText].filter(Boolean);
   modalReadiness.textContent = readyParts.length > 0 ? readyParts.join(" · ") : t("notSpecified");
 
   const zoneText = localizedText(location.zone);
@@ -1687,121 +866,797 @@ function openCharacterModal(char) {
   charModal.showModal();
 }
 
-parseWoWSimsBtn?.addEventListener("click", () => {
-  const text = (wowsimsInput?.value || "").trim();
-  if (!text) {
-    wowsimsStatus.textContent = currentLang === "fr"
-      ? "Colle d'abord un JSON WoWSims."
-      : "Paste a WoWSims JSON snippet first.";
+function syncModalPartyButton() {
+  if (!activeModalCharKey || !modalPartyBtn) return;
+  const isInParty = partyMembers.includes(activeModalCharKey);
+  modalPartyBtn.textContent = isInParty ? t("inParty") : t("addToParty");
+  modalPartyBtn.classList.toggle("active", isInParty);
+}
+
+function renderSpecial() {
+  if (!specialTitle || !specialDesc) return;
+  const item = TAPROOM_SPECIALS[specialIndex % TAPROOM_SPECIALS.length];
+  specialTitle.textContent = currentLang === "fr" ? item.frTitle : item.enTitle;
+  specialDesc.textContent = currentLang === "fr" ? item.frDesc : item.enDesc;
+}
+
+function renderPartyBuilder() {
+  if (!partySlotsEl || !partyStatusEl || !partyCandidatesGrid) return;
+
+  const selectedChars = partyMembers
+    .map((key) => characters.find((c) => charKey(c) === key))
+    .filter(Boolean);
+
+  let tanks = 0;
+  let healers = 0;
+  let dps = 0;
+  for (const c of selectedChars) {
+    const r = canonicalRole(c.role);
+    if (r === "Tank") tanks += 1;
+    else if (r === "Healer") healers += 1;
+    else dps += 1;
+  }
+
+  const missing = [];
+  if (tanks < 1) missing.push(`${1 - tanks} ${t("roleTank")}`);
+  if (healers < 1) missing.push(`${1 - healers} ${t("roleHealer")}`);
+  if (dps < 3) missing.push(`${3 - dps} ${t("roleDps")}`);
+
+  if (missing.length === 0 && selectedChars.length === 5) {
+    partyStatusEl.textContent = t("partyReady");
+  } else if (missing.length > 0) {
+    partyStatusEl.textContent = `${t("partyNeed")}: ${missing.join(", ")} (${selectedChars.length}/5)`;
+  } else {
+    partyStatusEl.textContent = `${selectedChars.length}/5`;
+  }
+
+  const slotTemplates = [
+    { roleLabel: t("roleTank") },
+    { roleLabel: t("roleHealer") },
+    { roleLabel: `${t("roleDps")} 1` },
+    { roleLabel: `${t("roleDps")} 2` },
+    { roleLabel: `${t("roleDps")} 3` }
+  ];
+
+  partySlotsEl.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const member = selectedChars[i] || null;
+    const slot = document.createElement("div");
+    slot.className = member ? "party-slot filled" : "party-slot";
+
+    if (member) {
+      slot.innerHTML = `
+        <span class="party-slot-role">${escapeHtml(slotTemplates[i].roleLabel)}</span>
+        <span class="party-slot-name">${escapeHtml(member.name)}</span>
+        <span class="party-slot-sub">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(member.level))} · ${escapeHtml(member.player || t("defaultPlayer"))}</span>
+        <button type="button" class="party-slot-remove" data-remove-key="${escapeHtml(charKey(member))}">${escapeHtml(t("removeBtn"))}</button>
+      `;
+    } else {
+      slot.innerHTML = `
+        <span class="party-slot-role">${escapeHtml(slotTemplates[i].roleLabel)}</span>
+        <span class="party-slot-name">${escapeHtml(t("emptySlotLabel"))}</span>
+        <span class="party-slot-sub">—</span>
+      `;
+    }
+    partySlotsEl.appendChild(slot);
+  }
+
+  partySlotsEl.querySelectorAll("[data-remove-key]").forEach((btn) => {
+    btn.addEventListener("click", () => togglePartyMember(btn.dataset.removeKey));
+  });
+
+  partyCandidatesGrid.innerHTML = "";
+  for (const char of sortCharacters(characters, "levelDesc")) {
+    partyCandidatesGrid.appendChild(buildCharacterCard(char));
+  }
+}
+
+function renderWallOfFame() {
+  if (!wallOfFameGrid) return;
+  wallOfFameGrid.innerHTML = "";
+
+  for (const cls of CLASS_DATA) {
+    const matching = characters.filter((c) => canonicalClass(c.class) === cls.canonical);
+    const highestLvl = matching.reduce((max, c) => Math.max(max, Number(c.level) || 0), 0);
+
+    const card = document.createElement("article");
+    card.className = "wall-card";
+    card.style.borderTopColor = cls.color;
+
+    const label = cls[currentLang] || cls.canonical;
+    const statLine =
+      matching.length > 0
+        ? `${matching.length} ${t("wallCountSuffix")} · ${t("wallMaxPrefix")} ${t("lvlPrefix")} ${highestLvl}`
+        : t("wallNone");
+
+    card.innerHTML = `
+      <div class="wall-emblem-box" style="border-color: ${escapeHtml(cls.color)}">
+        ${renderClassIconHtml(cls.canonical)}
+      </div>
+      <h3 class="wall-class-name" style="color: ${escapeHtml(cls.color)}">${escapeHtml(label)}</h3>
+      <p class="wall-stats">${escapeHtml(statLine)}</p>
+    `;
+
+    card.addEventListener("click", () => {
+      if (classFilter) classFilter.value = cls.canonical;
+      renderRoster();
+      setActiveTab("roster");
+    });
+
+    wallOfFameGrid.appendChild(card);
+  }
+}
+
+function togglePartyMember(key) {
+  const exists = partyMembers.includes(key);
+  if (exists) {
+    partyMembers = partyMembers.filter((k) => k !== key);
+  } else {
+    if (partyMembers.length >= 5) {
+      if (partyStatusEl) partyStatusEl.textContent = t("partyFullMsg");
+      return;
+    }
+    partyMembers.push(key);
+  }
+  syncModalPartyButton();
+  renderPartyBuilder();
+  renderRoster();
+}
+
+function applyStaticTranslations() {
+  document.documentElement.lang = currentLang;
+  document.title = t("pageTitle");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const translated = t(el.dataset.i18n);
+    if (translated) el.textContent = translated;
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    el.alt = t(el.dataset.i18nAlt);
+  });
+
+  langEnBtn?.classList.toggle("active", currentLang === "en");
+  langFrBtn?.classList.toggle("active", currentLang === "fr");
+
+  renderSpecial();
+  renderPartyBuilder();
+  renderWallOfFame();
+  renderCalendar();
+  renderMapPins();
+}
+
+function setLanguage(lang) {
+  currentLang = lang === "en" ? "en" : "fr";
+  localStorage.setItem("hh_lang", currentLang);
+  applyStaticTranslations();
+  renderNotices();
+  renderRoster();
+}
+
+function setViewMode(byFriend) {
+  groupByFriend = Boolean(byFriend);
+  viewGridBtn?.classList.toggle("active", !groupByFriend);
+  viewGroupBtn?.classList.toggle("active", groupByFriend);
+  renderRoster();
+}
+
+async function loadCharacters() {
+  try {
+    const response = await fetch("./characters.json");
+    if (!response.ok) throw new Error("Failed to load characters.json");
+    characters = await response.json();
+    rosterLoadFailed = false;
+  } catch (err) {
+    rosterLoadFailed = true;
+    console.error(err);
+  }
+  renderPartyBuilder();
+  renderWallOfFame();
+  renderRoster();
+  renderMapPins();
+}
+
+async function loadNotices() {
+  try {
+    const response = await fetch("./notices.json");
+    if (!response.ok) throw new Error("Failed to load notices.json");
+    notices = await response.json();
+    noticeLoadFailed = false;
+  } catch (err) {
+    noticeLoadFailed = true;
+    console.error(err);
+  }
+  renderNotices();
+}
+
+async function loadEvents() {
+  try {
+    const response = await fetch("./events.json");
+    if (!response.ok) throw new Error("Failed to load events.json");
+    events = await response.json();
+    eventLoadFailed = false;
+  } catch (err) {
+    eventLoadFailed = true;
+    console.error(err);
+  }
+  renderCalendar();
+}
+
+function renderNotices() {
+  if (!noticeList || !noticeEmpty) return;
+  noticeList.innerHTML = "";
+
+  if (noticeLoadFailed) {
+    noticeEmpty.textContent = t("loadNoticeError");
+    noticeEmpty.classList.remove("hidden");
     return;
   }
 
-  try {
-    const data = extractWoWSimsCharacter(text);
-    if (data.name) genName.value = data.name;
-    genClass.value = data.class;
-    genSpec.value = data.spec;
-    genLevel.value = data.level;
-    genRole.value = data.role;
-    if (!genPlayer.value.trim()) {
-      genPlayer.value = t("defaultPlayer");
+  if (!Array.isArray(notices) || notices.length === 0) {
+    noticeEmpty.textContent = t("noticeEmpty");
+    noticeEmpty.classList.remove("hidden");
+    return;
+  }
+
+  noticeEmpty.classList.add("hidden");
+
+  for (const notice of notices) {
+    const item = document.createElement("article");
+    item.className = "notice-card";
+    const tag = localizedText(notice.tag) || t("defaultTag");
+    const author = notice.author || t("defaultAuthor");
+    const posted = localizedText(notice.posted);
+    const message = localizedText(notice.message);
+
+    item.innerHTML = `
+      <div class="notice-top">
+        <span class="notice-tag">${escapeHtml(tag)}</span>
+        <span class="notice-meta">${escapeHtml(author)}${posted ? ` · ${escapeHtml(posted)}` : ""}</span>
+      </div>
+      <p class="notice-text">${escapeHtml(message)}</p>
+    `;
+    noticeList.appendChild(item);
+  }
+}
+
+function renderCalendar() {
+  if (!calendarList || !calendarEmpty) return;
+  calendarList.innerHTML = "";
+
+  if (eventLoadFailed) {
+    calendarEmpty.textContent = t("calLoadError");
+    calendarEmpty.classList.remove("hidden");
+    return;
+  }
+
+  if (!Array.isArray(events) || events.length === 0) {
+    calendarEmpty.textContent = t("calEmpty");
+    calendarEmpty.classList.remove("hidden");
+    return;
+  }
+
+  const selectedCat = calCategoryFilter?.value || "ALL";
+  const includePast = Boolean(calShowPast?.checked);
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  const filtered = [...events]
+    .filter((ev) => {
+      const catMatch = selectedCat === "ALL" || String(ev.category || "").toLowerCase() === selectedCat.toLowerCase();
+      const dateStr = String(ev.date || "");
+      const pastMatch = includePast || !dateStr || dateStr >= todayIso;
+      return catMatch && pastMatch;
+    })
+    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+
+  if (filtered.length === 0) {
+    calendarEmpty.textContent = t("calEmpty");
+    calendarEmpty.classList.remove("hidden");
+    return;
+  }
+
+  calendarEmpty.classList.add("hidden");
+
+  for (const ev of filtered) {
+    const card = document.createElement("article");
+    card.className = "event-card";
+    const titleText = localizedText(ev.title) || "Event";
+    const detailsText = localizedText(ev.details) || "";
+    const metaParts = [ev.date, ev.time, ev.category, ev.host ? `${t("calHostedBy")}: ${ev.host}` : ""].filter(Boolean);
+
+    card.innerHTML = `
+      <div class="event-top">${escapeHtml(metaParts.join(" · "))}</div>
+      <h3 class="event-title">${escapeHtml(titleText)}</h3>
+      <p class="notes">${escapeHtml(detailsText)}</p>
+    `;
+    calendarList.appendChild(card);
+  }
+}
+
+function sortCharacters(list, mode) {
+  const copy = [...list];
+  if (mode === "nameAsc") {
+    copy.sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), currentLang));
+  } else if (mode === "playerAsc") {
+    copy.sort((a, b) => {
+      const byPlayer = String(a.player || "").localeCompare(String(b.player || ""), currentLang);
+      if (byPlayer !== 0) return byPlayer;
+      return (Number(b.level) || 0) - (Number(a.level) || 0);
+    });
+  } else {
+    copy.sort((a, b) => {
+      const byLevel = (Number(b.level) || 0) - (Number(a.level) || 0);
+      if (byLevel !== 0) return byLevel;
+      return String(a.name || "").localeCompare(String(b.name || ""), currentLang);
+    });
+  }
+  return copy;
+}
+
+function buildCharacterCard(char) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const color = classColor(char.class);
+  card.style.borderTopColor = color;
+
+  const classLabel = translateClass(char.class);
+  const specLabel = localizedText(char.spec);
+  const roleLabel = translateRole(char.role);
+  const notesLabel = localizedText(char.notes);
+  const playerLabel = char.player || t("defaultPlayer");
+
+  const statusKey = canonicalStatus(char.status);
+  const statusLabel = translateStatus(char.status);
+  const statusCss = STATUS_MAP[statusKey]?.cssClass || "status-leveling";
+
+  const profs = getCharacterProfessions(char);
+  const profHtml =
+    profs.length > 0
+      ? `<div class="prof-list">${profs.map((p) => `<span class="prof-chip">${escapeHtml(p.label)}</span>`).join("")}</div>`
+      : "";
+
+  const key = charKey(char);
+  const isInParty = partyMembers.includes(key);
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="card-title-group">
+        <span class="class-icon-wrap" style="border-color: ${escapeHtml(color)}">${renderClassIconHtml(char.class)}</span>
+        <h2 class="char-name" style="color: ${escapeHtml(color)}">${escapeHtml(char.name)}</h2>
+      </div>
+      <span class="level">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(char.level))}</span>
+    </div>
+    <p class="meta">${escapeHtml(classLabel)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <strong>${escapeHtml(playerLabel)}</strong></p>
+    <div class="card-badges">
+      <span class="badge">${escapeHtml(roleLabel)}</span>
+      <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
+    </div>
+    ${profHtml}
+    <p class="notes">${escapeHtml(notesLabel)}</p>
+    <div class="card-footer-actions">
+      <button type="button" class="party-toggle-btn ${isInParty ? "active" : ""}" data-party-key="${escapeHtml(key)}">
+        ${escapeHtml(isInParty ? t("inParty") : t("addToParty"))}
+      </button>
+    </div>
+  `;
+
+  const btn = card.querySelector("[data-party-key]");
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    togglePartyMember(key);
+  });
+
+  card.addEventListener("click", () => openCharacterModal(char));
+
+  return card;
+}
+
+function renderRoster() {
+  if (!rosterGrid || !emptyState) return;
+
+  if (rosterLoadFailed) {
+    rosterGrid.className = "grid";
+    rosterGrid.innerHTML = "";
+    emptyState.textContent = t("loadRosterError");
+    emptyState.classList.remove("hidden");
+    return;
+  }
+
+  const query = (searchInput?.value || "").trim().toLowerCase();
+  const selectedRole = roleFilter?.value || "ALL";
+  const selectedClass = classFilter?.value || "ALL";
+  const selectedProf = professionFilter?.value || "ALL";
+
+  const filtered = characters.filter((char) => {
+    const charRoleCanonical = canonicalRole(char.role);
+    const charClassCanonical = canonicalClass(char.class);
+    const charProfs = getCharacterProfessions(char);
+
+    const matchesRole = selectedRole === "ALL" || charRoleCanonical === selectedRole;
+    const matchesClass = selectedClass === "ALL" || charClassCanonical === selectedClass;
+    const matchesProf =
+      selectedProf === "ALL" ||
+      charProfs.some((p) => p.canonical.toLowerCase() === selectedProf.toLowerCase());
+
+    const classDisplay = translateClass(char.class);
+    const roleDisplay = translateRole(char.role);
+    const statusDisplay = translateStatus(char.status);
+    const specText = localizedText(char.spec);
+    const notesText = localizedText(char.notes);
+    const profText = charProfs.map((p) => `${p.canonical} ${p.label}`).join(" ");
+
+    const haystack = [
+      char.player,
+      char.name,
+      typeof char.class === "string" ? char.class : "",
+      classDisplay,
+      specText,
+      typeof char.role === "string" ? char.role : "",
+      roleDisplay,
+      statusDisplay,
+      profText,
+      notesText
+    ]
+      .join(" ")
+      .toLowerCase();
+
+    const matchesQuery = !query || haystack.includes(query);
+    return matchesRole && matchesClass && matchesProf && matchesQuery;
+  });
+
+  const sorted = sortCharacters(filtered, sortSelect?.value || "levelDesc");
+  rosterGrid.innerHTML = "";
+
+  if (sorted.length === 0) {
+    rosterGrid.className = "grid";
+    emptyState.textContent = t("rosterEmpty");
+    emptyState.classList.remove("hidden");
+    return;
+  }
+
+  emptyState.classList.add("hidden");
+
+  if (!groupByFriend) {
+    rosterGrid.className = "grid";
+    for (const char of sorted) {
+      rosterGrid.appendChild(buildCharacterCard(char));
+    }
+    return;
+  }
+
+  rosterGrid.className = "friend-groups";
+  const groupsMap = new Map();
+  for (const char of sorted) {
+    const owner = char.player || t("defaultPlayer");
+    if (!groupsMap.has(owner)) groupsMap.set(owner, []);
+    groupsMap.get(owner).push(char);
+  }
+
+  for (const [owner, chars] of groupsMap.entries()) {
+    const section = document.createElement("section");
+    section.className = "friend-group";
+
+    const heading = document.createElement("h3");
+    heading.className = "friend-group-title";
+    heading.textContent = `${owner} (${chars.length})`;
+
+    const subGrid = document.createElement("div");
+    subGrid.className = "grid";
+    for (const char of chars) {
+      subGrid.appendChild(buildCharacterCard(char));
     }
 
-    generateCharacterSnippet();
-    wowsimsStatus.textContent = currentLang === "fr"
-      ? "Données WoWSims importées dans le générateur."
-      : "WoWSims data loaded into the generator.";
-  } catch (err) {
-    console.error(err);
-    wowsimsStatus.textContent = currentLang === "fr"
-      ? "JSON invalide — vérifie le format collé."
-      : "Invalid JSON — check the pasted text.";
+    section.appendChild(heading);
+    section.appendChild(subGrid);
+    rosterGrid.appendChild(section);
   }
-});
+}
+
+function getCharacterMapPosition(char) {
+  const loc = char.location || {};
+  const custom = loc.mapCoords;
+  if (custom && typeof custom.x === "number" && typeof custom.y === "number") {
+    return {
+      x: Math.max(2, Math.min(98, custom.x)),
+      y: Math.max(2, Math.min(98, custom.y))
+    };
+  }
+
+  const zoneRaw = loc.zone;
+  const candidates = [
+    typeof zoneRaw === "string" ? zoneRaw : "",
+    zoneRaw?.en || "",
+    zoneRaw?.fr || ""
+  ]
+    .map((s) => String(s).trim().toLowerCase())
+    .filter(Boolean);
+
+  for (const name of candidates) {
+    if (ZONE_MAP_PINS[name]) return ZONE_MAP_PINS[name];
+  }
+  return null;
+}
+
+function selectMapCharacter(char) {
+  selectedMapChar = char;
+  if (!char) {
+    if (mapSelectedTitle) mapSelectedTitle.textContent = t("mapSelectPrompt");
+    if (mapSelectedMeta) mapSelectedMeta.textContent = "";
+    if (mapSelectedNotes) mapSelectedNotes.textContent = "";
+    mapOpenModalBtn?.classList.add("hidden");
+    renderMapPins();
+    return;
+  }
+
+  const loc = char.location || {};
+  const placeLabel = [localizedText(loc.zone), localizedText(loc.subzone), loc.coords].filter(Boolean).join(" · ");
+
+  if (mapSelectedTitle) mapSelectedTitle.textContent = `${char.name} (${t("lvlPrefix")} ${char.level})`;
+  if (mapSelectedMeta) {
+    mapSelectedMeta.textContent = [translateClass(char.class), char.player || t("defaultPlayer"), placeLabel]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  if (mapSelectedNotes) mapSelectedNotes.textContent = localizedText(char.notes) || "";
+  mapOpenModalBtn?.classList.remove("hidden");
+  renderMapPins();
+}
+
+function renderMapPins() {
+  if (!mapPinsLayer) return;
+  mapPinsLayer.innerHTML = "";
+
+  const pinned = characters
+    .map((char) => ({ char, pos: getCharacterMapPosition(char) }))
+    .filter((item) => Boolean(item.pos));
+
+  if (mapSummary) {
+    mapSummary.textContent = currentLang === "fr"
+      ? `${pinned.length} personnage(s) placé(s) sur la carte`
+      : `${pinned.length} character(s) pinned on the map`;
+  }
+
+  for (const { char, pos } of pinned) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const isSelected = selectedMapChar && charKey(selectedMapChar) === charKey(char);
+    btn.className = isSelected ? "map-pin active" : "map-pin";
+    btn.style.left = `${pos.x}%`;
+    btn.style.top = `${pos.y}%`;
+
+    const color = classColor(char.class);
+    btn.innerHTML = `
+      <span class="map-pin-dot" style="background:${escapeHtml(color)}"></span>
+      <span>${escapeHtml(char.name)}</span>
+    `;
+
+    btn.addEventListener("click", () => selectMapCharacter(char));
+    mapPinsLayer.appendChild(btn);
+  }
+}
+
+function buildNotesField(enText, frText) {
+  const en = enText.trim();
+  const fr = frText.trim();
+  if (en && fr && en !== fr) return { en, fr };
+  return fr || en || "";
+}
+
+function parseProfessionsInput(raw) {
+  return String(raw || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function generateCharacterSnippet() {
+  if (!jsonOutput) return;
+  const entry = {
+    player: (genPlayer?.value || "").trim(),
+    name: (genName?.value || "").trim(),
+    class: genClass?.value || "Warrior",
+    spec: (genSpec?.value || "").trim(),
+    level: Number(genLevel?.value) || 1,
+    role: genRole?.value || "DPS",
+    status: genStatus?.value || "Leveling",
+    professions: parseProfessionsInput(genProfessions?.value || ""),
+    notes: buildNotesField(genNotesEn?.value || "", genNotesFr?.value || "")
+  };
+
+  jsonOutput.innerHTML = `<code>${escapeHtml(JSON.stringify(entry, null, 2))}</code>`;
+  if (copyStatus) copyStatus.textContent = "";
+}
+
+function generateNoticeSnippet() {
+  if (!noticeJsonOutput) return;
+  const entry = {
+    author: (genNoticeAuthor?.value || "").trim() || t("defaultAuthor"),
+    tag: buildNotesField(genNoticeTagEn?.value || "", genNoticeTagFr?.value || "") || t("defaultTag"),
+    message: buildNotesField(genNoticeMessageEn?.value || "", genNoticeMessageFr?.value || ""),
+    posted: buildNotesField(genNoticePostedEn?.value || "", genNoticePostedFr?.value || "")
+  };
+
+  noticeJsonOutput.innerHTML = `<code>${escapeHtml(JSON.stringify(entry, null, 2))}</code>`;
+  if (copyNoticeStatus) copyNoticeStatus.textContent = "";
+}
+
+function generateEventSnippet() {
+  if (!eventJsonOutput) return;
+  const slugBase = (genEventTitleEn?.value || genEventTitleFr?.value || "event")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 24);
+  const datePart = (genEventDate?.value || "date").trim();
+  const entry = {
+    id: `${datePart}-${slugBase || "event"}`,
+    date: datePart,
+    time: (genEventTime?.value || "").trim(),
+    category: genEventCategory?.value || "Dungeon",
+    host: (genEventHost?.value || "").trim() || t("defaultAuthor"),
+    title: buildNotesField(genEventTitleEn?.value || "", genEventTitleFr?.value || ""),
+    details: buildNotesField(genEventDetailsEn?.value || "", genEventDetailsFr?.value || "")
+  };
+
+  eventJsonOutput.innerHTML = `<code>${escapeHtml(JSON.stringify(entry, null, 2))}</code>`;
+  if (copyEventStatus) copyEventStatus.textContent = "";
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
 });
 
-langEnBtn.addEventListener("click", () => setLanguage("en"));
-langFrBtn.addEventListener("click", () => setLanguage("fr"));
-searchInput.addEventListener("input", renderRoster);
-roleFilter.addEventListener("change", renderRoster);
-classFilter.addEventListener("change", renderRoster);
-professionFilter.addEventListener("change", renderRoster);
-sortSelect.addEventListener("change", renderRoster);
-viewGridBtn.addEventListener("click", () => setViewMode(false));
-viewGroupBtn.addEventListener("click", () => setViewMode(true));
+langEnBtn?.addEventListener("click", () => setLanguage("en"));
+langFrBtn?.addEventListener("click", () => setLanguage("fr"));
+searchInput?.addEventListener("input", renderRoster);
+roleFilter?.addEventListener("change", renderRoster);
+classFilter?.addEventListener("change", renderRoster);
+professionFilter?.addEventListener("change", renderRoster);
+sortSelect?.addEventListener("change", renderRoster);
+viewGridBtn?.addEventListener("click", () => setViewMode(false));
+viewGroupBtn?.addEventListener("click", () => setViewMode(true));
 
-if (calCategoryFilter) {
-  calCategoryFilter.addEventListener("change", renderCalendar);
-}
-if (calShowPast) {
-  calShowPast.addEventListener("change", renderCalendar);
-}
+calCategoryFilter?.addEventListener("change", renderCalendar);
+calShowPast?.addEventListener("change", renderCalendar);
 
-closeModalBtn.addEventListener("click", () => {
+parseWoWSimsBtn?.addEventListener("click", () => {
+  const raw = (wowsimsInput?.value || "").trim();
+  if (!raw) {
+    if (wowsimsStatus) {
+      wowsimsStatus.textContent = currentLang === "fr" ? "Colle d'abord un JSON WoWSims." : "Paste a WoWSims JSON snippet first.";
+    }
+    return;
+  }
+
+  try {
+    const parsed = JSON.parse(raw);
+    const obj = Array.isArray(parsed) ? parsed[0] || {} : parsed.character || parsed.player || parsed;
+    const matchedClass = canonicalClass(obj.class || parsed.class || "Warrior") || "Warrior";
+    const lvl = Number(obj.level ?? parsed.level ?? 1) || 1;
+    const nameVal = String(obj.name || parsed.name || "").trim();
+    const specVal =
+      typeof obj.spec === "string"
+        ? obj.spec
+        : obj.spec?.name || (typeof obj.talents === "string" ? obj.talents : "");
+
+    if (nameVal && genName) genName.value = nameVal;
+    if (genClass) genClass.value = matchedClass;
+    if (genSpec) genSpec.value = String(specVal || "").trim();
+    if (genLevel) genLevel.value = String(lvl);
+    if (genRole) {
+      const c = matchedClass.toLowerCase();
+      genRole.value = c === "warrior" || c === "paladin" || c === "druid" ? "Tank" : c === "priest" || c === "shaman" ? "Healer" : "DPS";
+    }
+    if (genPlayer && !genPlayer.value.trim()) {
+      genPlayer.value = t("defaultPlayer");
+    }
+
+    generateCharacterSnippet();
+    if (wowsimsStatus) {
+      wowsimsStatus.textContent = currentLang === "fr" ? "Données WoWSims importées." : "WoWSims data loaded.";
+    }
+  } catch (err) {
+    console.error(err);
+    if (wowsimsStatus) {
+      wowsimsStatus.textContent = currentLang === "fr" ? "JSON invalide." : "Invalid JSON.";
+    }
+  }
+});
+
+mapOpenModalBtn?.addEventListener("click", () => {
+  if (selectedMapChar) openCharacterModal(selectedMapChar);
+});
+
+closeModalBtn?.addEventListener("click", () => {
   if (charModal && charModal.open) charModal.close();
 });
 
-charModal.addEventListener("click", (event) => {
-  if (event.target === charModal) {
-    charModal.close();
-  }
+charModal?.addEventListener("click", (event) => {
+  if (event.target === charModal) charModal.close();
 });
 
-modalPartyBtn.addEventListener("click", () => {
-  if (activeModalCharKey) {
-    togglePartyMember(activeModalCharKey);
-  }
+modalPartyBtn?.addEventListener("click", () => {
+  if (activeModalCharKey) togglePartyMember(activeModalCharKey);
 });
 
-nextSpecialBtn.addEventListener("click", () => {
+nextSpecialBtn?.addEventListener("click", () => {
   specialIndex += 1;
   renderSpecial();
 });
 
-clearPartyBtn.addEventListener("click", () => {
+clearPartyBtn?.addEventListener("click", () => {
   partyMembers = [];
   renderPartyBuilder();
   renderRoster();
 });
 
-charGeneratorForm.addEventListener("submit", (event) => {
+charGeneratorForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   generateCharacterSnippet();
 });
 
-copyJsonBtn.addEventListener("click", async () => {
-  const text = jsonOutput.textContent.trim();
-  if (!text || text === "[]") {
-    generateCharacterSnippet();
-  }
+copyJsonBtn?.addEventListener("click", async () => {
+  const text = (jsonOutput?.textContent || "").trim();
+  if (!text || text === "{}") generateCharacterSnippet();
   try {
-    await navigator.clipboard.writeText(jsonOutput.textContent.trim());
-    copyStatus.textContent = t("copiedMsg");
+    await navigator.clipboard.writeText((jsonOutput?.textContent || "").trim());
+    if (copyStatus) copyStatus.textContent = t("copiedMsg");
   } catch (err) {
     console.error(err);
-    copyStatus.textContent = t("copyFailMsg");
+    if (copyStatus) copyStatus.textContent = t("copyFailMsg");
   }
 });
 
-noticeGeneratorForm.addEventListener("submit", (event) => {
+noticeGeneratorForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   generateNoticeSnippet();
 });
 
-copyNoticeJsonBtn.addEventListener("click", async () => {
-  const text = noticeJsonOutput.textContent.trim();
-  if (!text || text === "[]") {
-    generateNoticeSnippet();
-  }
+copyNoticeJsonBtn?.addEventListener("click", async () => {
+  const text = (noticeJsonOutput?.textContent || "").trim();
+  if (!text || text === "{}") generateNoticeSnippet();
   try {
-    await navigator.clipboard.writeText(noticeJsonOutput.textContent.trim());
-    copyNoticeStatus.textContent = t("copiedMsg");
+    await navigator.clipboard.writeText((noticeJsonOutput?.textContent || "").trim());
+    if (copyNoticeStatus) copyNoticeStatus.textContent = t("copiedMsg");
   } catch (err) {
     console.error(err);
-    copyNoticeStatus.textContent = t("copyFailMsg");
+    if (copyNoticeStatus) copyNoticeStatus.textContent = t("copyFailMsg");
+  }
+});
+
+eventGeneratorForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  generateEventSnippet();
+});
+
+copyEventJsonBtn?.addEventListener("click", async () => {
+  const text = (eventJsonOutput?.textContent || "").trim();
+  if (!text || text === "{}") generateEventSnippet();
+  try {
+    await navigator.clipboard.writeText((eventJsonOutput?.textContent || "").trim());
+    if (copyEventStatus) copyEventStatus.textContent = t("copiedMsg");
+  } catch (err) {
+    console.error(err);
+    if (copyEventStatus) copyEventStatus.textContent = t("copyFailMsg");
   }
 });
 
