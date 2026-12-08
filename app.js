@@ -56,23 +56,82 @@ const I18N = {
   }
 };
 
-let currentLang = localStorage.getItem("hh_lang") === "fr" ? "fr" : "en";
+const CLASS_TRANSLATIONS = [
+  { en: "Warrior", fr: "Guerrier" },
+  { en: "Paladin", fr: "Paladin" },
+  { en: "Hunter", fr: "Chasseur" },
+  { en: "Rogue", fr: "Voleur" },
+  { en: "Priest", fr: "Prêtre" },
+  { en: "Warlock", fr: "Démoniste" },
+  { en: "Mage", fr: "Mage" },
+  { en: "Shaman", fr: "Chaman" },
+  { en: "Druid", fr: "Druide" },
+  { en: "Death Knight", fr: "Chevalier de la mort" }
+];
+
+const ROLE_TRANSLATIONS = [
+  { canonical: "Tank", en: "Tank", fr: "Tank" },
+  { canonical: "Healer", en: "Healer", fr: "Soigneur" },
+  { canonical: "DPS", en: "DPS", fr: "DPS" }
+];
+
+// Default to French ("fr") on first visit unless a saved choice exists
+const savedLang = localStorage.getItem("hh_lang");
+let currentLang = savedLang === "en" || savedLang === "fr" ? savedLang : "fr";
+
 let characters = [];
 let notices = [];
 let rosterLoadFailed = false;
 let noticeLoadFailed = false;
 
 function t(key) {
-  return I18N[currentLang][key] ?? I18N.en[key] ?? key;
+  return I18N[currentLang][key] ?? I18N.fr[key] ?? I18N.en[key] ?? key;
 }
 
 function localizedText(value) {
   if (!value) return "";
   if (typeof value === "string") return value;
   if (typeof value === "object") {
-    return value[currentLang] || value.en || value.fr || "";
+    return value[currentLang] || value.fr || value.en || "";
   }
   return String(value);
+}
+
+function translateClass(classValue) {
+  if (!classValue) return "";
+  if (typeof classValue === "object") return localizedText(classValue);
+
+  const normalized = String(classValue).trim().toLowerCase();
+  const match = CLASS_TRANSLATIONS.find(
+    (entry) => entry.en.toLowerCase() === normalized || entry.fr.toLowerCase() === normalized
+  );
+  return match ? match[currentLang] : String(classValue);
+}
+
+function canonicalRole(roleValue) {
+  if (!roleValue) return "";
+  const normalized = String(roleValue).trim().toLowerCase();
+  const match = ROLE_TRANSLATIONS.find(
+    (entry) =>
+      entry.canonical.toLowerCase() === normalized ||
+      entry.en.toLowerCase() === normalized ||
+      entry.fr.toLowerCase() === normalized
+  );
+  return match ? match.canonical : String(roleValue);
+}
+
+function translateRole(roleValue) {
+  if (!roleValue) return "";
+  if (typeof roleValue === "object") return localizedText(roleValue);
+
+  const normalized = String(roleValue).trim().toLowerCase();
+  const match = ROLE_TRANSLATIONS.find(
+    (entry) =>
+      entry.canonical.toLowerCase() === normalized ||
+      entry.en.toLowerCase() === normalized ||
+      entry.fr.toLowerCase() === normalized
+  );
+  return match ? match[currentLang] : String(roleValue);
 }
 
 function applyStaticTranslations() {
@@ -100,7 +159,7 @@ function applyStaticTranslations() {
 }
 
 function setLanguage(lang) {
-  currentLang = lang === "fr" ? "fr" : "en";
+  currentLang = lang === "en" ? "en" : "fr";
   localStorage.setItem("hh_lang", currentLang);
   applyStaticTranslations();
   renderNotices();
@@ -181,19 +240,27 @@ function renderRoster() {
   const selectedRole = roleFilter.value;
 
   const filtered = characters.filter((char) => {
-    const matchesRole = selectedRole === "ALL" || char.role === selectedRole;
-    const notesText = localizedText(char.notes);
+    const charRoleCanonical = canonicalRole(char.role);
+    const matchesRole = selectedRole === "ALL" || charRoleCanonical === selectedRole;
+
+    const classDisplay = translateClass(char.class);
+    const roleDisplay = translateRole(char.role);
     const specText = localizedText(char.spec);
+    const notesText = localizedText(char.notes);
+
     const haystack = [
       char.player,
       char.name,
-      char.class,
+      typeof char.class === "string" ? char.class : "",
+      classDisplay,
       specText,
-      char.role,
+      typeof char.role === "string" ? char.role : "",
+      roleDisplay,
       notesText
     ]
       .join(" ")
       .toLowerCase();
+
     const matchesQuery = !query || haystack.includes(query);
     return matchesRole && matchesQuery;
   });
@@ -211,7 +278,9 @@ function renderRoster() {
   for (const char of filtered) {
     const card = document.createElement("article");
     card.className = "card";
+    const classLabel = translateClass(char.class);
     const specLabel = localizedText(char.spec);
+    const roleLabel = translateRole(char.role);
     const notesLabel = localizedText(char.notes);
 
     card.innerHTML = `
@@ -219,8 +288,8 @@ function renderRoster() {
         <h2 class="char-name">${escapeHtml(char.name)}</h2>
         <span class="level">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(char.level))}</span>
       </div>
-      <p class="meta">${escapeHtml(char.class)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <strong>${escapeHtml(char.player)}</strong></p>
-      <span class="badge">${escapeHtml(char.role)}</span>
+      <p class="meta">${escapeHtml(classLabel)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <strong>${escapeHtml(char.player)}</strong></p>
+      <span class="badge">${escapeHtml(roleLabel)}</span>
       <p class="notes">${escapeHtml(notesLabel)}</p>
     `;
     rosterGrid.appendChild(card);
