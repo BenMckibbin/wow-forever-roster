@@ -1,15 +1,17 @@
-{
-  "author": "Vespara",
-  "tag": {
-    "en": "Weekend",
-    "fr": "Fin de semaine"
-  },
-  "message": {
-    "en": "Not available this weekend.",
-    "fr": "Pas disponible pour la fin de semaine."
-  },
-  "posted": {
-    "en": "Dec. 11th, 2026",
-    "fr": "11 decembre 2026"
+[
+  {
+    "author": "Vespara",
+    "tag": {
+      "en": "Weekend",
+      "fr": "Fin de semaine"
+    },
+    "message": {
+      "en": "Not available this weekend.",
+      "fr": "Pas disponible pour la fin de semaine."
+    },
+    "posted": {
+      "en": "Dec. 11th, 2026",
+      "fr": "11 decembre 2026"
+    }
   }
-}
+]
