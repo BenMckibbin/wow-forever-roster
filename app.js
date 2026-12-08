@@ -1,6 +1,10 @@
 const rosterGrid = document.getElementById("rosterGrid");
 const partyCandidatesGrid = document.getElementById("partyCandidatesGrid");
 const wallOfFameGrid = document.getElementById("wallOfFameGrid");
+const calendarList = document.getElementById("calendarList");
+const calendarEmpty = document.getElementById("calendarEmpty");
+const calCategoryFilter = document.getElementById("calCategoryFilter");
+const calShowPast = document.getElementById("calShowPast");
 
 const searchInput = document.getElementById("searchInput");
 const roleFilter = document.getElementById("roleFilter");
@@ -16,8 +20,8 @@ const tabPanels = {
   roster: document.getElementById("panelRoster"),
   party: document.getElementById("panelParty"),
   wall: document.getElementById("panelWall"),
-  helpers: document.getElementById("panelHelpers"),
-  calendar: document.getElementById("panelCalendar")
+  calendar: document.getElementById("panelCalendar"),
+  helpers: document.getElementById("panelHelpers")
 };
 
 const specialTitle = document.getElementById("specialTitle");
@@ -77,14 +81,6 @@ const noticeJsonOutput = document.getElementById("noticeJsonOutput");
 const copyNoticeJsonBtn = document.getElementById("copyNoticeJsonBtn");
 const copyNoticeStatus = document.getElementById("copyNoticeStatus");
 
-const calendarList = document.getElementById("calendarList");
-const calendarEmpty = document.getElementById("calendarEmpty");
-const calCategoryFilter = document.getElementById("calCategoryFilter");
-const calShowPast = document.getElementById("calShowPast");
-
-let events = [];
-let eventLoadFailed = false;
-
 const I18N = {
   en: {
     pageTitle: "The Horde Hearth — Roster",
@@ -96,6 +92,7 @@ const I18N = {
     tabRoster: "Roster",
     tabParty: "5-Man Party",
     tabWall: "Wall of Fame",
+    tabCalendar: "Calendar",
     tabHelpers: "JSON Helpers",
     searchPlaceholder: "Search character, friend, class, spec, profession, or notes...",
     searchAria: "Search characters",
@@ -148,6 +145,18 @@ const I18N = {
     wallCountSuffix: "chars",
     wallMaxPrefix: "Top",
     wallNone: "No characters yet",
+    calEyebrow: "Event Scroll",
+    calTitle: "Taproom Calendar",
+    calCatAria: "Filter by event category",
+    calCatAll: "All Categories",
+    calCatDungeon: "Dungeon",
+    calCatCrafting: "Crafting",
+    calCatLeveling: "Leveling",
+    calCatNews: "News",
+    calShowPast: "Show past events",
+    calEmpty: "No events listed on the scroll.",
+    calLoadError: "Could not load the calendar scroll.",
+    calHostedBy: "Posted by",
     noticeEyebrow: "Taproom Bulletin",
     noticeTitle: "Notice Board",
     noticeEmpty: "No notices pinned right now.",
@@ -196,20 +205,7 @@ const I18N = {
     labelMessageEn: "Message (English)",
     labelMessageFr: "Message (French)",
     btnGenerateNotice: "Generate Notice JSON",
-    btnCopyNotice: "Copy Notice JSON",
-    tabCalendar: "Calendar",
-    calEyebrow: "Event Scroll",
-    calTitle: "Taproom Calendar",
-    calCatAria: "Filter by event category",
-    calCatAll: "All Categories",
-    calCatDungeon: "Dungeon",
-    calCatCrafting: "Crafting",
-    calCatLeveling: "Leveling",
-    calCatNews: "News",
-    calShowPast: "Show past events",
-    calEmpty: "No events listed on the scroll.",
-    calLoadError: "Could not load the calendar scroll.",
-    calHostedBy: "Posted by"
+    btnCopyNotice: "Copy Notice JSON"
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -221,6 +217,7 @@ const I18N = {
     tabRoster: "Effectif",
     tabParty: "Groupe (5)",
     tabWall: "Mur des classes",
+    tabCalendar: "Calendrier",
     tabHelpers: "Outils JSON",
     searchPlaceholder: "Rechercher un perso, un ami, une classe, un métier ou des notes...",
     searchAria: "Rechercher des personnages",
@@ -273,6 +270,18 @@ const I18N = {
     wallCountSuffix: "persos",
     wallMaxPrefix: "Max",
     wallNone: "Aucun perso",
+    calEyebrow: "Parchemin des événements",
+    calTitle: "Calendrier de la taverne",
+    calCatAria: "Filtrer par catégorie",
+    calCatAll: "Toutes les catégories",
+    calCatDungeon: "Donjon",
+    calCatCrafting: "Métiers",
+    calCatLeveling: "Montée de niveau",
+    calCatNews: "Nouvelles",
+    calShowPast: "Inclure les dates passées",
+    calEmpty: "Aucun événement prévu sur le parchemin.",
+    calLoadError: "Impossible de charger le calendrier.",
+    calHostedBy: "Publié par",
     noticeEyebrow: "Tableau de la taverne",
     noticeTitle: "Tableau d'affichage",
     noticeEmpty: "Aucune annonce épinglée pour le moment.",
@@ -321,20 +330,7 @@ const I18N = {
     labelMessageEn: "Message (Anglais)",
     labelMessageFr: "Message (Français)",
     btnGenerateNotice: "Générer le JSON d'annonce",
-    btnCopyNotice: "Copier le JSON d'annonce",
-    tabCalendar: "Calendrier",
-    calEyebrow: "Parchemin des événements",
-    calTitle: "Calendrier de la taverne",
-    calCatAria: "Filtrer par catégorie",
-    calCatAll: "Toutes les catégories",
-    calCatDungeon: "Donjon",
-    calCatCrafting: "Métiers",
-    calCatLeveling: "Montée de niveau",
-    calCatNews: "Nouvelles",
-    calShowPast: "Inclure les dates passées",
-    calEmpty: "Aucun événement prévu sur le parchemin.",
-    calLoadError: "Impossible de charger le calendrier.",
-    calHostedBy: "Publié par"
+    btnCopyNotice: "Copier le JSON d'annonce"
   }
 };
 
@@ -397,7 +393,7 @@ const STATUS_MAP = {
   Offline: { i18nKey: "statusOffline", cssClass: "status-offline" }
 };
 
-const VALID_TABS = ["roster", "party", "wall", "helpers"];
+const VALID_TABS = ["roster", "party", "wall", "calendar", "helpers"];
 const savedLang = localStorage.getItem("hh_lang");
 const savedTab = localStorage.getItem("hh_tab");
 
@@ -410,8 +406,10 @@ let activeModalCharKey = null;
 
 let characters = [];
 let notices = [];
+let events = [];
 let rosterLoadFailed = false;
 let noticeLoadFailed = false;
+let eventLoadFailed = false;
 
 function t(key) {
   return I18N[currentLang]?.[key] ?? I18N.fr[key] ?? I18N.en[key] ?? key;
@@ -763,6 +761,112 @@ function renderWallOfFame() {
   }
 }
 
+function formatEventDate(dateStr) {
+  if (!dateStr) return "";
+  const parts = String(dateStr).split("-");
+  if (parts.length === 3) {
+    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (!Number.isNaN(dt.getTime())) {
+      return dt.toLocaleDateString(currentLang === "fr" ? "fr-CA" : "en-US", {
+        month: "short",
+        day: "numeric"
+      });
+    }
+  }
+  return String(dateStr);
+}
+
+function isPastEvent(dateStr) {
+  if (!dateStr) return false;
+  const today = new Date();
+  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  return String(dateStr) < todayIso;
+}
+
+function translateEventCategory(cat) {
+  const keyMap = {
+    Dungeon: "calCatDungeon",
+    Crafting: "calCatCrafting",
+    Leveling: "calCatLeveling",
+    News: "calCatNews"
+  };
+  return keyMap[cat] ? t(keyMap[cat]) : String(cat || "");
+}
+
+async function loadEvents() {
+  try {
+    const response = await fetch("./events.json");
+    if (!response.ok) throw new Error("Failed to load events.json");
+    const data = await response.json();
+    events = Array.isArray(data) ? data : [];
+    eventLoadFailed = false;
+  } catch (err) {
+    eventLoadFailed = true;
+    console.error(err);
+  }
+  renderCalendar();
+}
+
+function renderCalendar() {
+  if (!calendarList || !calendarEmpty) return;
+  calendarList.innerHTML = "";
+
+  if (eventLoadFailed) {
+    calendarEmpty.textContent = t("calLoadError");
+    calendarEmpty.classList.remove("hidden");
+    return;
+  }
+
+  const selectedCategory = calCategoryFilter ? calCategoryFilter.value : "ALL";
+  const includePast = calShowPast ? calShowPast.checked : false;
+
+  const filtered = events
+    .filter((ev) => {
+      const catMatches = selectedCategory === "ALL" || ev.category === selectedCategory;
+      const dateMatches = includePast || !isPastEvent(ev.date);
+      return catMatches && dateMatches;
+    })
+    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+
+  if (filtered.length === 0) {
+    calendarEmpty.textContent = t("calEmpty");
+    calendarEmpty.classList.remove("hidden");
+    return;
+  }
+
+  calendarEmpty.classList.add("hidden");
+
+  for (const ev of filtered) {
+    const entry = document.createElement("article");
+    entry.className = "scroll-entry";
+
+    const dateText = formatEventDate(ev.date);
+    const timeText = ev.time ? String(ev.time) : "";
+    const catText = translateEventCategory(ev.category);
+    const titleText = localizedText(ev.title);
+    const detailsText = localizedText(ev.details);
+    const hostText = ev.host ? `${t("calHostedBy")} ${ev.host}` : "";
+
+    entry.innerHTML = `
+      <div class="scroll-date-box">
+        <span class="scroll-date-main">${escapeHtml(dateText)}</span>
+        ${timeText ? `<span class="scroll-date-time">${escapeHtml(timeText)}</span>` : ""}
+      </div>
+      <div>
+        <div class="scroll-entry-top">
+          <h3 class="scroll-entry-title">${escapeHtml(titleText)}</h3>
+          <div class="card-badges">
+            ${catText ? `<span class="badge">${escapeHtml(catText)}</span>` : ""}
+            ${hostText ? `<span class="scroll-entry-host">${escapeHtml(hostText)}</span>` : ""}
+          </div>
+        </div>
+        ${detailsText ? `<p class="scroll-entry-desc">${escapeHtml(detailsText)}</p>` : ""}
+      </div>
+    `;
+    calendarList.appendChild(entry);
+  }
+}
+
 function togglePartyMember(key) {
   const exists = partyMembers.includes(key);
   if (exists) {
@@ -808,6 +912,7 @@ function applyStaticTranslations() {
   renderSpecial();
   renderPartyBuilder();
   renderWallOfFame();
+  renderCalendar();
 }
 
 function setLanguage(lang) {
@@ -1127,119 +1232,6 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
-function formatEventDate(dateStr) {
-  if (!dateStr) return "";
-  const parts = String(dateStr).split("-");
-  if (parts.length === 3) {
-    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    if (!Number.isNaN(dt.getTime())) {
-      return dt.toLocaleDateString(currentLang === "fr" ? "fr-CA" : "en-US", {
-        month: "short",
-        day: "numeric"
-      });
-    }
-  }
-  return String(dateStr);
-}
-
-function isPastEvent(dateStr) {
-  if (!dateStr) return false;
-  const today = new Date();
-  const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  return String(dateStr) < todayIso;
-}
-
-function translateEventCategory(cat) {
-  const keyMap = {
-    Dungeon: "calCatDungeon",
-    Crafting: "calCatCrafting",
-    Leveling: "calCatLeveling",
-    News: "calCatNews"
-  };
-  return keyMap[cat] ? t(keyMap[cat]) : String(cat || "");
-}
-
-async function loadEvents() {
-  try {
-    const response = await fetch("./events.json");
-    if (!response.ok) throw new Error("Failed to load events.json");
-    const data = await response.json();
-    events = Array.isArray(data) ? data : [];
-    eventLoadFailed = false;
-  } catch (err) {
-    eventLoadFailed = true;
-    console.error(err);
-  }
-  renderCalendar();
-}
-
-function renderCalendar() {
-  if (!calendarList || !calendarEmpty) return;
-  calendarList.innerHTML = "";
-
-  if (eventLoadFailed) {
-    calendarEmpty.textContent = t("calLoadError");
-    calendarEmpty.classList.remove("hidden");
-    return;
-  }
-
-  const selectedCategory = calCategoryFilter ? calCategoryFilter.value : "ALL";
-  const includePast = calShowPast ? calShowPast.checked : false;
-
-  const filtered = events
-    .filter((ev) => {
-      const catMatches = selectedCategory === "ALL" || ev.category === selectedCategory;
-      const dateMatches = includePast || !isPastEvent(ev.date);
-      return catMatches && dateMatches;
-    })
-    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
-
-  if (filtered.length === 0) {
-    calendarEmpty.textContent = t("calEmpty");
-    calendarEmpty.classList.remove("hidden");
-    return;
-  }
-
-  calendarEmpty.classList.add("hidden");
-
-  for (const ev of filtered) {
-    const entry = document.createElement("article");
-    entry.className = "scroll-entry";
-
-    const dateText = formatEventDate(ev.date);
-    const timeText = ev.time ? String(ev.time) : "";
-    const catText = translateEventCategory(ev.category);
-    const titleText = localizedText(ev.title);
-    const detailsText = localizedText(ev.details);
-    const hostText = ev.host ? `${t("calHostedBy")} ${ev.host}` : "";
-
-    entry.innerHTML = `
-      <div class="scroll-date-box">
-        <span class="scroll-date-main">${escapeHtml(dateText)}</span>
-        ${timeText ? `<span class="scroll-date-time">${escapeHtml(timeText)}</span>` : ""}
-      </div>
-      <div>
-        <div class="scroll-entry-top">
-          <h3 class="scroll-entry-title">${escapeHtml(titleText)}</h3>
-          <div class="card-badges">
-            ${catText ? `<span class="badge">${escapeHtml(catText)}</span>` : ""}
-            ${hostText ? `<span class="scroll-entry-host">${escapeHtml(hostText)}</span>` : ""}
-          </div>
-        </div>
-        ${detailsText ? `<p class="scroll-entry-desc">${escapeHtml(detailsText)}</p>` : ""}
-      </div>
-    `;
-    calendarList.appendChild(entry);
-  }
-}
-
-if (calCategoryFilter) {
-  calCategoryFilter.addEventListener("change", renderCalendar);
-}
-if (calShowPast) {
-  calShowPast.addEventListener("change", renderCalendar);
-}
-
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
 });
@@ -1253,6 +1245,13 @@ professionFilter.addEventListener("change", renderRoster);
 sortSelect.addEventListener("change", renderRoster);
 viewGridBtn.addEventListener("click", () => setViewMode(false));
 viewGroupBtn.addEventListener("click", () => setViewMode(true));
+
+if (calCategoryFilter) {
+  calCategoryFilter.addEventListener("change", renderCalendar);
+}
+if (calShowPast) {
+  calShowPast.addEventListener("change", renderCalendar);
+}
 
 closeModalBtn.addEventListener("click", () => {
   if (charModal && charModal.open) charModal.close();
@@ -1319,9 +1318,8 @@ copyNoticeJsonBtn.addEventListener("click", async () => {
   }
 });
 
-
-
 setActiveTab(activeTab);
 applyStaticTranslations();
 loadNotices();
 loadCharacters();
+loadEvents();
