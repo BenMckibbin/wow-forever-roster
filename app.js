@@ -2,10 +2,19 @@ const rosterGrid = document.getElementById("rosterGrid");
 const searchInput = document.getElementById("searchInput");
 const roleFilter = document.getElementById("roleFilter");
 const classFilter = document.getElementById("classFilter");
+const professionFilter = document.getElementById("professionFilter");
 const sortSelect = document.getElementById("sortSelect");
 const viewGridBtn = document.getElementById("viewGridBtn");
 const viewGroupBtn = document.getElementById("viewGroupBtn");
 const emptyState = document.getElementById("emptyState");
+
+const specialTitle = document.getElementById("specialTitle");
+const specialDesc = document.getElementById("specialDesc");
+const nextSpecialBtn = document.getElementById("nextSpecialBtn");
+
+const partySlotsEl = document.getElementById("partySlots");
+const partyStatusEl = document.getElementById("partyStatus");
+const clearPartyBtn = document.getElementById("clearPartyBtn");
 
 const noticeList = document.getElementById("noticeList");
 const noticeEmpty = document.getElementById("noticeEmpty");
@@ -21,6 +30,7 @@ const genSpec = document.getElementById("genSpec");
 const genLevel = document.getElementById("genLevel");
 const genRole = document.getElementById("genRole");
 const genStatus = document.getElementById("genStatus");
+const genProfessions = document.getElementById("genProfessions");
 const genNotesEn = document.getElementById("genNotesEn");
 const genNotesFr = document.getElementById("genNotesFr");
 const jsonOutput = document.getElementById("jsonOutput");
@@ -46,17 +56,29 @@ const I18N = {
     eyebrow: "WoW Forever · Friends' Taproom",
     title: "The Horde Hearth",
     subtitle: "Pull up a chair, browse the roster, and see who is ready for a run.",
-    searchPlaceholder: "Search character, friend, class, spec, status, or notes...",
+    searchPlaceholder: "Search character, friend, class, spec, profession, or notes...",
     searchAria: "Search characters",
     roleAria: "Filter by role",
     classFilterAria: "Filter by class",
+    professionFilterAria: "Filter by profession",
     sortAria: "Sort characters",
     viewSwitchAria: "Roster layout",
+    specialsAria: "Taproom specials",
     roleAll: "All Roles",
     roleTank: "Tank",
     roleHealer: "Healer",
     roleDps: "DPS",
     classAll: "All Classes",
+    profAll: "All Professions",
+    profAlchemy: "Alchemy",
+    profBlacksmithing: "Blacksmithing",
+    profEnchanting: "Enchanting",
+    profEngineering: "Engineering",
+    profHerbalism: "Herbalism",
+    profLeatherworking: "Leatherworking",
+    profMining: "Mining",
+    profSkinning: "Skinning",
+    profTailoring: "Tailoring",
     sortLevelDesc: "Level: High to Low",
     sortNameAsc: "Name: A–Z",
     sortPlayerAsc: "Friend: A–Z",
@@ -66,6 +88,18 @@ const I18N = {
     statusLeveling: "Leveling",
     statusCrafting: "Crafting",
     statusOffline: "Offline",
+    specialsBadge: "Taproom Special",
+    nextSpecialBtn: "Next Round",
+    partyEyebrow: "Dungeon Table",
+    partyTitle: "5-Man Party Builder",
+    clearPartyBtn: "Clear Table",
+    emptySlotLabel: "Open seat",
+    removeBtn: "Remove",
+    addToParty: "Add to Party",
+    inParty: "In Party",
+    partyFullMsg: "Party is full (5/5).",
+    partyNeed: "Needs",
+    partyReady: "Balanced 5-man ready!",
     noticeEyebrow: "Taproom Bulletin",
     noticeTitle: "Notice Board",
     noticeEmpty: "No notices pinned right now.",
@@ -76,6 +110,7 @@ const I18N = {
     defaultPlayer: "Friend",
     loadRosterError: "Could not load character roster.",
     loadNoticeError: "Could not load notice board.",
+    drawerToggleHint: "Click to expand / collapse",
     genEyebrow: "Roster Helper",
     genTitle: "Add Character JSON",
     genHint: "Fill out a character and copy the JSON snippet into characters.json on GitHub.",
@@ -86,6 +121,7 @@ const I18N = {
     labelLevel: "Level",
     labelRole: "Role",
     labelStatus: "Status",
+    labelProfessions: "Professions (comma-separated)",
     labelNotesEn: "Notes (English)",
     labelNotesFr: "Notes (French)",
     btnGenerate: "Generate JSON",
@@ -111,17 +147,29 @@ const I18N = {
     eyebrow: "WoW Forever · Taverne des amis",
     title: "Le Foyer de la Horde",
     subtitle: "Prends une chaise, consulte l'effectif et vois qui est prêt pour une sortie.",
-    searchPlaceholder: "Rechercher un perso, un ami, une classe, une spé, un statut ou des notes...",
+    searchPlaceholder: "Rechercher un perso, un ami, une classe, un métier ou des notes...",
     searchAria: "Rechercher des personnages",
     roleAria: "Filtrer par rôle",
     classFilterAria: "Filtrer par classe",
+    professionFilterAria: "Filtrer par métier",
     sortAria: "Trier les personnages",
     viewSwitchAria: "Affichage de l'effectif",
+    specialsAria: "Spécialités de la taverne",
     roleAll: "Tous les rôles",
     roleTank: "Tank",
     roleHealer: "Soigneur",
     roleDps: "DPS",
     classAll: "Toutes les classes",
+    profAll: "Tous les métiers",
+    profAlchemy: "Alchimie",
+    profBlacksmithing: "Forge",
+    profEnchanting: "Enchantement",
+    profEngineering: "Ingénierie",
+    profHerbalism: "Herboristerie",
+    profLeatherworking: "Travail du cuir",
+    profMining: "Minage",
+    profSkinning: "Dépeçage",
+    profTailoring: "Couture",
     sortLevelDesc: "Niveau : Décroissant",
     sortNameAsc: "Nom : A–Z",
     sortPlayerAsc: "Ami : A–Z",
@@ -131,6 +179,18 @@ const I18N = {
     statusLeveling: "Montée de niveau",
     statusCrafting: "Métiers / Craft",
     statusOffline: "Hors ligne",
+    specialsBadge: "Spécialité du jour",
+    nextSpecialBtn: "Tournée suivante",
+    partyEyebrow: "Table de donjon",
+    partyTitle: "Composeur de groupe (5 joueurs)",
+    clearPartyBtn: "Vider la table",
+    emptySlotLabel: "Place libre",
+    removeBtn: "Retirer",
+    addToParty: "Ajouter au groupe",
+    inParty: "Dans le groupe",
+    partyFullMsg: "Groupe complet (5/5).",
+    partyNeed: "Manque",
+    partyReady: "Groupe de 5 prêt !",
     noticeEyebrow: "Tableau de la taverne",
     noticeTitle: "Tableau d'affichage",
     noticeEmpty: "Aucune annonce épinglée pour le moment.",
@@ -141,6 +201,7 @@ const I18N = {
     defaultPlayer: "Ami",
     loadRosterError: "Impossible de charger l'effectif.",
     loadNoticeError: "Impossible de charger le tableau d'affichage.",
+    drawerToggleHint: "Cliquer pour ouvrir / réduire",
     genEyebrow: "Outil d'effectif",
     genTitle: "Générer le JSON d'un perso",
     genHint: "Remplis la fiche puis copie le JSON dans characters.json sur GitHub.",
@@ -151,6 +212,7 @@ const I18N = {
     labelLevel: "Niveau",
     labelRole: "Rôle",
     labelStatus: "Statut",
+    labelProfessions: "Métiers (séparés par des virgules)",
     labelNotesEn: "Notes (Anglais)",
     labelNotesFr: "Notes (Français)",
     btnGenerate: "Générer le JSON",
@@ -171,6 +233,39 @@ const I18N = {
     btnCopyNotice: "Copier le JSON d'annonce"
   }
 };
+
+const TAPROOM_SPECIALS = [
+  {
+    enTitle: "Durotar Firewater",
+    enDesc: "Warms the throat before pulling half the room by accident.",
+    frTitle: "Eau-de-feu de Durotar",
+    frDesc: "Réchauffe la gorge avant de pull toute la salle par accident."
+  },
+  {
+    enTitle: "Cactus Apple Surprise",
+    enDesc: "Crisp, refreshing, and guaranteed not to aggro patrolling mobs.",
+    frTitle: "Surprise à la pomme de cactus",
+    frDesc: "Frais et croquant, garanti sans aggro imprévue."
+  },
+  {
+    enTitle: "Orgrimmar Stout",
+    enDesc: "Dark, heavy, and brewed for long dungeon nights with friends.",
+    frTitle: "Stout d'Orgrimmar",
+    frDesc: "Brune et corsée, idéale pour les longues soirées en donjon."
+  }
+];
+
+const PROFESSIONS = [
+  { canonical: "Alchemy", en: "Alchemy", fr: "Alchimie" },
+  { canonical: "Blacksmithing", en: "Blacksmithing", fr: "Forge" },
+  { canonical: "Enchanting", en: "Enchanting", fr: "Enchantement" },
+  { canonical: "Engineering", en: "Engineering", fr: "Ingénierie" },
+  { canonical: "Herbalism", en: "Herbalism", fr: "Herboristerie" },
+  { canonical: "Leatherworking", en: "Leatherworking", fr: "Travail du cuir" },
+  { canonical: "Mining", en: "Mining", fr: "Minage" },
+  { canonical: "Skinning", en: "Skinning", fr: "Dépeçage" },
+  { canonical: "Tailoring", en: "Tailoring", fr: "Couture" }
+];
 
 const CLASS_DATA = [
   { canonical: "Warrior", en: "Warrior", fr: "Guerrier", color: "#C69B6D" },
@@ -201,6 +296,8 @@ const STATUS_MAP = {
 const savedLang = localStorage.getItem("hh_lang");
 let currentLang = savedLang === "en" || savedLang === "fr" ? savedLang : "fr";
 let groupByFriend = false;
+let specialIndex = 0;
+let partyMembers = [];
 
 let characters = [];
 let notices = [];
@@ -218,6 +315,44 @@ function localizedText(value) {
     return value[currentLang] || value.fr || value.en || "";
   }
   return String(value);
+}
+
+function charKey(char) {
+  return `${char.name || ""}::${char.player || ""}`;
+}
+
+function findProfessionEntry(profValue) {
+  if (!profValue) return null;
+  const raw = typeof profValue === "object" ? (profValue.en || profValue.fr || "") : String(profValue);
+  const normalized = raw.trim().toLowerCase();
+  return (
+    PROFESSIONS.find(
+      (p) =>
+        p.canonical.toLowerCase() === normalized ||
+        p.en.toLowerCase() === normalized ||
+        p.fr.toLowerCase() === normalized
+    ) || null
+  );
+}
+
+function getCharacterProfessions(char) {
+  const rawList = Array.isArray(char.professions)
+    ? char.professions
+    : typeof char.professions === "string"
+      ? char.professions.split(",")
+      : [];
+
+  return rawList
+    .map((item) => {
+      const cleaned = String(item).trim();
+      if (!cleaned) return null;
+      const match = findProfessionEntry(cleaned);
+      return {
+        canonical: match ? match.canonical : cleaned,
+        label: match ? match[currentLang] : cleaned
+      };
+    })
+    .filter(Boolean);
 }
 
 function findClassEntry(classValue) {
@@ -300,6 +435,93 @@ function translateStatus(statusValue) {
   return t(STATUS_MAP[key].i18nKey);
 }
 
+function renderSpecial() {
+  const item = TAPROOM_SPECIALS[specialIndex % TAPROOM_SPECIALS.length];
+  specialTitle.textContent = currentLang === "fr" ? item.frTitle : item.enTitle;
+  specialDesc.textContent = currentLang === "fr" ? item.frDesc : item.enDesc;
+}
+
+function renderPartyBuilder() {
+  const selectedChars = partyMembers
+    .map((key) => characters.find((c) => charKey(c) === key))
+    .filter(Boolean);
+
+  let tanks = 0;
+  let healers = 0;
+  let dps = 0;
+  for (const c of selectedChars) {
+    const r = canonicalRole(c.role);
+    if (r === "Tank") tanks += 1;
+    else if (r === "Healer") healers += 1;
+    else dps += 1;
+  }
+
+  const missing = [];
+  if (tanks < 1) missing.push(`${1 - tanks} ${t("roleTank")}`);
+  if (healers < 1) missing.push(`${1 - healers} ${t("roleHealer")}`);
+  if (dps < 3) missing.push(`${3 - dps} ${t("roleDps")}`);
+
+  if (missing.length === 0 && selectedChars.length === 5) {
+    partyStatusEl.textContent = t("partyReady");
+  } else if (missing.length > 0) {
+    partyStatusEl.textContent = `${t("partyNeed")}: ${missing.join(", ")} (${selectedChars.length}/5)`;
+  } else {
+    partyStatusEl.textContent = `${selectedChars.length}/5`;
+  }
+
+  const slotTemplates = [
+    { roleLabel: t("roleTank") },
+    { roleLabel: t("roleHealer") },
+    { roleLabel: `${t("roleDps")} 1` },
+    { roleLabel: `${t("roleDps")} 2` },
+    { roleLabel: `${t("roleDps")} 3` }
+  ];
+
+  partySlotsEl.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const member = selectedChars[i] || null;
+    const slot = document.createElement("div");
+    slot.className = member ? "party-slot filled" : "party-slot";
+
+    if (member) {
+      slot.innerHTML = `
+        <span class="party-slot-role">${escapeHtml(slotTemplates[i].roleLabel)}</span>
+        <span class="party-slot-name">${escapeHtml(member.name)}</span>
+        <span class="party-slot-sub">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(member.level))} · ${escapeHtml(member.player || t("defaultPlayer"))}</span>
+        <button type="button" class="party-slot-remove" data-remove-key="${escapeHtml(charKey(member))}">${escapeHtml(t("removeBtn"))}</button>
+      `;
+    } else {
+      slot.innerHTML = `
+        <span class="party-slot-role">${escapeHtml(slotTemplates[i].roleLabel)}</span>
+        <span class="party-slot-name">${escapeHtml(t("emptySlotLabel"))}</span>
+        <span class="party-slot-sub">—</span>
+      `;
+    }
+    partySlotsEl.appendChild(slot);
+  }
+
+  partySlotsEl.querySelectorAll("[data-remove-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      togglePartyMember(btn.dataset.removeKey);
+    });
+  });
+}
+
+function togglePartyMember(key) {
+  const exists = partyMembers.includes(key);
+  if (exists) {
+    partyMembers = partyMembers.filter((k) => k !== key);
+  } else {
+    if (partyMembers.length >= 5) {
+      partyStatusEl.textContent = t("partyFullMsg");
+      return;
+    }
+    partyMembers.push(key);
+  }
+  renderPartyBuilder();
+  renderRoster();
+}
+
 function applyStaticTranslations() {
   document.documentElement.lang = currentLang;
   document.title = t("pageTitle");
@@ -322,6 +544,9 @@ function applyStaticTranslations() {
 
   langEnBtn.classList.toggle("active", currentLang === "en");
   langFrBtn.classList.toggle("active", currentLang === "fr");
+
+  renderSpecial();
+  renderPartyBuilder();
 }
 
 function setLanguage(lang) {
@@ -349,6 +574,7 @@ async function loadCharacters() {
     rosterLoadFailed = true;
     console.error(err);
   }
+  renderPartyBuilder();
   renderRoster();
 }
 
@@ -438,6 +664,15 @@ function buildCharacterCard(char) {
   const statusLabel = translateStatus(char.status);
   const statusCss = STATUS_MAP[statusKey]?.cssClass || "status-leveling";
 
+  const profs = getCharacterProfessions(char);
+  const profHtml =
+    profs.length > 0
+      ? `<div class="prof-list">${profs.map((p) => `<span class="prof-chip">${escapeHtml(p.label)}</span>`).join("")}</div>`
+      : "";
+
+  const key = charKey(char);
+  const isInParty = partyMembers.includes(key);
+
   card.innerHTML = `
     <div class="card-top">
       <h2 class="char-name" style="color: ${escapeHtml(color)}">${escapeHtml(char.name)}</h2>
@@ -448,8 +683,18 @@ function buildCharacterCard(char) {
       <span class="badge">${escapeHtml(roleLabel)}</span>
       <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
     </div>
+    ${profHtml}
     <p class="notes">${escapeHtml(notesLabel)}</p>
+    <div class="card-footer-actions">
+      <button type="button" class="party-toggle-btn ${isInParty ? "active" : ""}" data-party-key="${escapeHtml(key)}">
+        ${escapeHtml(isInParty ? t("inParty") : t("addToParty"))}
+      </button>
+    </div>
   `;
+
+  const btn = card.querySelector("[data-party-key]");
+  btn.addEventListener("click", () => togglePartyMember(key));
+
   return card;
 }
 
@@ -465,19 +710,25 @@ function renderRoster() {
   const query = searchInput.value.trim().toLowerCase();
   const selectedRole = roleFilter.value;
   const selectedClass = classFilter.value;
+  const selectedProf = professionFilter.value;
 
   const filtered = characters.filter((char) => {
     const charRoleCanonical = canonicalRole(char.role);
     const charClassCanonical = canonicalClass(char.class);
+    const charProfs = getCharacterProfessions(char);
 
     const matchesRole = selectedRole === "ALL" || charRoleCanonical === selectedRole;
     const matchesClass = selectedClass === "ALL" || charClassCanonical === selectedClass;
+    const matchesProf =
+      selectedProf === "ALL" ||
+      charProfs.some((p) => p.canonical.toLowerCase() === selectedProf.toLowerCase());
 
     const classDisplay = translateClass(char.class);
     const roleDisplay = translateRole(char.role);
     const statusDisplay = translateStatus(char.status);
     const specText = localizedText(char.spec);
     const notesText = localizedText(char.notes);
+    const profText = charProfs.map((p) => `${p.canonical} ${p.label}`).join(" ");
 
     const haystack = [
       char.player,
@@ -488,13 +739,14 @@ function renderRoster() {
       typeof char.role === "string" ? char.role : "",
       roleDisplay,
       statusDisplay,
+      profText,
       notesText
     ]
       .join(" ")
       .toLowerCase();
 
     const matchesQuery = !query || haystack.includes(query);
-    return matchesRole && matchesClass && matchesQuery;
+    return matchesRole && matchesClass && matchesProf && matchesQuery;
   });
 
   const sorted = sortCharacters(filtered, sortSelect.value);
@@ -557,7 +809,15 @@ function buildNotesField(enText, frText) {
   return fr || en || "";
 }
 
+function parseProfessionsInput(raw) {
+  return String(raw || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 function generateCharacterSnippet() {
+  const profList = parseProfessionsInput(genProfessions.value);
   const entry = {
     player: genPlayer.value.trim(),
     name: genName.value.trim(),
@@ -566,6 +826,7 @@ function generateCharacterSnippet() {
     level: Number(genLevel.value) || 1,
     role: genRole.value,
     status: genStatus.value,
+    professions: profList,
     notes: buildNotesField(genNotesEn.value, genNotesFr.value)
   };
 
@@ -601,9 +862,21 @@ langFrBtn.addEventListener("click", () => setLanguage("fr"));
 searchInput.addEventListener("input", renderRoster);
 roleFilter.addEventListener("change", renderRoster);
 classFilter.addEventListener("change", renderRoster);
+professionFilter.addEventListener("change", renderRoster);
 sortSelect.addEventListener("change", renderRoster);
 viewGridBtn.addEventListener("click", () => setViewMode(false));
 viewGroupBtn.addEventListener("click", () => setViewMode(true));
+
+nextSpecialBtn.addEventListener("click", () => {
+  specialIndex += 1;
+  renderSpecial();
+});
+
+clearPartyBtn.addEventListener("click", () => {
+  partyMembers = [];
+  renderPartyBuilder();
+  renderRoster();
+});
 
 charGeneratorForm.addEventListener("submit", (event) => {
   event.preventDefault();
