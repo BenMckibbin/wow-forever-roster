@@ -425,7 +425,7 @@
     </section>
   </main>
 
-  <dialog id="charModal" class="char-modal" aria-labelledby="modalCharName">
+<dialog id="charModal" class="char-modal" aria-labelledby="modalCharName">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-identity">
@@ -436,7 +436,7 @@
             <p id="modalClassSpec" class="modal-sub"></p>
           </div>
         </div>
-        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Fermer la fiche du personnage" data-i18n-aria="modalCloseAria">✕</button>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close" data-i18n-aria="modalCloseAria">✕</button>
       </div>
 
       <div id="modalBadges" class="card-badges"></div>
@@ -444,16 +444,28 @@
 
       <dl class="modal-details">
         <div class="detail-row">
-          <dt data-i18n="detailType">Type de perso</dt>
+          <dt data-i18n="detailType">Type</dt>
           <dd id="modalType"></dd>
         </div>
         <div class="detail-row">
-          <dt data-i18n="detailServer">Serveur / Faction</dt>
+          <dt data-i18n="detailServer">Server / Faction</dt>
           <dd id="modalServerFaction"></dd>
         </div>
         <div class="detail-row">
-          <dt data-i18n="detailSchedule">Disponibilités</dt>
+          <dt data-i18n="detailIdentityMeta">Identity & XP</dt>
+          <dd id="modalIdentityMeta"></dd>
+        </div>
+        <div class="detail-row">
+          <dt data-i18n="detailSchedule">Play Times</dt>
           <dd id="modalSchedule"></dd>
+        </div>
+        <div class="detail-row">
+          <dt data-i18n="detailReadiness">Hearth / Gold / Bags</dt>
+          <dd id="modalReadiness"></dd>
+        </div>
+        <div class="detail-row">
+          <dt data-i18n="detailLocation">Location / Group</dt>
+          <dd id="modalLocation"></dd>
         </div>
       </dl>
 
@@ -463,16 +475,35 @@
       </div>
 
       <div id="modalBioBlock" class="modal-section hidden">
-        <h3 data-i18n="detailBio">Histoire de taverne</h3>
+        <h3 data-i18n="detailBio">Tavern Bio</h3>
         <p id="modalBio" class="notes"></p>
       </div>
+
+      <div id="modalSkillsBlock" class="modal-section hidden">
+        <h3 data-i18n="detailSkills">Skills & Recipes</h3>
+        <p id="modalSkillsText" class="notes"></p>
+      </div>
+
+      <div id="modalGearBlock" class="modal-section hidden">
+        <h3 data-i18n="detailGear">Gear & Stats</h3>
+        <p id="modalGearText" class="notes"></p>
+      </div>
+
+      <div id="modalProgressionBlock" class="modal-section hidden">
+        <h3 data-i18n="detailProgression">Attunements & Reps</h3>
+        <p id="modalProgressionText" class="notes"></p>
+      </div>
+
+      <details id="modalRawBlock" class="modal-section hidden">
+        <summary data-i18n="detailRawExport">Raw Addon / WoWSims Export</summary>
+        <pre id="modalRawPre" class="json-output"><code></code></pre>
+      </details>
 
       <div class="modal-footer">
         <button type="button" id="modalPartyBtn" class="btn-primary"></button>
       </div>
     </div>
   </dialog>
-
   <script src="app.js"></script>
 </body>
 </html>
