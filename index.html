@@ -58,6 +58,86 @@
 
     <div id="rosterGrid" class="grid"></div>
     <p id="emptyState" class="empty hidden" data-i18n="rosterEmpty">No characters pinned to the board match that filter.</p>
+
+<section class="json-generator" aria-labelledby="jsonGeneratorTitle">
+      <div class="generator-header">
+        <div>
+          <p class="eyebrow" data-i18n="genEyebrow">Roster Helper</p>
+          <h2 id="jsonGeneratorTitle" data-i18n="genTitle">Add Character JSON</h2>
+        </div>
+        <p class="generator-hint" data-i18n="genHint">
+          Fill out a character and copy the JSON snippet into characters.json on GitHub.
+        </p>
+      </div>
+
+      <form id="charGeneratorForm" class="gen-form">
+        <div class="gen-grid">
+          <label class="field">
+            <span data-i18n="labelPlayer">Friend / Player</span>
+            <input type="text" id="genPlayer" required placeholder="e.g. Alex" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelName">Character Name</span>
+            <input type="text" id="genName" required placeholder="e.g. Thrallmar" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelClass">Class</span>
+            <select id="genClass">
+              <option value="Warrior">Warrior / Guerrier</option>
+              <option value="Paladin">Paladin</option>
+              <option value="Hunter">Hunter / Chasseur</option>
+              <option value="Rogue">Rogue / Voleur</option>
+              <option value="Priest">Priest / Prêtre</option>
+              <option value="Warlock">Warlock / Démoniste</option>
+              <option value="Mage">Mage</option>
+              <option value="Shaman">Shaman / Chaman</option>
+              <option value="Druid">Druid / Druide</option>
+              <option value="Death Knight">Death Knight / Chevalier de la mort</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelSpec">Spec</span>
+            <input type="text" id="genSpec" placeholder="e.g. Fury / Fureur" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelLevel">Level</span>
+            <input type="number" id="genLevel" min="1" max="100" value="1" required />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelRole">Role</span>
+            <select id="genRole">
+              <option value="Tank">Tank</option>
+              <option value="Healer">Healer / Soigneur</option>
+              <option value="DPS">DPS</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelNotesEn">Notes (English)</span>
+            <input type="text" id="genNotesEn" placeholder="Herbalism / Alchemy — evenings" />
+          </label>
+
+          <label class="field">
+            <span data-i18n="labelNotesFr">Notes (French)</span>
+            <input type="text" id="genNotesFr" placeholder="Herboristerie / Alchimie — le soir" />
+          </label>
+        </div>
+
+        <div class="gen-actions">
+          <button type="submit" class="btn-primary" data-i18n="btnGenerate">Generate JSON</button>
+          <button type="button" id="copyJsonBtn" class="btn-secondary" data-i18n="btnCopy">Copy JSON</button>
+          <span id="copyStatus" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <pre id="jsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
+    </section>
+    
   </main>
 
   <script src="app.js"></script>
