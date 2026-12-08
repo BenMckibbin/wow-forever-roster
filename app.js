@@ -98,6 +98,18 @@ const wowsimsInput = document.getElementById("wowsimsInput");
 const parseWoWSimsBtn = document.getElementById("parseWoWSimsBtn");
 const wowsimsStatus = document.getElementById("wowsimsStatus");
 
+const modalIdentityMeta = document.getElementById("modalIdentityMeta");
+const modalReadiness = document.getElementById("modalReadiness");
+const modalLocation = document.getElementById("modalLocation");
+const modalSkillsBlock = document.getElementById("modalSkillsBlock");
+const modalSkillsText = document.getElementById("modalSkillsText");
+const modalGearBlock = document.getElementById("modalGearBlock");
+const modalGearText = document.getElementById("modalGearText");
+const modalProgressionBlock = document.getElementById("modalProgressionBlock");
+const modalProgressionText = document.getElementById("modalProgressionText");
+const modalRawBlock = document.getElementById("modalRawBlock");
+const modalRawPre = document.getElementById("modalRawPre");
+
 const I18N = {
   en: {
     pageTitle: "The Horde Hearth — Roster",
@@ -235,7 +247,14 @@ const I18N = {
     labelDetailsEn: "Details (English)",
     labelDetailsFr: "Details (French)",
     btnGenerateEvent: "Generate Event JSON",
-    btnCopyEvent: "Copy Event JSON"
+    btnCopyEvent: "Copy Event JSON", 
+    detailIdentityMeta: "Identity & XP",
+    detailReadiness: "Hearth / Gold / Bags",
+    detailLocation: "Location & Group",
+    detailSkills: "Professions, Skills & Recipes",
+    detailGear: "Gear, Enchants & Stats",
+    detailProgression: "Attunements & Reputations",
+    detailRawExport: "Raw Addon / WoWSims Snapshot"
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -373,7 +392,14 @@ const I18N = {
     labelDetailsEn: "Détails (Anglais)",
     labelDetailsFr: "Détails (Français)",
     btnGenerateEvent: "Générer le JSON d'événement",
-    btnCopyEvent: "Copier le JSON d'événement"
+    btnCopyEvent: "Copier le JSON d'événement",
+    detailIdentityMeta: "Identité & XP",
+    detailReadiness: "Pierre / Or / Sacs",
+    detailLocation: "Position & Groupe",
+    detailSkills: "Métiers, Compétences & Recettes",
+    detailGear: "Équipement, Enchantements & Stats",
+    detailProgression: "Accès & Réputations",
+    detailRawExport: "Export brut (Addon / WoWSims)"
   }
 };
 
@@ -1360,6 +1386,189 @@ function extractWoWSimsCharacter(raw) {
     level,
     role: guessCanonicalRoleFromClass(matchedClass)
   };
+}
+
+function formatCopperToGold(copper) {
+  const total = Number(copper);
+  if (!Number.isFinite(total) || total <= 0) return "";
+  const gold = Math.floor(total / 10000);
+  const silver = Math.floor((total % 10000) / 100);
+  const remCopper = total % 100;
+  return `${gold}g ${silver}s ${remCopper}c`;
+}
+
+function toggleModalSection(blockEl, textEl, content) {
+  if (!blockEl || !textEl) return;
+  if (content && String(content).trim()) {
+    textEl.textContent = content;
+    blockEl.classList.remove("hidden");
+  } else {
+    textEl.textContent = "";
+    blockEl.classList.add("hidden");
+  }
+}
+
+function openCharacterModal(char) {
+  if (!charModal || typeof charModal.showModal !== "function") return;
+  activeModalCharKey = charKey(char);
+
+  const identity = char.identity || {};
+  const playstyle = char.playstyle || {};
+  const skills = char.skills || {};
+  const gear = char.gear || {};
+  const readiness = char.readiness || {};
+  const location = char.location || {};
+  const tavern = char.tavern || {};
+
+  const color = classColor(char.class);
+  const cardEl = charModal.querySelector(".modal-card");
+  if (cardEl) cardEl.style.borderTopColor = color;
+
+  modalClassIconWrap.style.borderColor = color;
+  modalClassIconWrap.innerHTML = renderClassIconHtml(char.class);
+
+  const playerLabel = char.player || t("defaultPlayer");
+  const roleLabel = translateRole(char.role);
+  const guildName = identity.guild?.name ? ` · <${identity.guild.name}>` : "";
+  modalPlayerRole.textContent = `${playerLabel} · ${roleLabel}${guildName}`;
+
+  modalCharName.textContent = `${char.name} (${t("lvlPrefix")} ${char.level})`;
+  modalCharName.style.color = color;
+
+  const classLabel = translateClass(char.class);
+  const specLabel = localizedText(char.spec);
+  const offSpecLabel = localizedText(playstyle.offSpec);
+  const stanceLabel = localizedText(playstyle.stanceOrAura);
+  const specParts = [specLabel, offSpecLabel ? `Off: ${offSpecLabel}` : "", stanceLabel].filter(Boolean);
+  modalClassSpec.textContent = specParts.length > 0 ? `${classLabel} — ${specParts.join(" · ")}` : classLabel;
+
+  const statusKey = canonicalStatus(char.status);
+  const statusLabel = translateStatus(char.status);
+  const statusCss = STATUS_MAP[statusKey]?.cssClass || "status-leveling";
+  modalBadges.innerHTML = `
+    <span class="badge">${escapeHtml(roleLabel)}</span>
+    <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
+  `;
+
+  const profs = getCharacterProfessions(char);
+  modalProfessions.innerHTML =
+    profs.length > 0
+      ? profs.map((p) => `<span class="prof-chip">${escapeHtml(p.label)}</span>`).join("")
+      : "";
+
+  const isMain = String(char.mainOrAlt || identity.mainOrAlt || "").toLowerCase() === "main";
+  modalType.textContent = isMain ? t("typeMain") : t("typeAlt");
+
+  const serverText = localizedText(char.server || identity.realm) || "WoW Forever";
+  const factionText = localizedText(char.faction || identity.faction) || t("defaultFaction");
+  modalServerFaction.textContent = `${serverText} · ${factionText}`;
+
+  const raceText = localizedText(identity.race);
+  const sexText = localizedText(identity.sex);
+  const xpText =
+    identity.xp && typeof identity.xp.current === "number" && typeof identity.xp.max === "number"
+      ? `XP ${identity.xp.current}/${identity.xp.max}`
+      : "";
+  const idParts = [raceText, sexText, xpText, identity.key].filter(Boolean);
+  modalIdentityMeta.textContent = idParts.length > 0 ? idParts.join(" · ") : t("notSpecified");
+
+  const scheduleText = localizedText(char.playSchedule || tavern.playSchedule);
+  modalSchedule.textContent = scheduleText || t("notSpecified");
+
+  const hearthText = localizedText(readiness.hearthstoneLocation);
+  const goldText = formatCopperToGold(readiness.moneyCopper);
+  const bagText =
+    readiness.bags && typeof readiness.bags.free === "number" && typeof readiness.bags.total === "number"
+      ? `Bags ${readiness.bags.free}/${readiness.bags.total} free`
+      : "";
+  const readyParts = [
+    hearthText ? `Hearth: ${hearthText}` : "",
+    goldText,
+    bagText
+  ].filter(Boolean);
+  modalReadiness.textContent = readyParts.length > 0 ? readyParts.join(" · ") : t("notSpecified");
+
+  const zoneText = localizedText(location.zone);
+  const subzoneText = localizedText(location.subzone);
+  const groupText = Array.isArray(location.groupSnapshot) && location.groupSnapshot.length > 0
+    ? `Party: ${location.groupSnapshot.join(", ")}`
+    : "";
+  const locParts = [zoneText, subzoneText, location.coords, groupText].filter(Boolean);
+  modalLocation.textContent = locParts.length > 0 ? locParts.join(" · ") : t("notSpecified");
+
+  modalNotes.textContent = localizedText(char.notes) || "—";
+
+  const bioText = localizedText(char.bio || tavern.bio);
+  if (bioText) {
+    modalBio.textContent = bioText;
+    modalBioBlock.classList.remove("hidden");
+  } else {
+    modalBio.textContent = "";
+    modalBioBlock.classList.add("hidden");
+  }
+
+  const primaryProfLines = (skills.primaryProfessions || []).map(
+    (p) => `${p.name} (${p.rank}/${p.maxRank}${p.tier ? `, ${p.tier}` : ""})`
+  );
+  const secondaryLines = (skills.secondarySkills || []).map(
+    (s) => `${s.name} (${s.rank}/${s.maxRank})`
+  );
+  const weaponLines = (skills.weaponSkills || []).map(
+    (w) => `${w.name} (${w.rank}/${w.maxRank})`
+  );
+  const recipeLine = Array.isArray(skills.recipes) && skills.recipes.length > 0
+    ? `Recipes: ${skills.recipes.join(", ")}`
+    : "";
+  const skillSummary = [
+    primaryProfLines.length ? `Professions: ${primaryProfLines.join(", ")}` : "",
+    secondaryLines.length ? `Secondary: ${secondaryLines.join(", ")}` : "",
+    weaponLines.length ? `Weapons/Def: ${weaponLines.join(", ")}` : "",
+    recipeLine
+  ]
+    .filter(Boolean)
+    .join(" | ");
+  toggleModalSection(modalSkillsBlock, modalSkillsText, skillSummary);
+
+  const equippedLines = (gear.equipped || []).map(
+    (g) => `${g.slot}: ${g.item}${g.enchant ? ` [${g.enchant}]` : ""}${g.ilvl ? ` (iLvl ${g.ilvl})` : ""}`
+  );
+  const statsLine = localizedText(gear.statsSummary);
+  const ilvlLine = gear.avgItemLevel ? `Avg iLvl: ${gear.avgItemLevel}` : "";
+  const gearSummary = [ilvlLine, statsLine, equippedLines.join(" · ")].filter(Boolean).join(" | ");
+  toggleModalSection(modalGearBlock, modalGearText, gearSummary);
+
+  const progParts = [
+    Array.isArray(readiness.attunements) && readiness.attunements.length
+      ? `Attunements: ${readiness.attunements.join(", ")}`
+      : "",
+    Array.isArray(readiness.reputations) && readiness.reputations.length
+      ? `Reputations: ${readiness.reputations.join(", ")}`
+      : "",
+    Array.isArray(readiness.currencies) && readiness.currencies.length
+      ? `Currencies: ${readiness.currencies.join(", ")}`
+      : ""
+  ]
+    .filter(Boolean)
+    .join(" | ");
+  toggleModalSection(modalProgressionBlock, modalProgressionText, progParts);
+
+  if (modalRawBlock && modalRawPre) {
+    const rawStr = typeof char.rawExport === "string"
+      ? char.rawExport.trim()
+      : char.rawExport
+        ? JSON.stringify(char.rawExport, null, 2)
+        : "";
+    if (rawStr) {
+      modalRawPre.innerHTML = `<code>${escapeHtml(rawStr)}</code>`;
+      modalRawBlock.classList.remove("hidden");
+    } else {
+      modalRawPre.innerHTML = `<code></code>`;
+      modalRawBlock.classList.add("hidden");
+    }
+  }
+
+  syncModalPartyButton();
+  charModal.showModal();
 }
 
 parseWoWSimsBtn?.addEventListener("click", () => {
