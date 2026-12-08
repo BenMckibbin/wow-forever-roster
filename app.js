@@ -16,12 +16,14 @@ const viewGroupBtn = document.getElementById("viewGroupBtn");
 const emptyState = document.getElementById("emptyState");
 
 const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+const VALID_TABS = ["roster", "calendar", "party", "wall", "helpers", "map"];
 const tabPanels = {
   roster: document.getElementById("panelRoster"),
+  calendar: document.getElementById("panelCalendar"),
   party: document.getElementById("panelParty"),
   wall: document.getElementById("panelWall"),
-  calendar: document.getElementById("panelCalendar"),
-  helpers: document.getElementById("panelHelpers")
+  helpers: document.getElementById("panelHelpers"),
+  map: document.getElementById("panelMap")
 };
 
 const specialTitle = document.getElementById("specialTitle");
