@@ -67,7 +67,19 @@ const I18N = {
     btnGenerate: "Generate JSON",
     btnCopy: "Copy JSON",
     copiedMsg: "Copied to clipboard!",
-    copyFailMsg: "Could not copy automatically—select and copy manually."
+    copyFailMsg: "Could not copy automatically—select and copy manually.",
+    noticeGenEyebrow: "Bulletin Helper",
+    noticeGenTitle: "Add Notice JSON",
+    noticeGenHint: "Fill out a notice and copy the JSON snippet into notices.json on GitHub.",
+    labelAuthor: "Author / Character",
+    labelTagEn: "Tag (English)",
+    labelTagFr: "Tag (French)",
+    labelPostedEn: "When / Posted (English)",
+    labelPostedFr: "When / Posted (French)",
+    labelMessageEn: "Message (English)",
+    labelMessageFr: "Message (French)",
+    btnGenerateNotice: "Generate Notice JSON",
+    btnCopyNotice: "Copy Notice JSON"
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -105,7 +117,19 @@ const I18N = {
     btnGenerate: "Générer le JSON",
     btnCopy: "Copier le JSON",
     copiedMsg: "Copié dans le presse-papiers !",
-    copyFailMsg: "Copie auto impossible—sélectionne et copie manuellement."
+    copyFailMsg: "Copie auto impossible—sélectionne et copie manuellement.",
+    noticeGenEyebrow: "Outil d'affichage",
+    noticeGenTitle: "Générer le JSON d'une annonce",
+    noticeGenHint: "Remplis l'annonce puis copie le JSON dans notices.json sur GitHub.",
+    labelAuthor: "Auteur / Personnage",
+    labelTagEn: "Étiquette (Anglais)",
+    labelTagFr: "Étiquette (Français)",
+    labelPostedEn: "Quand / Publié (Anglais)",
+    labelPostedFr: "Quand / Publié (Français)",
+    labelMessageEn: "Message (Anglais)",
+    labelMessageFr: "Message (Français)",
+    btnGenerateNotice: "Générer le JSON d'annonce",
+    btnCopyNotice: "Copier le JSON d'annonce"
   }
 };
 
