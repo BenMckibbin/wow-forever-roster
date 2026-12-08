@@ -26,118 +26,159 @@
       </div>
     </div>
 
-    <div class="container controls">
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Rechercher un perso, un ami, une classe, un métier ou des notes..."
-        aria-label="Rechercher des personnages"
-        data-i18n-placeholder="searchPlaceholder"
-        data-i18n-aria="searchAria"
-      />
-
-      <select id="roleFilter" aria-label="Filtrer par rôle" data-i18n-aria="roleAria">
-        <option value="ALL" data-i18n="roleAll">Tous les rôles</option>
-        <option value="Tank" data-i18n="roleTank">Tank</option>
-        <option value="Healer" data-i18n="roleHealer">Soigneur</option>
-        <option value="DPS" data-i18n="roleDps">DPS</option>
-      </select>
-
-      <select id="classFilter" aria-label="Filtrer par classe" data-i18n-aria="classFilterAria">
-        <option value="ALL" data-i18n="classAll">Toutes les classes</option>
-        <option value="Warrior">Warrior / Guerrier</option>
-        <option value="Paladin">Paladin</option>
-        <option value="Hunter">Hunter / Chasseur</option>
-        <option value="Rogue">Rogue / Voleur</option>
-        <option value="Priest">Priest / Prêtre</option>
-        <option value="Warlock">Warlock / Démoniste</option>
-        <option value="Mage">Mage</option>
-        <option value="Shaman">Shaman / Chaman</option>
-        <option value="Druid">Druid / Druide</option>
-        <option value="Death Knight">Death Knight / Chevalier de la mort</option>
-      </select>
-
-      <select id="professionFilter" aria-label="Filtrer par métier" data-i18n-aria="professionFilterAria">
-        <option value="ALL" data-i18n="profAll">Tous les métiers</option>
-        <option value="Alchemy" data-i18n="profAlchemy">Alchimie</option>
-        <option value="Blacksmithing" data-i18n="profBlacksmithing">Forge</option>
-        <option value="Enchanting" data-i18n="profEnchanting">Enchantement</option>
-        <option value="Engineering" data-i18n="profEngineering">Ingénierie</option>
-        <option value="Herbalism" data-i18n="profHerbalism">Herboristerie</option>
-        <option value="Leatherworking" data-i18n="profLeatherworking">Travail du cuir</option>
-        <option value="Mining" data-i18n="profMining">Minage</option>
-        <option value="Skinning" data-i18n="profSkinning">Dépeçage</option>
-        <option value="Tailoring" data-i18n="profTailoring">Couture</option>
-      </select>
-
-      <select id="sortSelect" aria-label="Trier les personnages" data-i18n-aria="sortAria">
-        <option value="levelDesc" data-i18n="sortLevelDesc">Niveau : Décroissant</option>
-        <option value="nameAsc" data-i18n="sortNameAsc">Nom : A–Z</option>
-        <option value="playerAsc" data-i18n="sortPlayerAsc">Ami : A–Z</option>
-      </select>
-
-      <div class="view-switch" role="group" aria-label="Affichage de l'effectif" data-i18n-aria="viewSwitchAria">
-        <button type="button" id="viewGridBtn" class="view-btn active" data-i18n="viewGrid">Tous</button>
-        <button type="button" id="viewGroupBtn" class="view-btn" data-i18n="viewByFriend">Par ami</button>
-      </div>
-    </div>
+    <nav class="container tab-bar" role="tablist" aria-label="Sections de la taverne" data-i18n-aria="tabNavAria">
+      <button type="button" id="tabRoster" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRoster" data-tab="roster" data-i18n="tabRoster">
+        Effectif
+      </button>
+      <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">
+        Groupe (5)
+      </button>
+      <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">
+        Mur des classes
+      </button>
+      <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">
+        Outils JSON
+      </button>
+    </nav>
   </header>
 
   <main class="container">
-    <section class="specials-bar" aria-label="Spécialités de la taverne" data-i18n-aria="specialsAria">
-      <div class="specials-copy">
-        <span class="specials-badge" data-i18n="specialsBadge">Spécialité du jour</span>
-        <strong id="specialTitle"></strong>
-        <span id="specialDesc" class="specials-desc"></span>
+    <!-- TAB 1: ROSTER & NOTICE BOARD -->
+    <section id="panelRoster" class="tab-panel active" role="tabpanel" aria-labelledby="tabRoster">
+      <div class="specials-bar" aria-label="Spécialités de la taverne" data-i18n-aria="specialsAria">
+        <div class="specials-copy">
+          <span class="specials-badge" data-i18n="specialsBadge">Spécialité du jour</span>
+          <strong id="specialTitle"></strong>
+          <span id="specialDesc" class="specials-desc"></span>
+        </div>
+        <button type="button" id="nextSpecialBtn" class="btn-secondary btn-small" data-i18n="nextSpecialBtn">
+          Tournée suivante
+        </button>
       </div>
-      <button type="button" id="nextSpecialBtn" class="btn-secondary btn-small" data-i18n="nextSpecialBtn">
-        Tournée suivante
-      </button>
+
+      <section class="notice-board" aria-labelledby="noticeBoardTitle">
+        <div class="notice-header">
+          <div>
+            <p class="eyebrow" data-i18n="noticeEyebrow">Tableau de la taverne</p>
+            <h2 id="noticeBoardTitle" data-i18n="noticeTitle">Tableau d'affichage</h2>
+          </div>
+        </div>
+        <div id="noticeList" class="notice-list"></div>
+        <p id="noticeEmpty" class="empty hidden" data-i18n="noticeEmpty">Aucune annonce épinglée pour le moment.</p>
+      </section>
+
+      <div class="controls roster-controls">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Rechercher un perso, un ami, une classe, un métier ou des notes..."
+          aria-label="Rechercher des personnages"
+          data-i18n-placeholder="searchPlaceholder"
+          data-i18n-aria="searchAria"
+        />
+
+        <select id="roleFilter" aria-label="Filtrer par rôle" data-i18n-aria="roleAria">
+          <option value="ALL" data-i18n="roleAll">Tous les rôles</option>
+          <option value="Tank" data-i18n="roleTank">Tank</option>
+          <option value="Healer" data-i18n="roleHealer">Soigneur</option>
+          <option value="DPS" data-i18n="roleDps">DPS</option>
+        </select>
+
+        <select id="classFilter" aria-label="Filtrer par classe" data-i18n-aria="classFilterAria">
+          <option value="ALL" data-i18n="classAll">Toutes les classes</option>
+          <option value="Warrior">Warrior / Guerrier</option>
+          <option value="Paladin">Paladin</option>
+          <option value="Hunter">Hunter / Chasseur</option>
+          <option value="Rogue">Rogue / Voleur</option>
+          <option value="Priest">Priest / Prêtre</option>
+          <option value="Warlock">Warlock / Démoniste</option>
+          <option value="Mage">Mage</option>
+          <option value="Shaman">Shaman / Chaman</option>
+          <option value="Druid">Druid / Druide</option>
+          <option value="Death Knight">Death Knight / Chevalier de la mort</option>
+        </select>
+
+        <select id="professionFilter" aria-label="Filtrer par métier" data-i18n-aria="professionFilterAria">
+          <option value="ALL" data-i18n="profAll">Tous les métiers</option>
+          <option value="Alchemy" data-i18n="profAlchemy">Alchimie</option>
+          <option value="Blacksmithing" data-i18n="profBlacksmithing">Forge</option>
+          <option value="Enchanting" data-i18n="profEnchanting">Enchantement</option>
+          <option value="Engineering" data-i18n="profEngineering">Ingénierie</option>
+          <option value="Herbalism" data-i18n="profHerbalism">Herboristerie</option>
+          <option value="Leatherworking" data-i18n="profLeatherworking">Travail du cuir</option>
+          <option value="Mining" data-i18n="profMining">Minage</option>
+          <option value="Skinning" data-i18n="profSkinning">Dépeçage</option>
+          <option value="Tailoring" data-i18n="profTailoring">Couture</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Trier les personnages" data-i18n-aria="sortAria">
+          <option value="levelDesc" data-i18n="sortLevelDesc">Niveau : Décroissant</option>
+          <option value="nameAsc" data-i18n="sortNameAsc">Nom : A–Z</option>
+          <option value="playerAsc" data-i18n="sortPlayerAsc">Ami : A–Z</option>
+        </select>
+
+        <div class="view-switch" role="group" aria-label="Affichage de l'effectif" data-i18n-aria="viewSwitchAria">
+          <button type="button" id="viewGridBtn" class="view-btn active" data-i18n="viewGrid">Tous</button>
+          <button type="button" id="viewGroupBtn" class="view-btn" data-i18n="viewByFriend">Par ami</button>
+        </div>
+      </div>
+
+      <div id="rosterGrid" class="grid"></div>
+      <p id="emptyState" class="empty hidden" data-i18n="rosterEmpty">Aucun personnage sur le tableau ne correspond à ce filtre.</p>
     </section>
 
-    <section class="notice-board" aria-labelledby="noticeBoardTitle">
-      <div class="notice-header">
-        <div>
-          <p class="eyebrow" data-i18n="noticeEyebrow">Tableau de la taverne</p>
-          <h2 id="noticeBoardTitle" data-i18n="noticeTitle">Tableau d'affichage</h2>
+    <!-- TAB 2: 5-MAN PARTY BUILDER -->
+    <section id="panelParty" class="tab-panel" role="tabpanel" aria-labelledby="tabParty">
+      <section class="party-builder" aria-labelledby="partyBuilderTitle">
+        <div class="party-header">
+          <div>
+            <p class="eyebrow" data-i18n="partyEyebrow">Table de donjon</p>
+            <h2 id="partyBuilderTitle" data-i18n="partyTitle">Composeur de groupe (5 joueurs)</h2>
+          </div>
+          <div class="party-actions">
+            <span id="partyStatus" class="party-status"></span>
+            <button type="button" id="clearPartyBtn" class="btn-secondary btn-small" data-i18n="clearPartyBtn">
+              Vider la table
+            </button>
+          </div>
         </div>
+        <div id="partySlots" class="party-slots"></div>
+      </section>
+
+      <div class="party-picker-section">
+        <h3 class="section-subtitle" data-i18n="partyPickTitle">Ajouter des personnages à la table</h3>
+        <div id="partyCandidatesGrid" class="grid"></div>
       </div>
-      <div id="noticeList" class="notice-list"></div>
-      <p id="noticeEmpty" class="empty hidden" data-i18n="noticeEmpty">Aucune annonce épinglée pour le moment.</p>
     </section>
 
-    <section class="party-builder" aria-labelledby="partyBuilderTitle">
-      <div class="party-header">
-        <div>
-          <p class="eyebrow" data-i18n="partyEyebrow">Table de donjon</p>
-          <h2 id="partyBuilderTitle" data-i18n="partyTitle">Composeur de groupe (5 joueurs)</h2>
+    <!-- TAB 3: WALL OF FAME (CLASS EMBLEMS) -->
+    <section id="panelWall" class="tab-panel" role="tabpanel" aria-labelledby="tabWall">
+      <section class="wall-section" aria-labelledby="wallTitle">
+        <div class="wall-header">
+          <div>
+            <p class="eyebrow" data-i18n="wallEyebrow">Emblèmes des classes</p>
+            <h2 id="wallTitle" data-i18n="wallTitle">Mur des classes</h2>
+          </div>
+          <p class="generator-hint" data-i18n="wallHint">
+            Clique sur une classe pour filtrer l'effectif correspondant.
+          </p>
         </div>
-        <div class="party-actions">
-          <span id="partyStatus" class="party-status"></span>
-          <button type="button" id="clearPartyBtn" class="btn-secondary btn-small" data-i18n="clearPartyBtn">
-            Vider la table
-          </button>
-        </div>
-      </div>
-      <div id="partySlots" class="party-slots"></div>
+        <div id="wallOfFameGrid" class="wall-grid"></div>
+      </section>
     </section>
 
-    <div id="rosterGrid" class="grid"></div>
-    <p id="emptyState" class="empty hidden" data-i18n="rosterEmpty">Aucun personnage sur le tableau ne correspond à ce filtre.</p>
-
-    <details class="json-generator drawer">
-      <summary class="drawer-summary">
-        <div>
-          <p class="eyebrow" data-i18n="genEyebrow">Outil d'effectif</p>
-          <h2 data-i18n="genTitle">Générer le JSON d'un perso</h2>
+    <!-- TAB 4: JSON HELPERS -->
+    <section id="panelHelpers" class="tab-panel" role="tabpanel" aria-labelledby="tabHelpers">
+      <section class="json-generator" aria-labelledby="charGenTitle">
+        <div class="generator-header">
+          <div>
+            <p class="eyebrow" data-i18n="genEyebrow">Outil d'effectif</p>
+            <h2 id="charGenTitle" data-i18n="genTitle">Générer le JSON d'un perso</h2>
+          </div>
+          <p class="generator-hint" data-i18n="genHint">
+            Remplis la fiche puis copie le JSON dans characters.json sur GitHub.
+          </p>
         </div>
-        <span class="drawer-hint" data-i18n="drawerToggleHint">Cliquer pour ouvrir / réduire</span>
-      </summary>
-
-      <div class="drawer-body">
-        <p class="generator-hint" data-i18n="genHint">
-          Remplis la fiche puis copie le JSON dans characters.json sur GitHub.
-        </p>
 
         <form id="charGeneratorForm" class="gen-form">
           <div class="gen-grid">
@@ -220,22 +261,18 @@
         </form>
 
         <pre id="jsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
-      </div>
-    </details>
+      </section>
 
-    <details class="json-generator notice-generator drawer">
-      <summary class="drawer-summary">
-        <div>
-          <p class="eyebrow" data-i18n="noticeGenEyebrow">Outil d'affichage</p>
-          <h2 data-i18n="noticeGenTitle">Générer le JSON d'une annonce</h2>
+      <section class="json-generator notice-generator" aria-labelledby="noticeGenTitle">
+        <div class="generator-header">
+          <div>
+            <p class="eyebrow" data-i18n="noticeGenEyebrow">Outil d'affichage</p>
+            <h2 id="noticeGenTitle" data-i18n="noticeGenTitle">Générer le JSON d'une annonce</h2>
+          </div>
+          <p class="generator-hint" data-i18n="noticeGenHint">
+            Remplis l'annonce puis copie le JSON dans notices.json sur GitHub.
+          </p>
         </div>
-        <span class="drawer-hint" data-i18n="drawerToggleHint">Cliquer pour ouvrir / réduire</span>
-      </summary>
-
-      <div class="drawer-body">
-        <p class="generator-hint" data-i18n="noticeGenHint">
-          Remplis l'annonce puis copie le JSON dans notices.json sur GitHub.
-        </p>
 
         <form id="noticeGeneratorForm" class="gen-form">
           <div class="gen-grid">
@@ -283,9 +320,57 @@
         </form>
 
         <pre id="noticeJsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
-      </div>
-    </details>
+      </section>
+    </section>
   </main>
+
+  <dialog id="charModal" class="char-modal" aria-labelledby="modalCharName">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-identity">
+          <div id="modalClassIconWrap" class="class-icon-wrap large"></div>
+          <div>
+            <p id="modalPlayerRole" class="eyebrow"></p>
+            <h2 id="modalCharName"></h2>
+            <p id="modalClassSpec" class="modal-sub"></p>
+          </div>
+        </div>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Fermer la fiche du personnage" data-i18n-aria="modalCloseAria">✕</button>
+      </div>
+
+      <div id="modalBadges" class="card-badges"></div>
+      <div id="modalProfessions" class="prof-list"></div>
+
+      <dl class="modal-details">
+        <div class="detail-row">
+          <dt data-i18n="detailType">Type de perso</dt>
+          <dd id="modalType"></dd>
+        </div>
+        <div class="detail-row">
+          <dt data-i18n="detailServer">Serveur / Faction</dt>
+          <dd id="modalServerFaction"></dd>
+        </div>
+        <div class="detail-row">
+          <dt data-i18n="detailSchedule">Disponibilités</dt>
+          <dd id="modalSchedule"></dd>
+        </div>
+      </dl>
+
+      <div class="modal-section">
+        <h3 data-i18n="detailNotes">Notes</h3>
+        <p id="modalNotes" class="notes"></p>
+      </div>
+
+      <div id="modalBioBlock" class="modal-section hidden">
+        <h3 data-i18n="detailBio">Histoire de taverne</h3>
+        <p id="modalBio" class="notes"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="modalPartyBtn" class="btn-primary"></button>
+      </div>
+    </div>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
