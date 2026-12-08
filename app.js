@@ -18,6 +18,17 @@ const genNotesFr = document.getElementById("genNotesFr");
 const jsonOutput = document.getElementById("jsonOutput");
 const copyJsonBtn = document.getElementById("copyJsonBtn");
 const copyStatus = document.getElementById("copyStatus");
+const noticeGeneratorForm = document.getElementById("noticeGeneratorForm");
+const genNoticeAuthor = document.getElementById("genNoticeAuthor");
+const genNoticeTagEn = document.getElementById("genNoticeTagEn");
+const genNoticeTagFr = document.getElementById("genNoticeTagFr");
+const genNoticePostedEn = document.getElementById("genNoticePostedEn");
+const genNoticePostedFr = document.getElementById("genNoticePostedFr");
+const genNoticeMessageEn = document.getElementById("genNoticeMessageEn");
+const genNoticeMessageFr = document.getElementById("genNoticeMessageFr");
+const noticeJsonOutput = document.getElementById("noticeJsonOutput");
+const copyNoticeJsonBtn = document.getElementById("copyNoticeJsonBtn");
+const copyNoticeStatus = document.getElementById("copyNoticeStatus");
 
 const I18N = {
   en: {
