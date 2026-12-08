@@ -369,3 +369,11 @@ input {
   font-size: 0.85rem;
   color: #f7f1e8;
 }
+
+.notice-generator {
+  border-left-color: var(--gold);
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
