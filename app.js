@@ -426,6 +426,38 @@ copyJsonBtn.addEventListener("click", async () => {
   }
 });
 
+function generateNoticeSnippet() {
+  const entry = {
+    author: genNoticeAuthor.value.trim() || t("defaultAuthor"),
+    tag: buildNotesField(genNoticeTagEn.value, genNoticeTagFr.value) || t("defaultTag"),
+    message: buildNotesField(genNoticeMessageEn.value, genNoticeMessageFr.value),
+    posted: buildNotesField(genNoticePostedEn.value, genNoticePostedFr.value)
+  };
+
+  const formatted = JSON.stringify(entry, null, 2);
+  noticeJsonOutput.innerHTML = `<code>${escapeHtml(formatted)}</code>`;
+  copyNoticeStatus.textContent = "";
+}
+
+noticeGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  generateNoticeSnippet();
+});
+
+copyNoticeJsonBtn.addEventListener("click", async () => {
+  const text = noticeJsonOutput.textContent.trim();
+  if (!text || text === "[]") {
+    generateNoticeSnippet();
+  }
+  try {
+    await navigator.clipboard.writeText(noticeJsonOutput.textContent.trim());
+    copyNoticeStatus.textContent = t("copiedMsg");
+  } catch (err) {
+    console.error(err);
+    copyNoticeStatus.textContent = t("copyFailMsg");
+  }
+});
+
 langEnBtn.addEventListener("click", () => setLanguage("en"));
 langFrBtn.addEventListener("click", () => setLanguage("fr"));
 searchInput.addEventListener("input", renderRoster);
