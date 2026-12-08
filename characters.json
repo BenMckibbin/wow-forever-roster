@@ -38,5 +38,365 @@
       "en": "Tailoring / Enchanting — leveling alt",
       "fr": "Couture / Enchantement — reroll en montée de niveau"
     }
+  },
+  {
+    "player": "Alex",
+    "name": "Morgath",
+    "class": "Priest",
+    "spec": {
+      "en": "Holy",
+      "fr": "Sacré"
+    },
+    "level": 44,
+    "role": "Healer",
+    "status": "LFG",
+    "professions": [
+      "Alchemy",
+      "Herbalism"
+    ],
+    "notes": {
+      "en": "Can bring flasks and heals for dungeon runs",
+      "fr": "Peut apporter des flacons et soigner en donjon"
+    }
+  },
+  {
+    "player": "Alex",
+    "name": "Kaelenis",
+    "class": "Hunter",
+    "spec": {
+      "en": "Beast Mastery",
+      "fr": "Maîtrise des bêtes"
+    },
+    "level": 33,
+    "role": "DPS",
+    "status": "Leveling",
+    "professions": [
+      "Skinning",
+      "Leatherworking"
+    ],
+    "notes": {
+      "en": "Questing and skinning leather for the group",
+      "fr": "Quêtes et dépeçage pour le cuir du groupe"
+    }
+  },
+  {
+    "player": "Camille",
+    "name": "Zorlak",
+    "class": "Shaman",
+    "spec": {
+      "en": "Restoration",
+      "fr": "Restauration"
+    },
+    "level": 46,
+    "role": "Healer",
+    "status": "LFG",
+    "professions": [
+      "Herbalism",
+      "Alchemy"
+    ],
+    "notes": {
+      "en": "Totems and heals ready for evenings",
+      "fr": "Totems et soins prêts en soirée"
+    }
+  },
+  {
+    "player": "Camille",
+    "name": "Bramrock",
+    "class": "Druid",
+    "spec": {
+      "en": "Feral",
+      "fr": "Farouche"
+    },
+    "level": 41,
+    "role": "Tank",
+    "status": "Leveling",
+    "professions": [
+      "Mining",
+      "Engineering"
+    ],
+    "notes": {
+      "en": "Can off-tank or DPS depending on group needs",
+      "fr": "Peut tank ou DPS selon les besoins du groupe"
+    }
+  },
+  {
+    "player": "Sam",
+    "name": "Malakor",
+    "class": "Warlock",
+    "spec": {
+      "en": "Affliction",
+      "fr": "Affliction"
+    },
+    "level": 43,
+    "role": "DPS",
+    "status": "Crafting",
+    "professions": [
+      "Tailoring",
+      "Enchanting"
+    ],
+    "notes": {
+      "en": "Makes bags and summons to the instance",
+      "fr": "Fabrique des sacs et invoque à l'entrée"
+    }
+  },
+  {
+    "player": "Sam",
+    "name": "Slyvash",
+    "class": "Rogue",
+    "spec": {
+      "en": "Combat",
+      "fr": "Combat"
+    },
+    "level": 29,
+    "role": "DPS",
+    "status": "Leveling",
+    "professions": [
+      "Engineering",
+      "Mining"
+    ],
+    "notes": {
+      "en": "Lockpicking and melee DPS",
+      "fr": "Crochetage et DPS corps à corps"
+    }
+  },
+  {
+    "player": "Marc",
+    "name": "Thalor",
+    "class": "Paladin",
+    "spec": {
+      "en": "Protection",
+      "fr": "Protection"
+    },
+    "level": 47,
+    "role": "Tank",
+    "status": "LFG",
+    "professions": [
+      "Blacksmithing",
+      "Mining"
+    ],
+    "notes": {
+      "en": "Auras, blessings, and solid AoE tanking",
+      "fr": "Auras, bénédictions et bon tanking multi-cibles"
+    }
+  },
+  {
+    "player": "Marc",
+    "name": "Rivena",
+    "class": "Priest",
+    "spec": {
+      "en": "Shadow",
+      "fr": "Ombre"
+    },
+    "level": 35,
+    "role": "DPS",
+    "status": "Offline",
+    "professions": [
+      "Enchanting",
+      "Tailoring"
+    ],
+    "notes": {
+      "en": "Back on later this week",
+      "fr": "De retour plus tard cette semaine"
+    }
+  },
+  {
+    "player": "Chloe",
+    "name": "Drokthar",
+    "class": "Warrior",
+    "spec": {
+      "en": "Arms",
+      "fr": "Armes"
+    },
+    "level": 36,
+    "role": "DPS",
+    "status": "LFG",
+    "professions": [
+      "Leatherworking",
+      "Skinning"
+    ],
+    "notes": {
+      "en": "Looking for mid-level dungeon groups",
+      "fr": "Cherche des groupes pour donjons niveau moyen"
+    }
+  },
+  {
+    "player": "Chloe",
+    "name": "Nyxara",
+    "class": "Mage",
+    "spec": {
+      "en": "Fire",
+      "fr": "Feu"
+    },
+    "level": 24,
+    "role": "DPS",
+    "status": "Leveling",
+    "professions": [
+      "Alchemy",
+      "Herbalism"
+    ],
+    "notes": {
+      "en": "Water and food for the tavern crew",
+      "fr": "Eau et nourriture pour l'équipe de la taverne"
+    }
+  },
+  {
+    "player": "Liam",
+    "name": "Gromek",
+    "class": "Shaman",
+    "spec": {
+      "en": "Enhancement",
+      "fr": "Amélioration"
+    },
+    "level": 40,
+    "role": "DPS",
+    "status": "Crafting",
+    "professions": [
+      "Blacksmithing",
+      "Mining"
+    ],
+    "notes": {
+      "en": "Crafting weapons and leveling in the evenings",
+      "fr": "Forge d'armes et montée de niveau en soirée"
+    }
+  },
+  {
+    "player": "Liam",
+    "name": "Talanis",
+    "class": "Druid",
+    "spec": {
+      "en": "Restoration",
+      "fr": "Restauration"
+    },
+    "level": 31,
+    "role": "Healer",
+    "status": "Leveling",
+    "professions": [
+      "Herbalism",
+      "Alchemy"
+    ],
+    "notes": {
+      "en": "HoTs and battle rez ready",
+      "fr": "Soins sur la durée et résurrection prêts"
+    }
+  },
+  {
+    "player": "Maya",
+    "name": "Valkor",
+    "class": "Death Knight",
+    "spec": {
+      "en": "Frost",
+      "fr": "Givre"
+    },
+    "level": 55,
+    "role": "DPS",
+    "status": "LFG",
+    "professions": [
+      "Engineering",
+      "Mining"
+    ],
+    "notes": {
+      "en": "Higher-level runs and utility",
+      "fr": "Donjons plus haut niveau et utilitaires"
+    }
+  },
+  {
+    "player": "Maya",
+    "name": "Zelira",
+    "class": "Hunter",
+    "spec": {
+      "en": "Marksmanship",
+      "fr": "Précision"
+    },
+    "level": 42,
+    "role": "DPS",
+    "status": "Offline",
+    "professions": [
+      "Skinning",
+      "Leatherworking"
+    ],
+    "notes": {
+      "en": "Away for a few days",
+      "fr": "Absent(e) pendant quelques jours"
+    }
+  },
+  {
+    "player": "Hugo",
+    "name": "Kragor",
+    "class": "Warlock",
+    "spec": {
+      "en": "Destruction",
+      "fr": "Destruction"
+    },
+    "level": 27,
+    "role": "DPS",
+    "status": "Leveling",
+    "professions": [
+      "Tailoring",
+      "Enchanting"
+    ],
+    "notes": {
+      "en": "Learning the ropes and questing",
+      "fr": "Découverte et quêtes"
+    }
+  },
+  {
+    "player": "Hugo",
+    "name": "Orinor",
+    "class": "Paladin",
+    "spec": {
+      "en": "Holy",
+      "fr": "Sacré"
+    },
+    "level": 39,
+    "role": "Healer",
+    "status": "LFG",
+    "professions": [
+      "Mining",
+      "Blacksmithing"
+    ],
+    "notes": {
+      "en": "Plate healer available for runs",
+      "fr": "Soigneur en plaque disponible pour des sorties"
+    }
+  },
+  {
+    "player": "Noah",
+    "name": "Shadrik",
+    "class": "Rogue",
+    "spec": {
+      "en": "Assassination",
+      "fr": "Assassinat"
+    },
+    "level": 48,
+    "role": "DPS",
+    "status": "Crafting",
+    "professions": [
+      "Leatherworking",
+      "Skinning"
+    ],
+    "notes": {
+      "en": "Leather armor crafting and dungeon DPS",
+      "fr": "Fabrication d'armures en cuir et DPS donjon"
+    }
+  },
+  {
+    "player": "Noah",
+    "name": "Elowen",
+    "class": "Mage",
+    "spec": {
+      "en": "Arcane",
+      "fr": "Arcanes"
+    },
+    "level": 50,
+    "role": "DPS",
+    "status": "LFG",
+    "professions": [
+      "Enchanting",
+      "Tailoring"
+    ],
+    "notes": {
+      "en": "Portals to major cities and high DPS",
+      "fr": "Portails vers les capitales et gros DPS"
+    }
   }
 ]
