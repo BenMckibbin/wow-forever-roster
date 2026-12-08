@@ -338,6 +338,75 @@
 
         <pre id="noticeJsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
       </section>
+
+      <section class="json-generator event-generator" aria-labelledby="eventGenTitle">
+        <div class="generator-header">
+          <div>
+            <p class="eyebrow" data-i18n="eventGenEyebrow">Outil du calendrier</p>
+            <h2 id="eventGenTitle" data-i18n="eventGenTitle">Générer le JSON d'un événement</h2>
+          </div>
+          <p class="generator-hint" data-i18n="eventGenHint">
+            Remplis l'événement puis copie le JSON dans events.json sur GitHub.
+          </p>
+        </div>
+
+        <form id="eventGeneratorForm" class="gen-form">
+          <div class="gen-grid">
+            <label class="field">
+              <span data-i18n="labelEventDate">Date</span>
+              <input type="date" id="genEventDate" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelEventTime">Heure</span>
+              <input type="time" id="genEventTime" value="20:00" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelEventCategory">Catégorie</span>
+              <select id="genEventCategory">
+                <option value="Dungeon" data-i18n="calCatDungeon">Donjon</option>
+                <option value="Crafting" data-i18n="calCatCrafting">Métiers</option>
+                <option value="Leveling" data-i18n="calCatLeveling">Montée de niveau</option>
+                <option value="News" data-i18n="calCatNews">Nouvelles</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelEventHost">Hôte / Auteur</span>
+              <input type="text" id="genEventHost" placeholder="e.g. Aethelgard" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelTitleEn">Titre (Anglais)</span>
+              <input type="text" id="genEventTitleEn" required placeholder="e.g. Friday Night Dungeon Run" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelTitleFr">Titre (Français)</span>
+              <input type="text" id="genEventTitleFr" required placeholder="e.g. Sortie donjon du vendredi soir" />
+            </label>
+
+            <label class="field field-wide">
+              <span data-i18n="labelDetailsEn">Détails (Anglais)</span>
+              <input type="text" id="genEventDetailsEn" placeholder="Looking for Healer and DPS..." />
+            </label>
+
+            <label class="field field-wide">
+              <span data-i18n="labelDetailsFr">Détails (Français)</span>
+              <input type="text" id="genEventDetailsFr" placeholder="Recherche Soigneur et DPS..." />
+            </label>
+          </div>
+
+          <div class="gen-actions">
+            <button type="submit" class="btn-primary" data-i18n="btnGenerateEvent">Générer le JSON d'événement</button>
+            <button type="button" id="copyEventJsonBtn" class="btn-secondary" data-i18n="btnCopyEvent">Copier le JSON d'événement</button>
+            <span id="copyEventStatus" class="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <pre id="eventJsonOutput" class="json-output" tabindex="0"><code>[]</code></pre>
+      </section>
     </section>
   </main>
 
