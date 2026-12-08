@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WoW Forever Roster</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>WoW Forever Roster</h1>
+    <p class="subtitle">Shared character list for our group</p>
+
+    <div class="controls">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search by character, player, class, or notes..."
+        aria-label="Search characters"
+      />
+      <select id="roleFilter" aria-label="Filter by role">
+        <option value="ALL">All Roles</option>
+        <option value="Tank">Tank</option>
+        <option value="Healer">Healer</option>
+        <option value="DPS">DPS</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="rosterGrid" class="grid"></div>
+    <p id="emptyState" class="empty hidden">No matching characters found.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
