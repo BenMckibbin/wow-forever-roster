@@ -10,5 +10,21 @@
     "tag": "Professions",
     "message": "Can craft bags and disenchant greens—send mats or leave a note on the board.",
     "posted": "This week"
+  },
+{
+  "author": "Vespera",
+  "tag": {
+    "en": "Dungeon Run",
+    "fr": "Donjon"
+  },
+  "message": {
+    "en": "This is a Notice",
+    "fr": "Ceci est une Notice"
+  },
+  "posted": {
+    "en": "Dec. 7th, 2026",
+    "fr": "7 Decembre 2026"
   }
+}
+  
 ]
