@@ -347,6 +347,50 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+function buildNotesField(enText, frText) {
+  const en = enText.trim();
+  const fr = frText.trim();
+  if (en && fr && en !== fr) {
+    return { en, fr };
+  }
+  return fr || en || "";
+}
+
+function generateCharacterSnippet() {
+  const entry = {
+    player: genPlayer.value.trim(),
+    name: genName.value.trim(),
+    class: genClass.value,
+    spec: genSpec.value.trim(),
+    level: Number(genLevel.value) || 1,
+    role: genRole.value,
+    notes: buildNotesField(genNotesEn.value, genNotesFr.value)
+  };
+
+  const formatted = JSON.stringify(entry, null, 2);
+  jsonOutput.innerHTML = `<code>${escapeHtml(formatted)}</code>`;
+  copyStatus.textContent = "";
+}
+
+charGeneratorForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  generateCharacterSnippet();
+});
+
+copyJsonBtn.addEventListener("click", async () => {
+  const text = jsonOutput.textContent.trim();
+  if (!text || text === "[]") {
+    generateCharacterSnippet();
+  }
+  try {
+    await navigator.clipboard.writeText(jsonOutput.textContent.trim());
+    copyStatus.textContent = t("copiedMsg");
+  } catch (err) {
+    console.error(err);
+    copyStatus.textContent = t("copyFailMsg");
+  }
+});
+
 langEnBtn.addEventListener("click", () => setLanguage("en"));
 langFrBtn.addEventListener("click", () => setLanguage("fr"));
 searchInput.addEventListener("input", renderRoster);
