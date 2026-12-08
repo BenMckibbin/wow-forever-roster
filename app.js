@@ -81,6 +81,19 @@ const noticeJsonOutput = document.getElementById("noticeJsonOutput");
 const copyNoticeJsonBtn = document.getElementById("copyNoticeJsonBtn");
 const copyNoticeStatus = document.getElementById("copyNoticeStatus");
 
+const eventGeneratorForm = document.getElementById("eventGeneratorForm");
+const genEventDate = document.getElementById("genEventDate");
+const genEventTime = document.getElementById("genEventTime");
+const genEventCategory = document.getElementById("genEventCategory");
+const genEventHost = document.getElementById("genEventHost");
+const genEventTitleEn = document.getElementById("genEventTitleEn");
+const genEventTitleFr = document.getElementById("genEventTitleFr");
+const genEventDetailsEn = document.getElementById("genEventDetailsEn");
+const genEventDetailsFr = document.getElementById("genEventDetailsFr");
+const eventJsonOutput = document.getElementById("eventJsonOutput");
+const copyEventJsonBtn = document.getElementById("copyEventJsonBtn");
+const copyEventStatus = document.getElementById("copyEventStatus");
+
 const I18N = {
   en: {
     pageTitle: "The Horde Hearth — Roster",
@@ -205,7 +218,20 @@ const I18N = {
     labelMessageEn: "Message (English)",
     labelMessageFr: "Message (French)",
     btnGenerateNotice: "Generate Notice JSON",
-    btnCopyNotice: "Copy Notice JSON"
+    btnCopyNotice: "Copy Notice JSON",
+    eventGenEyebrow: "Calendar Helper",
+    eventGenTitle: "Add Event JSON",
+    eventGenHint: "Fill out an event or news item and copy the JSON snippet into events.json on GitHub.",
+    labelEventDate: "Date",
+    labelEventTime: "Time",
+    labelEventCategory: "Category",
+    labelEventHost: "Host / Author",
+    labelTitleEn: "Title (English)",
+    labelTitleFr: "Title (French)",
+    labelDetailsEn: "Details (English)",
+    labelDetailsFr: "Details (French)",
+    btnGenerateEvent: "Generate Event JSON",
+    btnCopyEvent: "Copy Event JSON"
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -330,7 +356,20 @@ const I18N = {
     labelMessageEn: "Message (Anglais)",
     labelMessageFr: "Message (Français)",
     btnGenerateNotice: "Générer le JSON d'annonce",
-    btnCopyNotice: "Copier le JSON d'annonce"
+    btnCopyNotice: "Copier le JSON d'annonce",
+    eventGenEyebrow: "Outil du calendrier",
+    eventGenTitle: "Générer le JSON d'un événement",
+    eventGenHint: "Remplis l'événement ou l'annonce puis copie le JSON dans events.json sur GitHub.",
+    labelEventDate: "Date",
+    labelEventTime: "Heure",
+    labelEventCategory: "Catégorie",
+    labelEventHost: "Hôte / Auteur",
+    labelTitleEn: "Titre (Anglais)",
+    labelTitleFr: "Titre (Français)",
+    labelDetailsEn: "Détails (Anglais)",
+    labelDetailsFr: "Détails (Français)",
+    btnGenerateEvent: "Générer le JSON d'événement",
+    btnCopyEvent: "Copier le JSON d'événement"
   }
 };
 
@@ -636,6 +675,56 @@ function openCharacterModal(char) {
 
   syncModalPartyButton();
   charModal.showModal();
+}
+
+function generateEventSnippet() {
+  const slugBase = (genEventTitleEn.value || genEventTitleFr.value || "event")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 24);
+  const datePart = (genEventDate.value || "date").trim();
+  const entry = {
+    id: `${datePart}-${slugBase || "event"}`,
+    date: datePart,
+    time: (genEventTime?.value || "").trim(),
+    category: genEventCategory?.value || "Dungeon",
+    host: (genEventHost?.value || "").trim() || t("defaultAuthor"),
+    title: buildNotesField(genEventTitleEn?.value || "", genEventTitleFr?.value || ""),
+    details: buildNotesField(genEventDetailsEn?.value || "", genEventDetailsFr?.value || "")
+  };
+
+  const formatted = JSON.stringify(entry, null, 2);
+  if (eventJsonOutput) {
+    eventJsonOutput.innerHTML = `<code>${escapeHtml(formatted)}</code>`;
+  }
+  if (copyEventStatus) {
+    copyEventStatus.textContent = "";
+  }
+}
+
+if (eventGeneratorForm) {
+  eventGeneratorForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    generateEventSnippet();
+  });
+}
+
+if (copyEventJsonBtn) {
+  copyEventJsonBtn.addEventListener("click", async () => {
+    const text = eventJsonOutput?.textContent?.trim() || "";
+    if (!text || text === "[]") {
+      generateEventSnippet();
+    }
+    try {
+      await navigator.clipboard.writeText(eventJsonOutput?.textContent?.trim() || "");
+      if (copyEventStatus) copyEventStatus.textContent = t("copiedMsg");
+    } catch (err) {
+      console.error(err);
+      if (copyEventStatus) copyEventStatus.textContent = t("copyFailMsg");
+    }
+  });
 }
 
 function syncModalPartyButton() {
