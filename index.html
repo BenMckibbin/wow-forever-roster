@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Horde Hearth — Roster</title>
+  <title data-i18n="pageTitle">The Horde Hearth — Roster</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,11 +13,16 @@
         src="./assets/horde-banner.png"
         alt="Horde Flag"
         class="horde-flag"
+        data-i18n-alt="flagAlt"
       />
-      <div>
-        <p class="eyebrow">WoW Forever · Friends' Taproom</p>
-        <h1>The Horde Hearth</h1>
-        <p class="subtitle">Pull up a chair, browse the roster, and see who is ready for a run.</p>
+      <div class="header-copy">
+        <p class="eyebrow" data-i18n="eyebrow">WoW Forever · Friends' Taproom</p>
+        <h1 data-i18n="title">The Horde Hearth</h1>
+        <p class="subtitle" data-i18n="subtitle">Pull up a chair, browse the roster, and see who is ready for a run.</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" id="langEn" class="lang-btn active">EN</button>
+        <button type="button" id="langFr" class="lang-btn">FR</button>
       </div>
     </div>
 
@@ -27,30 +32,32 @@
         type="search"
         placeholder="Search character, friend, class, spec, or notes..."
         aria-label="Search characters"
+        data-i18n-placeholder="searchPlaceholder"
+        data-i18n-aria="searchAria"
       />
-      <select id="roleFilter" aria-label="Filter by role">
-        <option value="ALL">All Roles</option>
-        <option value="Tank">Tank</option>
-        <option value="Healer">Healer</option>
-        <option value="DPS">DPS</option>
+      <select id="roleFilter" aria-label="Filter by role" data-i18n-aria="roleAria">
+        <option value="ALL" data-i18n="roleAll">All Roles</option>
+        <option value="Tank" data-i18n="roleTank">Tank</option>
+        <option value="Healer" data-i18n="roleHealer">Healer</option>
+        <option value="DPS" data-i18n="roleDps">DPS</option>
       </select>
     </div>
   </header>
 
-<main class="container">
+  <main class="container">
     <section class="notice-board" aria-labelledby="noticeBoardTitle">
       <div class="notice-header">
         <div>
-          <p class="eyebrow">Taproom Bulletin</p>
-          <h2 id="noticeBoardTitle">Notice Board</h2>
+          <p class="eyebrow" data-i18n="noticeEyebrow">Taproom Bulletin</p>
+          <h2 id="noticeBoardTitle" data-i18n="noticeTitle">Notice Board</h2>
         </div>
       </div>
       <div id="noticeList" class="notice-list"></div>
-      <p id="noticeEmpty" class="empty hidden">No notices pinned right now.</p>
+      <p id="noticeEmpty" class="empty hidden" data-i18n="noticeEmpty">No notices pinned right now.</p>
     </section>
 
     <div id="rosterGrid" class="grid"></div>
-    <p id="emptyState" class="empty hidden">No characters pinned to the board match that filter.</p>
+    <p id="emptyState" class="empty hidden" data-i18n="rosterEmpty">No characters pinned to the board match that filter.</p>
   </main>
 
   <script src="app.js"></script>
