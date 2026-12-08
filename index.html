@@ -26,61 +26,14 @@
       </div>
     </div>
 
-    <div class="container header-controls controls">
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Rechercher un perso, un ami, une classe, un métier ou des notes..."
-        aria-label="Rechercher des personnages"
-        data-i18n-placeholder="searchPlaceholder"
-        data-i18n-aria="searchAria"
-      />
-
-      <select id="roleFilter" aria-label="Filtrer par rôle" data-i18n-aria="roleAria">
-        <option value="ALL" data-i18n="roleAll">Tous les rôles</option>
-        <option value="Tank" data-i18n="roleTank">Tank</option>
-        <option value="Healer" data-i18n="roleHealer">Soigneur</option>
-        <option value="DPS" data-i18n="roleDps">DPS</option>
-      </select>
-
-      <select id="classFilter" aria-label="Filtrer par classe" data-i18n-aria="classFilterAria">
-        <option value="ALL" data-i18n="classAll">Toutes les classes</option>
-        <option value="Warrior">Warrior / Guerrier</option>
-        <option value="Paladin">Paladin</option>
-        <option value="Hunter">Hunter / Chasseur</option>
-        <option value="Rogue">Rogue / Voleur</option>
-        <option value="Priest">Priest / Prêtre</option>
-        <option value="Warlock">Warlock / Démoniste</option>
-        <option value="Mage">Mage</option>
-        <option value="Shaman">Shaman / Chaman</option>
-        <option value="Druid">Druid / Druide</option>
-        <option value="Death Knight">Death Knight / Chevalier de la mort</option>
-      </select>
-
-      <select id="professionFilter" aria-label="Filtrer par métier" data-i18n-aria="professionFilterAria">
-        <option value="ALL" data-i18n="profAll">Tous les métiers</option>
-        <option value="Alchemy" data-i18n="profAlchemy">Alchimie</option>
-        <option value="Blacksmithing" data-i18n="profBlacksmithing">Forge</option>
-        <option value="Enchanting" data-i18n="profEnchanting">Enchantement</option>
-        <option value="Engineering" data-i18n="profEngineering">Ingénierie</option>
-        <option value="Herbalism" data-i18n="profHerbalism">Herboristerie</option>
-        <option value="Leatherworking" data-i18n="profLeatherworking">Travail du cuir</option>
-        <option value="Mining" data-i18n="profMining">Minage</option>
-        <option value="Skinning" data-i18n="profSkinning">Dépeçage</option>
-        <option value="Tailoring" data-i18n="profTailoring">Couture</option>
-      </select>
-
-      <select id="sortSelect" aria-label="Trier les personnages" data-i18n-aria="sortAria">
-        <option value="levelDesc" data-i18n="sortLevelDesc">Niveau : Décroissant</option>
-        <option value="nameAsc" data-i18n="sortNameAsc">Nom : A–Z</option>
-        <option value="playerAsc" data-i18n="sortPlayerAsc">Ami : A–Z</option>
-      </select>
-
-      <div class="view-switch" role="group" aria-label="Affichage de l'effectif" data-i18n-aria="viewSwitchAria">
-        <button type="button" id="viewGridBtn" class="view-btn active" data-i18n="viewGrid">Tous</button>
-        <button type="button" id="viewGroupBtn" class="view-btn" data-i18n="viewByFriend">Par ami</button>
-      </div>
-    </div>
+    <nav class="container tab-bar" role="tablist" aria-label="Sections de la taverne" data-i18n-aria="tabNavAria">
+      <button type="button" id="tabRoster" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelRoster" data-tab="roster" data-i18n="tabRoster">Effectif</button>
+      <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">Groupe (5)</button>
+      <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">Mur des classes</button>
+      <button type="button" id="tabCalendar" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelCalendar" data-tab="calendar" data-i18n="tabCalendar">Calendrier</button>
+      <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">Outils JSON</button>
+      <button type="button" id="tabMap" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelMap" data-tab="map" data-i18n="tabMap">Carte</button>
+    </nav>
   </header>
 
   <main class="container">
