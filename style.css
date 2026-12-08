@@ -357,6 +357,10 @@ input {
   font-size: 0.9rem;
 }
 
+.event-generator {
+  border-left-color: var(--gold);
+}
+
 .party-builder {
   background: linear-gradient(180deg, rgba(36, 24, 21, 0.92), rgba(24, 16, 14, 0.95));
   border: 1px solid var(--border);
