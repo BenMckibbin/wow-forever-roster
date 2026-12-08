@@ -3,19 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WoW Forever Roster</title>
+  <title>The Horde Hearth — Roster</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="container">
-    <h1>WoW Forever Roster</h1>
-    <p class="subtitle">Shared character list for our group</p>
+  <header class="tavern-header">
+    <div class="container header-inner">
+      <img
+        src="./assets/horde-banner.png"
+        alt="Horde Flag"
+        class="horde-flag"
+      />
+      <div>
+        <p class="eyebrow">WoW Forever · Friends' Taproom</p>
+        <h1>The Horde Hearth</h1>
+        <p class="subtitle">Pull up a chair, browse the roster, and see who is ready for a run.</p>
+      </div>
+    </div>
 
-    <div class="controls">
+    <div class="container controls">
       <input
         id="searchInput"
         type="search"
-        placeholder="Search by character, player, class, or notes..."
+        placeholder="Search character, friend, class, spec, or notes..."
         aria-label="Search characters"
       />
       <select id="roleFilter" aria-label="Filter by role">
@@ -29,7 +39,7 @@
 
   <main class="container">
     <div id="rosterGrid" class="grid"></div>
-    <p id="emptyState" class="empty hidden">No matching characters found.</p>
+    <p id="emptyState" class="empty hidden">No characters pinned to the board match that filter.</p>
   </main>
 
   <script src="app.js"></script>
