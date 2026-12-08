@@ -31,6 +31,7 @@
       <button type="button" id="tabParty" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelParty" data-tab="party" data-i18n="tabParty">Groupe (5)</button>
       <button type="button" id="tabWall" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelWall" data-tab="wall" data-i18n="tabWall">Mur des classes</button>
       <button type="button" id="tabHelpers" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelHelpers" data-tab="helpers" data-i18n="tabHelpers">Outils JSON</button>
+<button type="button" id="tabCalendar" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelCalendar" data-tab="calendar" data-i18n="tabCalendar">Calendrier</button>
     </nav>
   </header>
 
@@ -138,6 +139,34 @@
         <div id="partyCandidatesGrid" class="grid"></div>
       </div>
     </section>
+    <!-- Inside <main class="container"> (right after #panelRoster) -->
+<section id="panelCalendar" class="tab-panel" role="tabpanel" aria-labelledby="tabCalendar">
+  <div class="calendar-scroll" aria-labelledby="calendarScrollTitle">
+    <div class="calendar-header">
+      <div>
+        <p class="eyebrow" data-i18n="calEyebrow">Parchemin des événements</p>
+        <h2 id="calendarScrollTitle" data-i18n="calTitle">Calendrier de la taverne</h2>
+      </div>
+      <div class="cal-filters">
+        <select id="calCategoryFilter" aria-label="Filtrer par catégorie" data-i18n-aria="calCatAria">
+          <option value="ALL" data-i18n="calCatAll">Toutes les catégories</option>
+          <option value="Dungeon" data-i18n="calCatDungeon">Donjon</option>
+          <option value="Crafting" data-i18n="calCatCrafting">Métiers</option>
+          <option value="Leveling" data-i18n="calCatLeveling">Montée de niveau</option>
+          <option value="News" data-i18n="calCatNews">Nouvelles</option>
+        </select>
+
+        <label class="cal-toggle">
+          <input type="checkbox" id="calShowPast" />
+          <span data-i18n="calShowPast">Inclure les dates passées</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="calendarList" class="scroll-list"></div>
+    <p id="calendarEmpty" class="empty hidden" data-i18n="calEmpty">Aucun événement prévu sur le parchemin.</p>
+  </div>
+</section>
 
     <!-- TAB 3: WALL OF FAME (CLASS EMBLEMS) -->
     <section id="panelWall" class="tab-panel" role="tabpanel" aria-labelledby="tabWall">
