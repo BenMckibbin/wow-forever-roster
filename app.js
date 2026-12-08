@@ -16,7 +16,6 @@ const viewGroupBtn = document.getElementById("viewGroupBtn");
 const emptyState = document.getElementById("emptyState");
 
 const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
-VALID_TABS = ["roster", "party", "wall", "calendar", "helpers", "map"]
 const tabPanels = {
   roster: document.getElementById("panelRoster"),
   party: document.getElementById("panelParty"),
