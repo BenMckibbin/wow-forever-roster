@@ -1,6 +1,27 @@
 [
   {
     "player": "You",
+    "name": "Kanth Moohve",
+    "class": "Hunter",
+    "spec": {
+      "en": "beast_mastery",
+      "fr": "beast_mastery"
+    },
+    "level": 11,
+    "role": "DPS",
+    "status": "Leveling",
+    "professions": [
+      "Mining",
+      "Blacksmithing"
+    ],
+    "notes": {
+      "en": "Mining / Blacksmithing — down for dungeons",
+      "fr": "Minage / Forge — dispo pour les donjons"
+    }
+  },
+
+    {
+    "player": "You",
     "name": "Aethelgard",
     "class": "Warrior",
     "spec": {
@@ -18,22 +39,7 @@
       "en": "Mining / Blacksmithing — down for dungeons",
       "fr": "Minage / Forge — dispo pour les donjons"
     }
-  },
-
-{
-  "player": "Friend",
-  "name": "Kanth Moohve",
-  "class": "Hunter",
-  "spec": "beast_mastery",
-  "level": 11,
-  "role": "DPS",
-  "status": "Leveling",
-  "professions": [],
-  "notes": ""
-}
-
-
-  
+  },  
   {
     "player": "You",
     "name": "Vespera",
