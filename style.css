@@ -1004,3 +1004,136 @@ input {
 .hidden {
   display: none;
 }
+.calendar-scroll {
+  background:
+    linear-gradient(180deg, rgba(48, 33, 24, 0.94) 0%, rgba(26, 17, 14, 0.97) 100%);
+  border: 1px solid var(--border-gold);
+  border-top: 4px solid var(--gold);
+  border-bottom: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-lg), inset 0 0 28px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-header h2 {
+  margin: 0;
+  font-size: 1.38rem;
+}
+
+.cal-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cal-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.cal-toggle input[type="checkbox"] {
+  min-width: auto;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--horde-red-bright);
+  cursor: pointer;
+}
+
+.scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.scroll-entry {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 1rem;
+  align-items: start;
+  background: #160e0c;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--horde-red-bright);
+  border-radius: 9px;
+  padding: 0.85rem 1rem;
+}
+
+.scroll-date-box {
+  background: rgba(230, 200, 84, 0.09);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  text-align: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.scroll-date-main {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.scroll-date-time {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.scroll-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.35rem;
+}
+
+.scroll-entry-title {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--text);
+}
+
+.scroll-entry-host {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.scroll-entry-desc {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .scroll-entry {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-date-box {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
