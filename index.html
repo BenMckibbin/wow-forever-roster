@@ -150,6 +150,49 @@
       </div>
 
       <form id="noticeGeneratorForm" class="gen-form">
+        <div class="container controls">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search character, friend, class, spec, or notes..."
+        aria-label="Search characters"
+        data-i18n-placeholder="searchPlaceholder"
+        data-i18n-aria="searchAria"
+      />
+
+      <select id="roleFilter" aria-label="Filter by role" data-i18n-aria="roleAria">
+        <option value="ALL" data-i18n="roleAll">All Roles</option>
+        <option value="Tank" data-i18n="roleTank">Tank</option>
+        <option value="Healer" data-i18n="roleHealer">Healer</option>
+        <option value="DPS" data-i18n="roleDps">DPS</option>
+      </select>
+
+      <select id="classFilter" aria-label="Filter by class" data-i18n-aria="classFilterAria">
+        <option value="ALL" data-i18n="classAll">All Classes</option>
+        <option value="Warrior">Warrior / Guerrier</option>
+        <option value="Paladin">Paladin</option>
+        <option value="Hunter">Hunter / Chasseur</option>
+        <option value="Rogue">Rogue / Voleur</option>
+        <option value="Priest">Priest / Prêtre</option>
+        <option value="Warlock">Warlock / Démoniste</option>
+        <option value="Mage">Mage</option>
+        <option value="Shaman">Shaman / Chaman</option>
+        <option value="Druid">Druid / Druide</option>
+        <option value="Death Knight">Death Knight / Chevalier de la mort</option>
+      </select>
+
+      <select id="sortSelect" aria-label="Sort characters" data-i18n-aria="sortAria">
+        <option value="levelDesc" data-i18n="sortLevelDesc">Level: High to Low</option>
+        <option value="nameAsc" data-i18n="sortNameAsc">Name: A–Z</option>
+        <option value="playerAsc" data-i18n="sortPlayerAsc">Friend: A–Z</option>
+      </select>
+
+      <div class="view-switch" role="group" aria-label="Roster layout" data-i18n-aria="viewSwitchAria">
+        <button type="button" id="viewGridBtn" class="view-btn active" data-i18n="viewGrid">All</button>
+        <button type="button" id="viewGroupBtn" class="view-btn" data-i18n="viewByFriend">By Friend</button>
+      </div>
+    </div>
+        
         <div class="gen-grid">
           <label class="field">
             <span data-i18n="labelAuthor">Author / Character</span>
