@@ -82,6 +82,24 @@ const mapSelectedMeta = document.getElementById("mapSelectedMeta");
 const mapSelectedNotes = document.getElementById("mapSelectedNotes");
 const mapOpenModalBtn = document.getElementById("mapOpenModalBtn");
 
+const playerFilter = document.getElementById("playerFilter");
+
+const playerModal = document.getElementById("playerModal");
+const closePlayerModalBtn = document.getElementById("closePlayerModalBtn");
+const playerModalInitials = document.getElementById("playerModalInitials");
+const playerModalName = document.getElementById("playerModalName");
+const playerModalSummary = document.getElementById("playerModalSummary");
+const playerModalRoles = document.getElementById("playerModalRoles");
+const playerModalProfs = document.getElementById("playerModalProfs");
+const playerModalSchedule = document.getElementById("playerModalSchedule");
+const playerModalBioBlock = document.getElementById("playerModalBioBlock");
+const playerModalBio = document.getElementById("playerModalBio");
+const playerModalChars = document.getElementById("playerModalChars");
+const playerFilterBtn = document.getElementById("playerFilterBtn");
+const playerCopyBtn = document.getElementById("playerCopyBtn");
+const playerCopyStatus = document.getElementById("playerCopyStatus");
+
+let activeModalPlayer = null;
 let activeModalCharKey = null;
 let selectedMapChar = null;
 
