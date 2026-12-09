@@ -12,6 +12,10 @@ const tabPanels = {
   map: document.getElementById("panelMap")
 };
 
+const closePlayerModalBtn = document.getElementById("closePlayerModalBtn");
+const playerFilterBtn = document.getElementById("playerFilterBtn");
+const playerCopyBtn = document.getElementById("playerCopyBtn");
+
 function setActiveTab(tabName) {
   activeTab = VALID_TABS.includes(tabName) ? tabName : "roster";
   localStorage.setItem("hh_tab", activeTab);
@@ -38,6 +42,7 @@ searchInput?.addEventListener("input", renderRoster);
 roleFilter?.addEventListener("change", renderRoster);
 classFilter?.addEventListener("change", renderRoster);
 professionFilter?.addEventListener("change", renderRoster);
+playerFilter?.addEventListener("change", renderRoster);
 sortSelect?.addEventListener("change", renderRoster);
 viewGridBtn?.addEventListener("click", () => setViewMode(false));
 viewGroupBtn?.addEventListener("click", () => setViewMode(true));
@@ -103,6 +108,39 @@ charModal?.addEventListener("click", (event) => {
 
 modalPartyBtn?.addEventListener("click", () => {
   if (activeModalCharKey) togglePartyMember(activeModalCharKey);
+});
+
+closePlayerModalBtn?.addEventListener("click", () => {
+  if (playerModal && playerModal.open) playerModal.close();
+});
+
+playerModal?.addEventListener("click", (event) => {
+  if (event.target === playerModal) playerModal.close();
+});
+
+playerFilterBtn?.addEventListener("click", () => {
+  if (!activeModalPlayer || !playerFilter) return;
+  playerFilter.value = activeModalPlayer;
+  renderRoster();
+  if (playerModal.open) playerModal.close();
+});
+
+playerCopyBtn?.addEventListener("click", async () => {
+  if (!activeModalPlayer) return;
+  const pChars = getPlayerCharacters(activeModalPlayer);
+  const lines = pChars.map(
+    (c) =>
+      `- ${c.name} (${t("lvlPrefix")} ${c.level} ${translateClass(c.class)} / ${translateRole(c.role)})`
+  );
+  const summaryText = `${activeModalPlayer}:\n${lines.join("\n")}`;
+
+  try {
+    await navigator.clipboard.writeText(summaryText);
+    if (playerCopyStatus) playerCopyStatus.textContent = t("copiedMsg");
+  } catch (err) {
+    console.error(err);
+    if (playerCopyStatus) playerCopyStatus.textContent = t("copyFailMsg");
+  }
 });
 
 document.getElementById("nextSpecialBtn")?.addEventListener("click", () => {
