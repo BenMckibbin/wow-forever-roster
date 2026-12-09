@@ -4,6 +4,7 @@ const searchInput = document.getElementById("searchInput");
 const roleFilter = document.getElementById("roleFilter");
 const classFilter = document.getElementById("classFilter");
 const professionFilter = document.getElementById("professionFilter");
+const playerFilter = document.getElementById("playerFilter");
 const sortSelect = document.getElementById("sortSelect");
 const viewGridBtn = document.getElementById("viewGridBtn");
 const viewGroupBtn = document.getElementById("viewGroupBtn");
@@ -16,9 +17,175 @@ const partyStatusEl = document.getElementById("partyStatus");
 const noticeList = document.getElementById("noticeList");
 const noticeEmpty = document.getElementById("noticeEmpty");
 
+const playerModal = document.getElementById("playerModal");
+const playerModalInitials = document.getElementById("playerModalInitials");
+const playerModalName = document.getElementById("playerModalName");
+const playerModalSummary = document.getElementById("playerModalSummary");
+const playerModalRoles = document.getElementById("playerModalRoles");
+const playerModalProfs = document.getElementById("playerModalProfs");
+const playerModalSchedule = document.getElementById("playerModalSchedule");
+const playerModalBioBlock = document.getElementById("playerModalBioBlock");
+const playerModalBio = document.getElementById("playerModalBio");
+const playerModalChars = document.getElementById("playerModalChars");
+const playerCopyStatus = document.getElementById("playerCopyStatus");
+
 let groupByFriend = false;
 let specialIndex = 0;
 let partyMembers = [];
+let activeModalPlayer = null;
+
+function getPlayerCharacters(playerName) {
+  const target = String(playerName || "").trim();
+  const list = characters.filter(
+    (c) => (c.player || t("defaultPlayer")).trim() === target
+  );
+
+  return [...list].sort((a, b) => {
+    const aMain =
+      String(a.mainOrAlt || a.identity?.mainOrAlt || "").toLowerCase() === "main" ? 1 : 0;
+    const bMain =
+      String(b.mainOrAlt || b.identity?.mainOrAlt || "").toLowerCase() === "main" ? 1 : 0;
+    if (bMain !== aMain) return bMain - aMain;
+    return (Number(b.level) || 0) - (Number(a.level) || 0);
+  });
+}
+
+function populatePlayerFilter() {
+  if (!playerFilter) return;
+  const previous = playerFilter.value || "ALL";
+
+  const names = Array.from(
+    new Set(
+      characters
+        .map((c) => (c.player || t("defaultPlayer")).trim())
+        .filter(Boolean)
+    )
+  ).sort((a, b) => a.localeCompare(b, currentLang));
+
+  playerFilter.innerHTML = `<option value="ALL">${escapeHtml(t("playerAll"))}</option>`;
+  for (const name of names) {
+    const opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    playerFilter.appendChild(opt);
+  }
+
+  playerFilter.value = names.includes(previous) ? previous : "ALL";
+}
+
+function openPlayerModal(playerName) {
+  if (!playerModal || typeof playerModal.showModal !== "function") return;
+  const owner = (playerName || t("defaultPlayer")).trim();
+  activeModalPlayer = owner;
+  if (playerCopyStatus) playerCopyStatus.textContent = "";
+
+  const pChars = getPlayerCharacters(owner);
+  const mainChar =
+    pChars.find(
+      (c) => String(c.mainOrAlt || c.identity?.mainOrAlt || "").toLowerCase() === "main"
+    ) || pChars[0];
+
+  const initials =
+    owner
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0] || "")
+      .join("")
+      .toUpperCase() || "?";
+
+  if (playerModalInitials) playerModalInitials.textContent = initials;
+  if (playerModalName) playerModalName.textContent = owner;
+
+  if (playerModalSummary) {
+    const mainLabel = mainChar
+      ? `${mainChar.name} (${t("lvlPrefix")} ${mainChar.level} ${translateClass(mainChar.class)})`
+      : "—";
+    playerModalSummary.textContent = `${pChars.length} ${t("playerCharCount")} · ${t("playerMainCount")}: ${mainLabel}`;
+  }
+
+  const roleSet = new Map();
+  const profSet = new Map();
+  let scheduleText = "";
+  let bioText = "";
+
+  for (const c of pChars) {
+    const rCanon = canonicalRole(c.role);
+    if (rCanon && !roleSet.has(rCanon)) {
+      roleSet.set(rCanon, translateRole(c.role));
+    }
+
+    for (const p of getCharacterProfessions(c)) {
+      if (!profSet.has(p.canonical)) {
+        profSet.set(p.canonical, p.label);
+      }
+    }
+
+    if (!scheduleText && (c.playSchedule || c.tavern?.playSchedule)) {
+      scheduleText = localizedText(c.playSchedule || c.tavern?.playSchedule);
+    }
+
+    if (!bioText && (c.bio || c.tavern?.bio)) {
+      bioText = localizedText(c.bio || c.tavern?.bio);
+    }
+  }
+
+  if (playerModalRoles) {
+    playerModalRoles.innerHTML =
+      roleSet.size > 0
+        ? Array.from(roleSet.values())
+            .map((r) => `<span class="badge">${escapeHtml(r)}</span>`)
+            .join("")
+        : `<span class="muted">${escapeHtml(t("notSpecified"))}</span>`;
+  }
+
+  if (playerModalProfs) {
+    playerModalProfs.innerHTML =
+      profSet.size > 0
+        ? Array.from(profSet.values())
+            .map((p) => `<span class="prof-chip">${escapeHtml(p)}</span>`)
+            .join("")
+        : `<span class="muted">${escapeHtml(t("notSpecified"))}</span>`;
+  }
+
+  if (playerModalSchedule) {
+    playerModalSchedule.textContent = scheduleText || t("notSpecified");
+  }
+
+  if (playerModalBioBlock && playerModalBio) {
+    if (bioText) {
+      playerModalBio.textContent = bioText;
+      playerModalBioBlock.classList.remove("hidden");
+    } else {
+      playerModalBio.textContent = "";
+      playerModalBioBlock.classList.add("hidden");
+    }
+  }
+
+  if (playerModalChars) {
+    playerModalChars.innerHTML = "";
+    for (const c of pChars) {
+      const row = document.createElement("div");
+      row.className = "player-char-row";
+      const isMain =
+        String(c.mainOrAlt || c.identity?.mainOrAlt || "").toLowerCase() === "main";
+
+      row.innerHTML = `
+        <div>
+          <strong style="color: ${escapeHtml(classColor(c.class))}">${escapeHtml(c.name)}</strong>
+          <span class="muted"> · ${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(c.level))} ${escapeHtml(translateClass(c.class))} (${escapeHtml(translateRole(c.role))})</span>
+        </div>
+        ${
+          isMain
+            ? `<span class="player-char-main-tag">${escapeHtml(t("typeMain"))}</span>`
+            : `<span class="muted">${escapeHtml(t("typeAlt"))}</span>`
+        }
+      `;
+      playerModalChars.appendChild(row);
+    }
+  }
+
+  playerModal.showModal();
+}
 
 function renderSpecial() {
   if (!specialTitle || !specialDesc) return;
@@ -95,7 +262,7 @@ function buildCharacterCard(char) {
   const specLabel = localizedText(char.spec);
   const roleLabel = translateRole(char.role);
   const notesLabel = localizedText(char.notes);
-  const playerLabel = char.player || t("defaultPlayer");
+  const playerLabel = (char.player || t("defaultPlayer")).trim();
 
   const statusKey = canonicalStatus(char.status);
   const statusLabel = translateStatus(char.status);
@@ -118,7 +285,7 @@ function buildCharacterCard(char) {
       </div>
       <span class="level">${escapeHtml(t("lvlPrefix"))} ${escapeHtml(String(char.level))}</span>
     </div>
-    <p class="meta">${escapeHtml(classLabel)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <strong>${escapeHtml(playerLabel)}</strong></p>
+    <p class="meta">${escapeHtml(classLabel)}${specLabel ? ` (${escapeHtml(specLabel)})` : ""} · <button type="button" class="player-link" data-player-name="${escapeHtml(playerLabel)}">${escapeHtml(playerLabel)}</button></p>
     <div class="card-badges">
       <span class="badge">${escapeHtml(roleLabel)}</span>
       <span class="status-pill ${escapeHtml(statusCss)}">${escapeHtml(statusLabel)}</span>
@@ -132,11 +299,21 @@ function buildCharacterCard(char) {
     </div>
   `;
 
+  const playerBtn = card.querySelector("[data-player-name]");
+  if (playerBtn) {
+    playerBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openPlayerModal(playerBtn.dataset.playerName);
+    });
+  }
+
   const btn = card.querySelector("[data-party-key]");
-  btn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    togglePartyMember(key);
-  });
+  if (btn) {
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      togglePartyMember(key);
+    });
+  }
 
   card.addEventListener("click", () => openCharacterModal(char));
 
@@ -158,17 +335,20 @@ function renderRoster() {
   const selectedRole = roleFilter?.value || "ALL";
   const selectedClass = classFilter?.value || "ALL";
   const selectedProf = professionFilter?.value || "ALL";
+  const selectedPlayer = playerFilter?.value || "ALL";
 
   const filtered = characters.filter((char) => {
     const charRoleCanonical = canonicalRole(char.role);
     const charClassCanonical = canonicalClass(char.class);
     const charProfs = getCharacterProfessions(char);
+    const charPlayer = (char.player || t("defaultPlayer")).trim();
 
     const matchesRole = selectedRole === "ALL" || charRoleCanonical === selectedRole;
     const matchesClass = selectedClass === "ALL" || charClassCanonical === selectedClass;
     const matchesProf =
       selectedProf === "ALL" ||
       charProfs.some((p) => p.canonical.toLowerCase() === selectedProf.toLowerCase());
+    const matchesPlayer = selectedPlayer === "ALL" || charPlayer === selectedPlayer;
 
     const classDisplay = translateClass(char.class);
     const roleDisplay = translateRole(char.role);
@@ -193,7 +373,7 @@ function renderRoster() {
       .toLowerCase();
 
     const matchesQuery = !query || haystack.includes(query);
-    return matchesRole && matchesClass && matchesProf && matchesQuery;
+    return matchesRole && matchesClass && matchesProf && matchesPlayer && matchesQuery;
   });
 
   const sorted = sortCharacters(filtered, sortSelect?.value || "levelDesc");
@@ -219,7 +399,7 @@ function renderRoster() {
   rosterGrid.className = "friend-groups";
   const groupsMap = new Map();
   for (const char of sorted) {
-    const owner = char.player || t("defaultPlayer");
+    const owner = (char.player || t("defaultPlayer")).trim();
     if (!groupsMap.has(owner)) groupsMap.set(owner, []);
     groupsMap.get(owner).push(char);
   }
