@@ -71,6 +71,10 @@
           data-i18n-aria="searchAria"
         />
 
+        <select id="playerFilter" aria-label="Filtrer par joueur" data-i18n-aria="playerFilterAria">
+          <option value="ALL" data-i18n="playerAll">Tous les joueurs</option>
+        </select>
+
         <select id="roleFilter" aria-label="Filtrer par rôle" data-i18n-aria="roleAria">
           <option value="ALL" data-i18n="roleAll">Tous les rôles</option>
           <option value="Tank" data-i18n="roleTank">Tank</option>
@@ -530,7 +534,69 @@
       </div>
     </div>
   </dialog>
+<!-- Right after <dialog id="charModal" ...>...</dialog> -->
+<dialog id="playerModal" class="char-modal" aria-labelledby="playerModalName">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-identity">
+        <div id="playerModalBadge" class="class-icon-wrap large">
+          <span id="playerModalInitials" class="class-monogram"></span>
+        </div>
+        <div>
+          <p class="eyebrow" data-i18n="playerProfileEyebrow">Fiche du joueur</p>
+          <h2 id="playerModalName"></h2>
+          <p id="playerModalSummary" class="modal-sub"></p>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="closePlayerModalBtn"
+        class="modal-close"
+        aria-label="Fermer la fiche du joueur"
+        data-i18n-aria="playerModalCloseAria"
+      >✕</button>
+    </div>
 
+    <div class="modal-section">
+      <h3 data-i18n="playerRolesTitle">Rôles disponibles</h3>
+      <div id="playerModalRoles" class="card-badges"></div>
+    </div>
+
+    <div class="modal-section">
+      <h3 data-i18n="playerProfsTitle">Métiers combinés</h3>
+      <div id="playerModalProfs" class="prof-list"></div>
+    </div>
+
+    <dl class="modal-details">
+      <div class="detail-row">
+        <dt data-i18n="detailSchedule">Disponibilités</dt>
+        <dd id="playerModalSchedule"></dd>
+      </div>
+    </dl>
+
+    <div id="playerModalBioBlock" class="modal-section hidden">
+      <h3 data-i18n="detailBio">Histoire de taverne</h3>
+      <p id="playerModalBio" class="notes"></p>
+    </div>
+
+    <div class="modal-section">
+      <h3 data-i18n="playerRosterTitle">Personnages (Principal &amp; Rerolls)</h3>
+      <div id="playerModalChars" class="player-char-list"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" id="playerFilterBtn" class="btn-secondary" data-i18n="filterByThisPlayer">
+        Filtrer par ce joueur
+      </button>
+      <button type="button" id="playerCopyBtn" class="btn-primary" data-i18n="copyPlayerSummary">
+        Copier le résumé
+      </button>
+      <span id="playerCopyStatus" class="copy-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</dialog>
+
+  
   <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
   <script src="js/roster.js"></script>
