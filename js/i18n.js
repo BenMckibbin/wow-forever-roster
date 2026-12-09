@@ -152,7 +152,18 @@ const I18N = {
     mapImgAlt: "World map of Azeroth",
     mapInspectorEyebrow: "Selected Pin",
     mapSelectPrompt: "Click a pin to view character details.",
-    mapOpenCharBtn: "Open Character Sheet"
+    mapOpenCharBtn: "Open Character Sheet",
+    playerFilterAria: "Filter by player",
+    playerAll: "All Players",
+    playerProfileEyebrow: "Player Dossier",
+    playerModalCloseAria: "Close player profile",
+    playerRolesTitle: "Available Roles",
+    playerProfsTitle: "Combined Professions",
+    playerRosterTitle: "Characters (Main & Alts)",
+    filterByThisPlayer: "Filter by Player",
+    copyPlayerSummary: "Copy Summary",
+    playerCharCount: "characters",
+    playerMainCount: "Main"
   },
   fr: {
     pageTitle: "Le Foyer de la Horde — Effectif",
@@ -307,7 +318,18 @@ const I18N = {
     mapImgAlt: "Carte du monde d'Azeroth",
     mapInspectorEyebrow: "Repère sélectionné",
     mapSelectPrompt: "Clique sur un repère pour voir les détails.",
-    mapOpenCharBtn: "Ouvrir la fiche"
+    mapOpenCharBtn: "Ouvrir la fiche",
+    playerFilterAria: "Filtrer par joueur",
+    playerAll: "Tous les joueurs",
+    playerProfileEyebrow: "Fiche du joueur",
+    playerModalCloseAria: "Fermer la fiche du joueur",
+    playerRolesTitle: "Rôles disponibles",
+    playerProfsTitle: "Métiers combinés",
+    playerRosterTitle: "Personnages (Principal & Rerolls)",
+    filterByThisPlayer: "Filtrer par ce joueur",
+    copyPlayerSummary: "Copier le résumé",
+    playerCharCount: "personnages",
+    playerMainCount: "Principal"
   }
 };
 
